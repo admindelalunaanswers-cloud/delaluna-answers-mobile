@@ -49,6 +49,18 @@ describe('analytics.service', () => {
     });
   });
 
+  describe('sign-up funnel events', () => {
+    it('log the step reached and why a submit failed', async () => {
+      await Events.signUpStep({ step: 'birth_time', step_number: 5 });
+      await Events.signUpFailed({ reason: 'email_in_use' });
+
+      expect(logged()).toEqual([
+        { name: 'sign_up_step', params: { step: 'birth_time', step_number: 5 } },
+        { name: 'sign_up_failed', params: { reason: 'email_in_use' } },
+      ]);
+    });
+  });
+
   describe('relativeDay', () => {
     it.each([
       ['2026-10-20', 'yesterday'],
