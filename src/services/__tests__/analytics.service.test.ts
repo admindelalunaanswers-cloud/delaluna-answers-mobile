@@ -94,6 +94,20 @@ describe('analytics.service', () => {
     });
   });
 
+  // The chat-pack sheet and the subscription paywall used to both log
+  // `source: "manual"` and nothing else, so they could not be told apart.
+  describe('paywall events', () => {
+    it('say which paywall was shown, alongside how it was opened', async () => {
+      await Events.paywallViewed({ paywall: 'chat_pack', source: 'manual' });
+      await Events.paywallDismissed({ paywall: 'subscription', source: 'gated' });
+
+      expect(logged()).toEqual([
+        { name: 'paywall_viewed', params: { paywall: 'chat_pack', source: 'manual' } },
+        { name: 'paywall_dismissed', params: { paywall: 'subscription', source: 'gated' } },
+      ]);
+    });
+  });
+
   describe('trackInteraction', () => {
     it('logs one ui_interaction event with normalised values', async () => {
       await trackInteraction({ screen: 'birth_chart', feature: 'Breakdown Tab', action: 'select', item: 'Aspects' });
