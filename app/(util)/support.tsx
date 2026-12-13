@@ -35,7 +35,7 @@ const FONT = Platform.select({ ios: 'DMSans-Regular', android: 'DMSans-Regular',
 
 const NAV_BAR_HEIGHT = 44;
 
-const SUPPORT_EMAIL = 'hello@delaluna.app';
+const SUPPORT_EMAIL = 'admin@delalunaanswers.com';
 
 const FAQ: { q: string; a: string }[] = [
   {
