@@ -47,27 +47,15 @@ export interface WhatsNewRelease {
   items: readonly WhatsNewItem[];
 }
 
-// Release 4.0.0 — a store build (it adds expo-media-library, so it can't ship
-// as an OTA to 3.0 binaries; runtimeVersion moves to 4.0.0 with it). Covers
-// everything user-visible since 3.0.0.
+// Release 4.0.1 — an OTA update for 4.0.0 binaries (runtimeVersion stays 4.0.0).
+// The free daily allowance here is FREE_DAILY_CHAT_LIMIT (functions/src/index.ts);
+// the Terms summary is of v.2026.12.10.
 //
-// Also shipping, deliberately without an item:
-// - The Constellation Tour. It is offered only to new accounts (`isNewAccount`:
-//   created on or after TOUR_RELEASED_AT and under a week old), and this sheet
-//   stamps exactly those silently, so nobody is shown both. Announcing it would
-//   point existing users at Profile → Walkthrough for a tour written for new
-//   ones.
-// - Instant chat send (the question shows before the server answers), and no
-//   chat-reply push while the chat is on screen. Felt, not features.
-// - "Your Birth Chart is Ready" reaching signups who verify later. New
-//   accounts only, and the sheet skips those.
-// - Interaction analytics, paywall fixes and this sheet itself.
-//
-// Each plan sees at most four items, which is why the Privacy Policy note
-// rides on the chat one.
+// Also shipping, without an item: Terms & Privacy opening the live page, and
+// the support email address. Fixes, not features.
 const APP_VERSION = Constants?.expoConfig?.version ?? '0.0.0';
 
-/** "3.0.1" → "Version 3.0": the pill names the release, not the patch. */
+/** Versions are major.minor.hotfix. "3.0.1" → "Version 3.0": the pill names the release, not the hotfix. */
 export function versionLabelFor(version: string): string {
   const [major = '0', minor = '0'] = version.split('.');
   return `Version ${major}.${minor}`;
@@ -87,43 +75,26 @@ export function releaseDate(ymd: string): number {
 
 export const WHATS_NEW: WhatsNewRelease = {
   id: APP_VERSION,
-  // The day 4.0.0 reaches users. Accounts created on or after it skip the sheet.
-  releasedAt: releaseDate('2026-11-11'),
+  // The day 4.0.1 reaches users. Accounts created on or after it skip the sheet.
+  releasedAt: releaseDate('2026-12-12'),
   versionLabel: versionLabelFor(APP_VERSION),
   title: "What's new in Delaluna",
   subtitle: "Here's what changed since you last visited.",
   items: [
     {
-      id: 'free_connection',
-      icon: 'people-outline',
+      id: 'free_daily_question',
+      icon: 'chatbubble-ellipses-outline',
       audience: 'free',
-      title: 'A connection on the free plan',
-      body: 'Save someone special and see how your charts match, no upgrade needed.',
-      cta: { label: 'Add a connection', route: '/(main)/connections' },
-    },
-    {
-      id: 'twice_weekly_reports',
-      icon: 'calendar-outline',
-      audience: 'all',
-      title: 'Connection reports, twice a week',
-      body: 'A fresh report every Sunday for the week ahead, and every Friday for the weekend. We’ll let you know when it’s ready.',
-      cta: { label: 'See connections', route: '/(main)/connections' },
-    },
-    {
-      id: 'chats_kept_60_days',
-      icon: 'chatbubbles-outline',
-      audience: 'all',
-      title: 'Your chats stay for 60 days',
-      body: 'Chats no longer clear overnight. They move to your chat history and stay for 60 days after your last question. Our updated Privacy Policy explains this. Read it any time in Profile.',
+      title: 'One free question a day',
+      body: 'The free plan now includes 1 chat question a day instead of 2. It resets at midnight. Questions you’ve bought are still yours, and Premium still includes 5 a day.',
       cta: { label: 'Open chat', route: '/(main)/chat' },
     },
     {
-      id: 'save_chat_to_photos',
-      icon: 'image-outline',
+      id: 'terms_2026_12_10',
+      icon: 'document-text-outline',
       audience: 'all',
-      title: 'Save a chat to Photos',
-      body: 'Export a reading as an image and save it straight to your Photos, or share it.',
-      cta: { label: 'Open chat', route: '/(main)/chat' },
+      title: 'Updated Terms of Use',
+      body: 'We changed the sections on canceling a subscription, what you can post about Delaluna, and arbitration. Deleting the app or your account doesn’t cancel a subscription. Cancel it in your app store account. Read the full Terms any time in Profile.',
     },
   ],
 };
