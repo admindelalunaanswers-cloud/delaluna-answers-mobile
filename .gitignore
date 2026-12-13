@@ -79,6 +79,9 @@ app.apk
 !/scripts/security-smoke-test.js
 !/scripts/security-pentest.js
 
+# generic per-sign natal charts (local only)
+/.sign-content/
+
 # credentials
 /credentials.json
 credentials/
