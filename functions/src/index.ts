@@ -344,7 +344,7 @@ function birthDetailsDiffer(
 // they cannot reach the server. Admins are exempted from the quota entirely
 // (see sendChatMessage) so that testing workflow still works without letting a
 // client-side setting relax a server-side limit.
-const FREE_DAILY_CHAT_LIMIT = 2;
+const FREE_DAILY_CHAT_LIMIT = 1;
 const PREMIUM_DAILY_CHAT_LIMIT = 5;
 
 // A chat document with no response older than this is treated as a failed
