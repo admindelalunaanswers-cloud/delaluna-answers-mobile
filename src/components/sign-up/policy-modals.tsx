@@ -4,6 +4,7 @@ import Markdown from 'react-native-markdown-display';
 
 import React, { useContext, useMemo } from 'react';
 import {
+  Alert,
   ImageBackground,
   Linking,
   Modal,
@@ -61,7 +62,14 @@ export default function PolicyModal({
           if (url.startsWith('#') && onLinkPress) {
             onLinkPress(url);
           } else {
-            Linking.openURL(url);
+            // Rejects when nothing can open it, e.g. no mail app set up.
+            Linking.openURL(url).catch(() => {
+              if (url.startsWith('mailto:')) {
+                Alert.alert('Email unavailable', `Reach us at ${url.slice('mailto:'.length)}`);
+              } else {
+                Alert.alert('Link unavailable', `You can find it at ${url}`);
+              }
+            });
           }
         }}
       >
@@ -108,6 +116,9 @@ export default function PolicyModal({
 
         {visible && textContent && (
           <ScrollView
+            // Remount per document, so following a link from one policy to the
+            // other starts at the top rather than at the old scroll position.
+            key={title}
             style={{ marginTop: headerHeight }}
             contentContainerStyle={[
               styles.content,
