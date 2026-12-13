@@ -29,3 +29,8 @@ export const STORE_LINKS = {
         webReview: `https://play.google.com/store/apps/details?id=${PLAY_PACKAGE}`,
     },
 } as const;
+
+// ─── Legal ───────────────────────────────────────────────────────────────────
+// The public Terms & Privacy page: GitHub Pages, from the delaluna-legal repo.
+// Keep its text in step with src/assets/legal. #privacy opens the Privacy Policy.
+export const LEGAL_URL = "https://admindelalunaanswers-cloud.github.io/delaluna-legal/";

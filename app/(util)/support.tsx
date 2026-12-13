@@ -15,6 +15,7 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import HeaderNav from '@/src/components/shared/header-nav';
+import { LEGAL_URL } from '@/src/constants/links';
 import { C } from '@/src/constants/theme';
 import { useRevenueCat } from '@/src/context/revenuecat-context';
 import { scale, verticalScale, moderateScale } from '@/src/utils/responsive';
@@ -35,7 +36,6 @@ const FONT = Platform.select({ ios: 'DMSans-Regular', android: 'DMSans-Regular',
 const NAV_BAR_HEIGHT = 44;
 
 const SUPPORT_EMAIL = 'hello@delaluna.app';
-const TERMS_URL = 'https://delaluna.app/terms';
 
 const FAQ: { q: string; a: string }[] = [
   {
@@ -151,8 +151,8 @@ export default function SupportScreen() {
 
   const handleTerms = () => {
     // Swallowed before, so a failure looked like the link doing nothing
-    Linking.openURL(TERMS_URL).catch(() => {
-      Alert.alert('Link unavailable', `You can read them at ${TERMS_URL}`);
+    Linking.openURL(LEGAL_URL).catch(() => {
+      Alert.alert('Link unavailable', `You can read them at ${LEGAL_URL}`);
     });
   };
 
