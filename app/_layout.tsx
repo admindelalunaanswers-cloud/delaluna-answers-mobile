@@ -317,6 +317,14 @@ export default function RootLayout() {
     return () => cleanup();
   }, []);
 
+  // Meta SDK for install / ad attribution. Never prompts for tracking — the
+  // ATT prompt waits for the tab navigator (app/(main)/_layout.tsx).
+  useEffect(() => {
+    import('@/src/services/tracking.service')
+      .then(({ initFacebookSdk }) => initFacebookSdk())
+      .catch(logger.catchAsync('fb_init'));
+  }, []);
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>

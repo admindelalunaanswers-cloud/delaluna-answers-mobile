@@ -47,6 +47,10 @@ const withAndroidLargeScreenSupport = (config) =>
     return mod;
   });
 
+// Meta (Facebook) app, used by react-native-fbsdk-next for install / ad
+// attribution. Public — it ships in every build.
+const FACEBOOK_APP_ID = "1420812319937814";
+
 // Normalised build environment, matching src/constants/env.ts: `production` and
 // `preview*` are their own envs, anything else (including unset) is development.
 const APP_ENV = (() => {
@@ -154,6 +158,29 @@ module.exports = {
       ],
       "@react-native-community/datetimepicker",
       "expo-secure-store",
+      // Inline rather than from the env, so no EAS environment can drift from it
+      // (see the FIREBASE_* TODO in CLAUDE.md). Both values are public by design:
+      // they ship in Info.plist / strings.xml. Auto-init and event / ad-id
+      // collection stay at the plugin's default (off) here and are switched on
+      // at runtime by src/services/tracking.service.ts — production only, and
+      // on iOS only after the user allows tracking.
+      [
+        "react-native-fbsdk-next",
+        {
+          appID: FACEBOOK_APP_ID,
+          clientToken: "db583cbd165b28b2fdd35ac5f0ff72d7",
+          displayName: "Delaluna Answers",
+          scheme: `fb${FACEBOOK_APP_ID}`,
+        },
+      ],
+      [
+        "expo-tracking-transparency",
+        {
+          // Shown in Apple's App Tracking Transparency prompt; App Review reads it.
+          userTrackingPermission:
+            "Delaluna Answers uses this to measure which ads bring people to the app. Your birth data and chats are never shared.",
+        },
+      ],
       [
         "expo-media-library",
         {
