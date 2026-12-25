@@ -1,5 +1,5 @@
 import { createContext, type ReactNode, useContext, useEffect, useRef } from 'react';
-import { View, type ViewProps } from 'react-native';
+import { View, type ViewInstance, type ViewProps } from 'react-native';
 
 /**
  * The registry the tour overlay looks targets up in. Deliberately its own tiny
@@ -9,7 +9,7 @@ import { View, type ViewProps } from 'react-native';
  */
 
 export interface TourTargetEntry {
-  ref: { current: View | null };
+  ref: { current: ViewInstance | null };
   /** Called before measuring: scroll it into view, select the right day… */
   activate: () => void;
 }
@@ -51,7 +51,7 @@ export const TourTargetContext = createContext<TourTargetRegistry | null>(null);
  */
 export function useTourTarget(id: string, onActivate?: () => void) {
   const registry = useContext(TourTargetContext);
-  const ref = useRef<View | null>(null);
+  const ref = useRef<ViewInstance | null>(null);
   const activateRef = useRef(onActivate);
 
   useEffect(() => {

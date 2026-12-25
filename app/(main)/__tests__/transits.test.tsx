@@ -76,23 +76,23 @@ describe('TransitsScreen', () => {
   });
 
   // The chevron was an icon, so whether a card was open was never spoken.
-  it('reports an unlocked house card as collapsed, then expanded', () => {
-    render(<TransitsScreen />);
+  it('reports an unlocked house card as collapsed, then expanded', async () => {
+    await render(<TransitsScreen />);
 
     expect(houseCard(1).props.accessibilityState?.expanded).toBe(false);
-    fireEvent.press(houseCard(1));
+    await fireEvent.press(houseCard(1));
     expect(houseCard(1).props.accessibilityState?.expanded).toBe(true);
   });
 
-  it('says a locked house is premium rather than expandable', () => {
-    render(<TransitsScreen />);
+  it('says a locked house is premium rather than expandable', async () => {
+    await render(<TransitsScreen />);
 
     const locked = houseCard(5);
     expect(locked.props.accessibilityHint).toBe('Premium. Opens upgrade options');
     // No expanded state: it can't expand, so announcing "collapsed" would mislead.
     expect(locked.props.accessibilityState?.expanded).toBeUndefined();
 
-    fireEvent.press(locked);
+    await fireEvent.press(locked);
     // Opened in place, not via the spinner route, so closing it lands straight back here.
     expect(presentPaywall).toHaveBeenCalledTimes(1);
     expect(router.push).not.toHaveBeenCalled();
@@ -102,10 +102,10 @@ describe('TransitsScreen', () => {
     const events = (name: string) =>
       (logEvent as jest.Mock).mock.calls.filter(([, n]) => n === name).map(([, , p]) => p);
 
-    it('reports a house card opening and closing', () => {
-      render(<TransitsScreen />);
-      fireEvent.press(houseCard(1));
-      fireEvent.press(houseCard(1));
+    it('reports a house card opening and closing', async () => {
+      await render(<TransitsScreen />);
+      await fireEvent.press(houseCard(1));
+      await fireEvent.press(houseCard(1));
 
       expect(events('ui_interaction')).toEqual([
         { screen: 'transits', feature: 'house_card', action: 'expand', item: 'house_1' },
@@ -113,37 +113,37 @@ describe('TransitsScreen', () => {
       ]);
     });
 
-    it('reports a locked house as an unlock, not an expand', () => {
-      render(<TransitsScreen />);
-      fireEvent.press(houseCard(5));
+    it('reports a locked house as an unlock, not an expand', async () => {
+      await render(<TransitsScreen />);
+      await fireEvent.press(houseCard(5));
 
       expect(events('ui_interaction')).toEqual([
         { screen: 'transits', feature: 'house_card', action: 'unlock', item: 'house_5' },
       ]);
     });
 
-    it('counts the reading as viewed once, and not while it is loading', () => {
+    it('counts the reading as viewed once, and not while it is loading', async () => {
       setHoroscope({ loading: true });
-      const { rerender } = render(<TransitsScreen />);
+      const { rerender } = await render(<TransitsScreen />);
       expect(events('transits_viewed')).toHaveLength(0);
 
       setHoroscope();
-      rerender(<TransitsScreen />);
-      rerender(<TransitsScreen />);
+      await rerender(<TransitsScreen />);
+      await rerender(<TransitsScreen />);
       expect(events('transits_viewed')).toHaveLength(1);
     });
   });
 
   // "Rx" was read as the letters R X.
-  it('speaks a retrograde planet as retrograde', () => {
-    render(<TransitsScreen />);
+  it('speaks a retrograde planet as retrograde', async () => {
+    await render(<TransitsScreen />);
 
     expect(screen.getByLabelText('Mars, retrograde')).toBeTruthy();
   });
 
-  it('tells a screen reader the reading is still loading', () => {
+  it('tells a screen reader the reading is still loading', async () => {
     setHoroscope({ loading: true, transitReading: null });
-    render(<TransitsScreen />);
+    await render(<TransitsScreen />);
 
     expect(screen.getAllByLabelText('Loading house reading')).toHaveLength(12);
   });

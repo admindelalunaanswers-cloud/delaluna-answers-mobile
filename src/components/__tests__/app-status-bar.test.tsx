@@ -68,29 +68,29 @@ describe('AppStatusBar', () => {
   // native module — and with the view-controller-based Info.plist key,
   // expo-status-bar would error.
   describe('on iOS', () => {
-    it('sets the style through the native module, not expo-status-bar', () => {
-      render(<AppStatusBar style="dark" />);
+    it('sets the style through the native module, not expo-status-bar', async () => {
+      await render(<AppStatusBar style="dark" />);
 
       expect(shown()).toBe('dark');
       expect(mockExpoStatusBar).not.toHaveBeenCalled();
     });
 
-    it('lets the newest status bar win, and restores the previous one when it goes', () => {
-      const screen = render(<AppStatusBar style="light" />);
-      const sheet = render(<AppStatusBar style="dark" />);
+    it('lets the newest status bar win, and restores the previous one when it goes', async () => {
+      const screen = await render(<AppStatusBar style="light" />);
+      const sheet = await render(<AppStatusBar style="dark" />);
       expect(shown()).toBe('dark');
 
-      sheet.unmount();
+      await sheet.unmount();
       expect(shown()).toBe('light');
 
-      screen.unmount();
+      await await screen.unmount();
       expect(shown()).toBe('default');
     });
 
     // The root layout renders the app-wide default before {children}, so a screen
     // mounted in the same commit — a cold start — still wins over it.
-    it('lets a screen beat a default rendered before it in the same tree', () => {
-      render(
+    it('lets a screen beat a default rendered before it in the same tree', async () => {
+      await render(
         <>
           <AppStatusBar style="light" />
           <AppStatusBar style="dark" />
@@ -100,18 +100,18 @@ describe('AppStatusBar', () => {
       expect(shown()).toBe('dark');
     });
 
-    it('keeps an older instance below a newer one when its style changes', () => {
-      const older = render(<AppStatusBar style="light" />);
-      render(<AppStatusBar style="dark" />);
+    it('keeps an older instance below a newer one when its style changes', async () => {
+      const older = await render(<AppStatusBar style="light" />);
+      await render(<AppStatusBar style="dark" />);
       mockSetStyle.mockClear();
 
-      older.rerender(<AppStatusBar style="dark" />);
+      await older.rerender(<AppStatusBar style="dark" />);
       expect(mockSetStyle).not.toHaveBeenCalled();
     });
 
-    it('updates in place when the top instance changes style', () => {
-      const bar = render(<AppStatusBar style="light" />);
-      bar.rerender(<AppStatusBar style="dark" />);
+    it('updates in place when the top instance changes style', async () => {
+      const bar = await render(<AppStatusBar style="light" />);
+      await bar.rerender(<AppStatusBar style="dark" />);
 
       expect(shown()).toBe('dark');
       expect(__statusBarStackForTests).toHaveLength(1);
@@ -119,18 +119,18 @@ describe('AppStatusBar', () => {
   });
 
   describe('falling back to expo-status-bar', () => {
-    it('on Android', () => {
+    it('on Android', async () => {
       Platform.OS = 'android';
-      render(<AppStatusBar style="light" />);
+      await render(<AppStatusBar style="light" />);
 
       expect(mockExpoStatusBar).toHaveBeenCalledWith(expect.objectContaining({ style: 'light' }));
       expect(mockSetStyle).not.toHaveBeenCalled();
     });
 
     // A dev client or store build from before the module, running a newer bundle.
-    it('on an iOS build without the native module', () => {
+    it('on an iOS build without the native module', async () => {
       mockNativeModule.default = null;
-      render(<AppStatusBar style="light" />);
+      await render(<AppStatusBar style="light" />);
 
       expect(mockExpoStatusBar).toHaveBeenCalledWith(expect.objectContaining({ style: 'light' }));
     });

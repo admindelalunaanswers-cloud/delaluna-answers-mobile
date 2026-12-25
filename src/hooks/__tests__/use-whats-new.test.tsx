@@ -30,7 +30,7 @@ describe('useWhatsNew', () => {
   });
 
   it('shows the sheet to an account from before the release', async () => {
-    const { result } = renderHook(() => useWhatsNew(true));
+    const { result } = await renderHook(() => useWhatsNew(true));
     await act(async () => {});
     expect(result.current.visible).toBe(true);
   });
@@ -42,11 +42,11 @@ describe('useWhatsNew', () => {
     (AsyncStorage.getItem as jest.Mock).mockImplementationOnce(
       () => new Promise((resolve) => { resolveRead = resolve; }),
     );
-    const { result, rerender } = renderHook(() => useWhatsNew(true));
+    const { result, rerender } = await renderHook(() => useWhatsNew(true));
     await act(async () => {});
 
     mockUser = { ...mockUser, userDoc: { ...mockUser.userDoc } };
-    rerender({});
+    await rerender({});
     await act(async () => {});
     await act(async () => resolveRead(null));
 

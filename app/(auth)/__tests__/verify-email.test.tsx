@@ -110,7 +110,7 @@ describe('VerifyEmail', () => {
   });
 
   const renderSent = async () => {
-    render(<VerifyEmail />);
+    await render(<VerifyEmail />);
     // Let the auto-send on mount settle.
     await act(async () => {});
   };
@@ -133,9 +133,8 @@ describe('VerifyEmail', () => {
     mockVerifyCode.mockReturnValue(pending.promise);
     await renderSent();
 
-    await act(async () => {
-      pasteCode('ABC123');
-    });
+    await pasteCode('ABC123');
+    await act(async () => {});
 
     expect(mockVerifyCode).toHaveBeenCalledWith({ code: 'ABC123' });
     expect(announce).toHaveBeenCalledWith('Verifying code');
@@ -151,9 +150,8 @@ describe('VerifyEmail', () => {
     mockVerifyCode.mockRejectedValue(new Error('That code is incorrect.'));
     await renderSent();
 
-    await act(async () => {
-      pasteCode('ABC123');
-    });
+    await pasteCode('ABC123');
+    await act(async () => {});
 
     expect(announce).toHaveBeenCalledWith('That code is incorrect.');
     expect(screen.getByText('That code is incorrect.')).toBeTruthy();

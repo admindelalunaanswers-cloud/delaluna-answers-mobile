@@ -234,8 +234,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     ...allThemes[shownKey],
     isDark: (() => {
       const t = allThemes[shownKey];
-      const bg = t.colors.background.toString().toLowerCase();
-      const header = t.colors.headerBg.toString().toLowerCase();
+      const bg = String(t.colors.background ?? '').toLowerCase();
+      const header = String(t.colors.headerBg ?? '').toLowerCase();
       const darkColors = ['#000', '#1c2541', '#240046', '#013220', '#000080'];
       return darkColors.some(c => bg.includes(c) || header.includes(c));
     })(),

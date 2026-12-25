@@ -11,7 +11,7 @@ import React, { forwardRef } from 'react';
 // react-native's Text on purpose: this card is captured as a fixed-size image,
 // so neither the device's nor the in-app text size may change it.
 // eslint-disable-next-line no-restricted-imports
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View, type ViewInstance } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
 import { C, R, S } from '@/src/constants/theme';
@@ -30,7 +30,7 @@ interface Props {
   birthDetails?: string | null;
 }
 
-const ChatExportCard = forwardRef<View, Props>(function ChatExportCard(
+const ChatExportCard = forwardRef<ViewInstance, Props>(function ChatExportCard(
   { turn, includeQuestion, birthDetails },
   ref,
 ) {

@@ -47,56 +47,55 @@ describe('FeedbackScreen', () => {
    * The stars were unnamed icon buttons and a rating is required to send, so a
    * screen-reader user could not give feedback at all.
    */
-  it('makes the rating one adjustable control', () => {
-    render(<FeedbackScreen />);
+  it('makes the rating one adjustable control', async () => {
+    await render(<FeedbackScreen />);
     expect(rating().props.accessibilityValue).toEqual(expect.objectContaining({ now: 0, text: 'No rating' }));
 
-    fireEvent(rating(), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
-    fireEvent(rating(), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
+    await fireEvent(rating(), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
+    await fireEvent(rating(), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
     expect(rating().props.accessibilityValue).toEqual(expect.objectContaining({ now: 2, text: '2 of 5 stars' }));
 
-    fireEvent(rating(), 'accessibilityAction', { nativeEvent: { actionName: 'decrement' } });
+    await fireEvent(rating(), 'accessibilityAction', { nativeEvent: { actionName: 'decrement' } });
     expect(rating().props.accessibilityValue?.now).toBe(1);
   });
 
-  it('keeps the stars named for touch and TalkBack', () => {
-    render(<FeedbackScreen />);
-    fireEvent.press(screen.getByLabelText('4 stars'));
+  it('keeps the stars named for touch and TalkBack', async () => {
+    await render(<FeedbackScreen />);
+    await fireEvent.press(screen.getByLabelText('4 stars'));
     expect(rating().props.accessibilityValue?.now).toBe(4);
   });
 
-  it('says why Send is disabled until there is a rating', () => {
-    render(<FeedbackScreen />);
+  it('says why Send is disabled until there is a rating', async () => {
+    await render(<FeedbackScreen />);
     expect(send()).toBeDisabled();
     expect(send().props.accessibilityHint).toBe('Choose a rating first');
 
-    fireEvent.press(screen.getByLabelText('3 stars'));
+    await fireEvent.press(screen.getByLabelText('3 stars'));
     expect(send()).toBeEnabled();
     expect(send().props.accessibilityHint).toBeUndefined();
   });
 
-  it('exposes topics as checkboxes and names the follow-up switch', () => {
-    render(<FeedbackScreen />);
+  it('exposes topics as checkboxes and names the follow-up switch', async () => {
+    await render(<FeedbackScreen />);
 
     const chat = screen.getAllByRole('checkbox', { name: 'Chat' })[0];
     expect(chat.props.accessibilityState?.checked).toBe(false);
-    fireEvent.press(chat);
+    await fireEvent.press(chat);
     expect(screen.getAllByRole('checkbox', { name: 'Chat' })[0].props.accessibilityState?.checked).toBe(true);
     expect(screen.getByRole('switch', { name: 'Allow follow-up by email' })).toBeTruthy();
   });
 
   // It used to only log counts and drop everything (TODO: persist).
   it('sends what the user entered, then thanks them', async () => {
-    render(<FeedbackScreen />);
-    fireEvent.press(screen.getByLabelText('5 stars'));
-    fireEvent.press(screen.getAllByRole('checkbox', { name: 'Tarot' })[0]);
-    fireEvent.press(screen.getAllByRole('checkbox', { name: 'Faster chat' })[0]);
-    fireEvent.changeText(screen.getByLabelText('Your thoughts'), 'Love it');
-    fireEvent(screen.getByRole('switch', { name: 'Allow follow-up by email' }), 'valueChange', false);
+    await render(<FeedbackScreen />);
+    await fireEvent.press(screen.getByLabelText('5 stars'));
+    await fireEvent.press(screen.getAllByRole('checkbox', { name: 'Tarot' })[0]);
+    await fireEvent.press(screen.getAllByRole('checkbox', { name: 'Faster chat' })[0]);
+    await fireEvent.changeText(screen.getByLabelText('Your thoughts'), 'Love it');
+    await fireEvent(screen.getByRole('switch', { name: 'Allow follow-up by email' }), 'valueChange', false);
 
-    await act(async () => {
-      fireEvent.press(send());
-    });
+    await fireEvent.press(send());
+    await act(async () => {});
 
     expect(submitFeedback).toHaveBeenCalledWith({
       rating: 5,
@@ -112,13 +111,12 @@ describe('FeedbackScreen', () => {
   // It used to reach the thank-you screen whether or not anything was saved.
   it('keeps the form and says so when sending fails', async () => {
     (submitFeedback as jest.Mock).mockRejectedValueOnce(Object.assign(new Error('x'), { code: 'functions/unavailable' }));
-    render(<FeedbackScreen />);
-    fireEvent.press(screen.getByLabelText('2 stars'));
-    fireEvent.changeText(screen.getByLabelText('Your thoughts'), 'Slow chat');
+    await render(<FeedbackScreen />);
+    await fireEvent.press(screen.getByLabelText('2 stars'));
+    await fireEvent.changeText(screen.getByLabelText('Your thoughts'), 'Slow chat');
 
-    await act(async () => {
-      fireEvent.press(send());
-    });
+    await fireEvent.press(send());
+    await act(async () => {});
 
     expect(alertSpy).toHaveBeenCalledWith("Couldn't send feedback", expect.stringContaining('connection'));
     expect(screen.getByLabelText('Your thoughts').props.value).toBe('Slow chat');
@@ -130,17 +128,16 @@ describe('FeedbackScreen', () => {
 
   it('explains the throttle', async () => {
     (submitFeedback as jest.Mock).mockRejectedValueOnce(Object.assign(new Error('x'), { code: 'functions/resource-exhausted' }));
-    render(<FeedbackScreen />);
-    fireEvent.press(screen.getByLabelText('2 stars'));
+    await render(<FeedbackScreen />);
+    await fireEvent.press(screen.getByLabelText('2 stars'));
 
-    await act(async () => {
-      fireEvent.press(send());
-    });
+    await fireEvent.press(send());
+    await act(async () => {});
     expect(alertSpy).toHaveBeenCalledWith("Couldn't send feedback", 'Please wait a minute before sending more feedback.');
   });
 
-  it('hides the decorative glyphs', () => {
-    render(<FeedbackScreen />);
+  it('hides the decorative glyphs', async () => {
+    await render(<FeedbackScreen />);
     expect(screen.queryByText('☽')).toBeNull();
     expect(screen.getAllByText('☽', { includeHiddenElements: true }).length).toBeGreaterThan(0);
   });
@@ -149,15 +146,14 @@ describe('FeedbackScreen', () => {
     let openURL: jest.SpyInstance;
 
     const reachReviewPrompt = async () => {
-      render(<FeedbackScreen />);
-      fireEvent.press(screen.getByLabelText('5 stars'));
-      await act(async () => {
-        fireEvent.press(send());
-      });
+      await render(<FeedbackScreen />);
+      await fireEvent.press(screen.getByLabelText('5 stars'));
+      await fireEvent.press(send());
+      await act(async () => {});
     };
 
     beforeEach(() => {
-      openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+      openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     });
 
     afterEach(() => {
@@ -166,9 +162,8 @@ describe('FeedbackScreen', () => {
 
     it('uses the in-app review sheet when the OS offers it', async () => {
       await reachReviewPrompt();
-      await act(async () => {
-        fireEvent.press(screen.getByRole('button', { name: 'Leave review' }));
-      });
+      await fireEvent.press(screen.getByRole('button', { name: 'Leave review' }));
+      await act(async () => {});
 
       expect(StoreReview.requestReview).toHaveBeenCalledTimes(1);
       expect(openURL).not.toHaveBeenCalled();
@@ -178,9 +173,8 @@ describe('FeedbackScreen', () => {
     it("falls back to the store's review page for this app", async () => {
       (StoreReview.isAvailableAsync as jest.Mock).mockResolvedValueOnce(false);
       await reachReviewPrompt();
-      await act(async () => {
-        fireEvent.press(screen.getByRole('button', { name: 'Leave review' }));
-      });
+      await fireEvent.press(screen.getByRole('button', { name: 'Leave review' }));
+      await act(async () => {});
 
       expect(openURL).toHaveBeenCalledWith('itms-apps://apps.apple.com/app/id6764196892?action=write-review');
     });
@@ -189,9 +183,8 @@ describe('FeedbackScreen', () => {
       (StoreReview.isAvailableAsync as jest.Mock).mockResolvedValueOnce(false);
       openURL.mockRejectedValueOnce(new Error('no store app'));
       await reachReviewPrompt();
-      await act(async () => {
-        fireEvent.press(screen.getByRole('button', { name: 'Leave review' }));
-      });
+      await fireEvent.press(screen.getByRole('button', { name: 'Leave review' }));
+      await act(async () => {});
 
       expect(openURL).toHaveBeenLastCalledWith('https://apps.apple.com/app/id6764196892?action=write-review');
     });

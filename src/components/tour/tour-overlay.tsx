@@ -8,6 +8,7 @@ import {
   StyleSheet,
   TouchableOpacity,
   View,
+  type ViewInstance,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router, usePathname } from 'expo-router';
@@ -57,7 +58,7 @@ export default function TourOverlay() {
   const reduceMotion = useReducedMotion();
   const { userDoc } = useUser();
 
-  const rootRef = useRef<View>(null);
+  const rootRef = useRef<ViewInstance>(null);
   const titleRef = useRef<React.ElementRef<typeof Text>>(null);
   const pathnameRef = useRef(pathname);
   const [size, setSize] = useState({ width: 0, height: 0 });

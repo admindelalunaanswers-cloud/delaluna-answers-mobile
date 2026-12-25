@@ -14,7 +14,7 @@ jest.mock('react-native-safe-area-context', () => ({
 const renderSheet = async () => {
   const onSelect = jest.fn();
   const onClose = jest.fn();
-  render(<ConnectionPickerSheet visible uid="uid-1" onClose={onClose} onSelect={onSelect} />);
+  await render(<ConnectionPickerSheet visible uid="uid-1" onClose={onClose} onSelect={onSelect} />);
   return { onSelect, onClose };
 };
 
@@ -35,7 +35,7 @@ describe('ConnectionPickerSheet', () => {
     const { onClose } = await renderSheet();
 
     expect(screen.getByRole('header', { name: 'Talk about a connection' })).toBeTruthy();
-    fireEvent.press(screen.getByRole('button', { name: 'Close' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Close' }));
     expect(onClose).toHaveBeenCalled();
   });
 
@@ -43,7 +43,7 @@ describe('ConnectionPickerSheet', () => {
     const { onSelect } = await renderSheet();
     await deliver([{ id: 'c1', firstPerson: { firstName: 'Luna' }, secondPerson: { firstName: 'Sol' }, relationshipType: 'Romantic' }]);
 
-    fireEvent.press(screen.getByRole('button', { name: /Sol/ }));
+    await fireEvent.press(screen.getByRole('button', { name: /Sol/ }));
     expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ id: 'c1', name: 'Sol' }));
   });
 
@@ -53,7 +53,7 @@ describe('ConnectionPickerSheet', () => {
     await deliver([]);
 
     // No accessibility element without a role or name — the backdrop was one.
-    const unnamed = screen.UNSAFE_root.findAll(
+    const unnamed = screen.container.queryAll(
       (n) =>
         typeof n.type === 'string' &&
         n.props.accessible === true &&

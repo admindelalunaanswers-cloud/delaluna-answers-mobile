@@ -43,7 +43,7 @@ export function scaleTextStyle({ style, scale, maxFontSizeMultiplier }: TextScal
   const cap = maxFontSizeMultiplier != null && maxFontSizeMultiplier >= 1 ? maxFontSizeMultiplier : undefined;
   const effective = cap !== undefined ? Math.min(scale, cap) : scale;
 
-  const override: Pick<TextStyle, 'fontSize' | 'lineHeight'> = {};
+  const override: { fontSize?: number; lineHeight?: number } = {};
   const fontSize = style?.fontSize;
   if (typeof fontSize === 'number') override.fontSize = fontSize * effective;
   const lineHeight = style?.lineHeight;

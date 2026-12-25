@@ -37,7 +37,7 @@ const load = async (changeCount = 0) => {
       birthDetailsChangeCount: changeCount,
     }),
   });
-  render(<EditConnectionScreen />);
+  await render(<EditConnectionScreen />);
   await act(async () => {});
 };
 
@@ -67,7 +67,7 @@ describe('EditConnectionScreen', () => {
   it('deletes through the shared path, not a bare deleteDoc', async () => {
     await load();
 
-    fireEvent.press(screen.getByRole('button', { name: 'Delete Connection' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Delete Connection' }));
     const buttons = alertSpy.mock.calls[0][2] as { text: string; onPress?: () => Promise<void> }[];
     await act(async () => {
       await buttons.find((b) => b.text === 'Delete')!.onPress!();
@@ -82,7 +82,7 @@ describe('EditConnectionScreen', () => {
     (deleteConnection as jest.Mock).mockRejectedValueOnce(new Error('offline'));
     await load();
 
-    fireEvent.press(screen.getByRole('button', { name: 'Delete Connection' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Delete Connection' }));
     const buttons = alertSpy.mock.calls[0][2] as { text: string; onPress?: () => Promise<void> }[];
     await act(async () => {
       await buttons.find((b) => b.text === 'Delete')!.onPress!();
@@ -107,9 +107,9 @@ describe('EditConnectionScreen', () => {
 
     it('reports a relationship change and a delete tap', async () => {
       await load();
-      fireEvent.press(screen.getByRole('radio', { name: "It's Consistent" })); // the saved one
-      fireEvent.press(screen.getByRole('radio', { name: 'I Dunno' }));
-      fireEvent.press(screen.getByRole('button', { name: 'Delete Connection' }));
+      await fireEvent.press(screen.getByRole('radio', { name: "It's Consistent" })); // the saved one
+      await fireEvent.press(screen.getByRole('radio', { name: 'I Dunno' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Delete Connection' }));
 
       expect(events('ui_interaction')).toEqual([
         { screen: 'connection_edit', feature: 'relationship_type', action: 'select', item: 'i_dunno' },

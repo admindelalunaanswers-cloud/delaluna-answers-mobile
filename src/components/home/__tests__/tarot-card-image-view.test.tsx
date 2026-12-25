@@ -7,8 +7,8 @@ import TarotCardImageFrame from '@/src/components/home/tarot-card-image-view.com
 jest.mock('react-native-reanimated', () => require('@/test-utils/reanimated-mock'));
 jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null }));
 
-const renderSpread = (onReveal = jest.fn()) =>
-  render(
+const renderSpread = async (onReveal = jest.fn()) =>
+  await render(
     <TarotCardImageFrame
       cardNumber={[0, 16]}
       reversed={[false, true]}
@@ -30,8 +30,8 @@ describe('TarotCardImageFrame', () => {
     announce.mockRestore();
   });
 
-  it('keeps the cards face down to a screen reader until revealed', () => {
-    renderSpread();
+  it('keeps the cards face down to a screen reader until revealed', async () => {
+    await renderSpread();
 
     expect(screen.getByRole('image', { name: 'Card 1, face down' })).toBeTruthy();
     expect(screen.queryByRole('image', { name: 'The Fool' })).toBeNull();
@@ -41,11 +41,11 @@ describe('TarotCardImageFrame', () => {
    * The faces are images, so a screen-reader user used to tap "Tap to Reveal
    * Cards" and never learn what they drew.
    */
-  it('names each card, and says which are reversed, once revealed', () => {
+  it('names each card, and says which are reversed, once revealed', async () => {
     const onReveal = jest.fn();
-    renderSpread(onReveal);
+    await renderSpread(onReveal);
 
-    fireEvent.press(screen.getByRole('button', { name: 'Tap to Reveal Cards' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Tap to Reveal Cards' }));
 
     expect(onReveal).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('image', { name: 'The Fool' })).toBeTruthy();
@@ -54,8 +54,8 @@ describe('TarotCardImageFrame', () => {
     expect(announce).toHaveBeenCalledWith('Your cards: The Fool; The Tower, reversed');
   });
 
-  it('marks the shop links as links that leave the app', () => {
-    renderSpread();
+  it('marks the shop links as links that leave the app', async () => {
+    await renderSpread();
 
     const links = screen.getAllByRole('link');
     expect(links).toHaveLength(2);

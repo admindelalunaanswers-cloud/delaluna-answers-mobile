@@ -34,8 +34,8 @@ const LONG_NAME = 'Maximiliana Celestine Rivera-Montgomery';
  * bar rather than grow it — scale up to a cap, then shrink, never truncate.
  */
 describe('HeaderNav', () => {
-  it('fits a long title into the bar instead of cutting it off', () => {
-    render(<HeaderNav title={LONG_NAME} />);
+  it('fits a long title into the bar instead of cutting it off', async () => {
+    await render(<HeaderNav title={LONG_NAME} />);
 
     const title = screen.getByRole('header', { name: LONG_NAME });
     expect(title.props.adjustsFontSizeToFit).toBe(true);
@@ -43,16 +43,16 @@ describe('HeaderNav', () => {
     expect(title.props.maxFontSizeMultiplier).toBe(1.5);
   });
 
-  it('does the same for a text side button', () => {
-    render(<HeaderNav title="Edit" leftLabel="Cancel" onLeftPress={jest.fn()} />);
+  it('does the same for a text side button', async () => {
+    await render(<HeaderNav title="Edit" leftLabel="Cancel" onLeftPress={jest.fn()} />);
 
     const label = screen.getByText('Cancel');
     expect(label.props.adjustsFontSizeToFit).toBe(true);
     expect(label.props.maxFontSizeMultiplier).toBe(1.5);
   });
 
-  it('keeps an empty side slot out of the screen-reader order', () => {
-    render(<HeaderNav title="Transits" />);
+  it('keeps an empty side slot out of the screen-reader order', async () => {
+    await render(<HeaderNav title="Transits" />);
 
     expect(screen.queryAllByRole('button')).toHaveLength(0);
   });

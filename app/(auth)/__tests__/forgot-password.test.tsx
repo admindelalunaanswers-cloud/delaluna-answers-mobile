@@ -1,6 +1,7 @@
 import React from 'react';
 import { Alert } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { pressWithoutAwaitingHandler } from '@/test-utils/press-pending';
 import { router } from 'expo-router';
 import { sendPasswordResetEmail } from 'firebase/auth';
 
@@ -67,35 +68,32 @@ describe('ForgotPasswordScreen', () => {
    * that visibly held an address.
    */
   it('keeps the typed email across a re-render', async () => {
-    render(<ForgotPasswordScreen />);
-    typeEmail('luna@example.com');
+    await render(<ForgotPasswordScreen />);
+    await typeEmail('luna@example.com');
 
-    screen.rerender(<ForgotPasswordScreen />);
-    await act(async () => {
-      pressSend();
-    });
+    await screen.rerender(<ForgotPasswordScreen />);
+    await pressSend();
+    await act(async () => {});
 
     expect(sendReset).toHaveBeenCalledWith({ __mock: 'auth' }, 'luna@example.com');
   });
 
   it('sends the trimmed address, the one that was validated', async () => {
-    render(<ForgotPasswordScreen />);
-    typeEmail('  luna@example.com \n');
+    await render(<ForgotPasswordScreen />);
+    await typeEmail('  luna@example.com \n');
 
-    await act(async () => {
-      pressSend();
-    });
+    await pressSend();
+    await act(async () => {});
 
     expect(sendReset).toHaveBeenCalledWith(expect.anything(), 'luna@example.com');
   });
 
   it('rejects an invalid address without calling Firebase', async () => {
-    render(<ForgotPasswordScreen />);
-    typeEmail('not-an-email');
+    await render(<ForgotPasswordScreen />);
+    await typeEmail('not-an-email');
 
-    await act(async () => {
-      pressSend();
-    });
+    await pressSend();
+    await act(async () => {});
 
     expect(sendReset).not.toHaveBeenCalled();
     expect(alertSpy).toHaveBeenCalledWith(
@@ -109,17 +107,13 @@ describe('ForgotPasswordScreen', () => {
     const pending = deferred();
     sendReset.mockReturnValue(pending.promise);
 
-    render(<ForgotPasswordScreen />);
-    typeEmail('luna@example.com');
+    await render(<ForgotPasswordScreen />);
+    await typeEmail('luna@example.com');
     // Hold the element: its label becomes "Sending…" after the first press.
     const button = screen.getByRole('button', { name: /send reset link/i });
 
-    await act(async () => {
-      fireEvent.press(button);
-    });
-    await act(async () => {
-      fireEvent.press(button);
-    });
+    await pressWithoutAwaitingHandler(button);
+    await pressWithoutAwaitingHandler(button);
     await act(async () => {
       pending.resolve();
     });
@@ -131,11 +125,9 @@ describe('ForgotPasswordScreen', () => {
     const pending = deferred();
     sendReset.mockReturnValue(pending.promise);
 
-    render(<ForgotPasswordScreen />);
-    typeEmail('luna@example.com');
-    await act(async () => {
-      pressSend();
-    });
+    await render(<ForgotPasswordScreen />);
+    await typeEmail('luna@example.com');
+    await pressWithoutAwaitingHandler(screen.getByRole('button', { name: /send reset link/i }));
 
     const button = screen.getByRole('button', { name: /sending/i });
     expect(button.props.accessibilityState).toEqual(
@@ -148,12 +140,11 @@ describe('ForgotPasswordScreen', () => {
   });
 
   it('confirms and returns to sign in on success', async () => {
-    render(<ForgotPasswordScreen />);
-    typeEmail('luna@example.com');
+    await render(<ForgotPasswordScreen />);
+    await typeEmail('luna@example.com');
 
-    await act(async () => {
-      pressSend();
-    });
+    await pressSend();
+    await act(async () => {});
 
     expect(alertSpy).toHaveBeenCalledWith('Password Reset', expect.stringContaining('reset link has been sent'));
     expect(router.replace).toHaveBeenCalledWith('/(auth)/login');
@@ -168,18 +159,17 @@ describe('ForgotPasswordScreen', () => {
   ])('tells the user when the request fails with %s', async (code, message) => {
     sendReset.mockRejectedValue(Object.assign(new Error('raw firebase message'), { code }));
 
-    render(<ForgotPasswordScreen />);
-    typeEmail('luna@example.com');
-    await act(async () => {
-      pressSend();
-    });
+    await render(<ForgotPasswordScreen />);
+    await typeEmail('luna@example.com');
+    await pressSend();
+    await act(async () => {});
 
     expect(alertSpy).toHaveBeenCalledWith('Reset Failed', message, expect.any(Array));
     expect(router.replace).not.toHaveBeenCalled();
   });
 
-  it('labels its controls for screen readers', () => {
-    render(<ForgotPasswordScreen />);
+  it('labels its controls for screen readers', async () => {
+    await render(<ForgotPasswordScreen />);
 
     expect(screen.getByRole('header', { name: 'Forgot Password' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeTruthy();

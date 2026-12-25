@@ -55,7 +55,7 @@ export function usePortraitLock() {
     };
 
     apply(Dimensions.get('screen'));
-    const subscription = Dimensions.addEventListener('change', ({ screen }) => apply(screen));
+    const subscription = Dimensions.addEventListener('change', ({ screen }: { screen: ScaledSize }) => apply(screen));
 
     return () => subscription.remove();
   }, []);

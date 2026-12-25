@@ -85,7 +85,7 @@ const SECOND_CONNECTION = {
 
 const renderWith = async (premium: boolean, connections = CONNECTIONS) => {
   (useRevenueCat as jest.Mock).mockReturnValue({ isAdmin: false, hasFullAccess: premium, presentPaywall });
-  render(<ConnectionsScreen />);
+  await render(<ConnectionsScreen />);
   // Deliver the Firestore snapshot the screen subscribes to.
   const onNext = (onSnapshot as jest.Mock).mock.calls.at(-1)[1];
   await act(async () => {
@@ -126,7 +126,7 @@ describe('ConnectionsScreen', () => {
       { name: 'delete', label: 'Delete connection' },
     ]);
 
-    fireEvent(row, 'accessibilityAction', { nativeEvent: { actionName: 'delete' } });
+    await fireEvent(row, 'accessibilityAction', { nativeEvent: { actionName: 'delete' } });
 
     expect(alertSpy).toHaveBeenCalledWith(
       'Remove Connection',
@@ -161,7 +161,7 @@ describe('ConnectionsScreen', () => {
   it('offers a free user with no connections a slot', async () => {
     await renderWith(false, []);
 
-    fireEvent.press(screen.getByRole('button', { name: 'Add Connection' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Add Connection' }));
 
     expect(alertSpy).not.toHaveBeenCalled();
     expect(require('expo-router').router.push).toHaveBeenCalledWith('/connection/new');
@@ -189,7 +189,7 @@ describe('ConnectionsScreen', () => {
 
     it('reports opening a connection without its id or names', async () => {
       await renderWith(true);
-      fireEvent.press(screen.getByRole('button', { name: 'Luna Moon and Sol Sun' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Luna Moon and Sol Sun' }));
 
       expect(events('ui_interaction')).toEqual([
         { screen: 'connections', feature: 'connection_card', action: 'tap' },
@@ -199,10 +199,10 @@ describe('ConnectionsScreen', () => {
 
     it('reports a locked connection, then the upgrade tapped from its alert', async () => {
       await renderWith(false, [SECOND_CONNECTION, ...CONNECTIONS]);
-      fireEvent.press(screen.getByRole('button', { name: 'Luna Moon and Stella Star, locked' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Luna Moon and Stella Star, locked' }));
 
       const buttons = alertSpy.mock.calls[0][2] as { text: string; onPress?: () => void }[];
-      act(() => buttons.find((b) => b.text === 'Upgrade')!.onPress!());
+      await act(() => buttons.find((b) => b.text === 'Upgrade')!.onPress!());
 
       expect(events('ui_interaction')).toEqual([
         { screen: 'connections', feature: 'locked_connection', action: 'tap' },
@@ -213,7 +213,7 @@ describe('ConnectionsScreen', () => {
 
     it('says which Add button was used', async () => {
       await renderWith(false, []);
-      fireEvent.press(screen.getByRole('button', { name: 'Add Connection' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Add Connection' }));
 
       expect(events('ui_interaction')).toEqual([
         { screen: 'connections', feature: 'add_connection', action: 'tap', item: 'empty_state' },

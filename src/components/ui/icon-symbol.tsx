@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { ComponentProps } from 'react';
-import { Image, ImageSourcePropType, ImageStyle, OpaqueColorValue, StyleProp, TextStyle } from 'react-native';
+import { ColorValue, Image, ImageSourcePropType, ImageStyle, StyleProp, TextStyle } from 'react-native';
 
 const ICON_MAPPING = {
   'house': 'home-outline',
@@ -28,7 +28,7 @@ export function IconSymbol({
 }: {
   name: IconSymbolSource;
   size?: number;
-  color: string | OpaqueColorValue;
+  color: ColorValue;
   style?: StyleProp<ImageStyle | TextStyle>;
   weight?: string;
 }) {
@@ -44,7 +44,7 @@ export function IconSymbol({
 
   return (
     <Ionicons
-      color={color}
+      color={color as string}
       size={size}
       name={ICON_MAPPING[name]}
       style={style as StyleProp<TextStyle>}

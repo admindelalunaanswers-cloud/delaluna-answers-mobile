@@ -75,7 +75,7 @@ describe('HomeScreen', () => {
    */
   it('does not load the locked days for a free user', async () => {
     (useRevenueCat as jest.Mock).mockReturnValue({ hasFullAccess: false, loading: false });
-    render(<HomeScreen />);
+    await render(<HomeScreen />);
     await act(async () => {});
 
     expect(subscribeToHoroscope).not.toHaveBeenCalled();
@@ -83,7 +83,7 @@ describe('HomeScreen', () => {
 
   it('loads yesterday and tomorrow for a premium user', async () => {
     (useRevenueCat as jest.Mock).mockReturnValue({ hasFullAccess: true, loading: false });
-    render(<HomeScreen />);
+    await render(<HomeScreen />);
     await act(async () => {});
 
     expect(subscribedDates()).toHaveLength(2);
@@ -97,12 +97,12 @@ describe('HomeScreen', () => {
     (subscribeToHoroscope as jest.Mock).mockReturnValue(unsubscribe);
 
     (useRevenueCat as jest.Mock).mockReturnValue({ hasFullAccess: false, loading: true });
-    const { rerender } = render(<HomeScreen />);
+    const { rerender } = await render(<HomeScreen />);
     await act(async () => {});
     expect(subscribeToHoroscope).toHaveBeenCalledTimes(2);
 
     (useRevenueCat as jest.Mock).mockReturnValue({ hasFullAccess: false, loading: false });
-    rerender(<HomeScreen />);
+    await rerender(<HomeScreen />);
     await act(async () => {});
 
     expect(unsubscribe).toHaveBeenCalledTimes(2);
@@ -112,11 +112,11 @@ describe('HomeScreen', () => {
   // lands straight back on Home.
   it('opens the paywall in place from the paygate', async () => {
     (useRevenueCat as jest.Mock).mockReturnValue({ hasFullAccess: false, loading: false, presentPaywall });
-    render(<HomeScreen />);
+    await render(<HomeScreen />);
     await act(async () => {});
 
     const PaygateOverlay = jest.requireMock('@/src/components/shared/paygate-overlay.component') as jest.Mock;
-    act(() => PaygateOverlay.mock.calls.at(-1)[0].onUnlock());
+    await act(() => PaygateOverlay.mock.calls.at(-1)[0].onUnlock());
 
     expect(presentPaywall).toHaveBeenCalledTimes(1);
     expect(router.push).not.toHaveBeenCalled();
@@ -136,7 +136,7 @@ describe('HomeScreen', () => {
 
     // The date id is never sent — only which day it is relative to today.
     it('reports the date switcher as a relative day', async () => {
-      render(<HomeScreen />);
+      await render(<HomeScreen />);
       await act(async () => {});
 
       await act(async () => lastProps(DateSwitcher).onChange('2026-10-22'));
@@ -149,7 +149,7 @@ describe('HomeScreen', () => {
     });
 
     it('reports the View chart link', async () => {
-      render(<HomeScreen />);
+      await render(<HomeScreen />);
       await act(async () => {});
 
       await act(async () => lastProps(HomeSignsDisplay).onViewChart());

@@ -66,28 +66,28 @@ describe('AdminScreen', () => {
    * − and + were unnamed icon buttons with the value as a third, separate stop.
    * Now one adjustable control: swipe up / down.
    */
-  it('makes each limit one adjustable control with its value', () => {
-    render(<AdminScreen />);
+  it('makes each limit one adjustable control with its value', async () => {
+    await render(<AdminScreen />);
 
     const stepper = screen.getByRole('adjustable', { name: 'Free daily chat questions' });
     expect(stepper.props.accessibilityValue).toEqual({ min: 0, max: 50, now: 3 });
 
-    fireEvent(stepper, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
+    await fireEvent(stepper, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
     expect(admin.setDailyChatLimit).toHaveBeenCalledWith(4);
-    fireEvent(stepper, 'accessibilityAction', { nativeEvent: { actionName: 'decrement' } });
+    await fireEvent(stepper, 'accessibilityAction', { nativeEvent: { actionName: 'decrement' } });
     expect(admin.setDailyChatLimit).toHaveBeenCalledWith(2);
   });
 
-  it('still names the touch buttons, for TalkBack', () => {
-    render(<AdminScreen />);
+  it('still names the touch buttons, for TalkBack', async () => {
+    await render(<AdminScreen />);
 
     expect(screen.getByLabelText('Increase Free daily chat questions')).toBeTruthy();
     expect(screen.getByLabelText('Decrease Free daily chat questions')).toBeTruthy();
   });
 
   // The stepper buttons are ~30pt; the hit slop is what makes them 44pt targets.
-  it('gives the stepper buttons touch targets larger than the buttons', () => {
-    render(<AdminScreen />);
+  it('gives the stepper buttons touch targets larger than the buttons', async () => {
+    await render(<AdminScreen />);
 
     const slop = { top: 7, bottom: 7, left: 7, right: 7 };
     expect(screen.getByLabelText('Increase Free daily chat questions').props.hitSlop).toEqual(slop);
@@ -95,15 +95,15 @@ describe('AdminScreen', () => {
   });
 
   // The checked dot was only drawn.
-  it('exposes the plan options as radios', () => {
-    render(<AdminScreen />);
+  it('exposes the plan options as radios', async () => {
+    await render(<AdminScreen />);
 
     const radios = screen.getAllByRole('radio');
     expect(radios.length).toBeGreaterThan(1);
     const checked = radios.filter((r) => r.props.accessibilityState?.checked);
     expect(checked).toHaveLength(1);
 
-    fireEvent.press(radios.find((r) => !r.props.accessibilityState?.checked)!);
+    await fireEvent.press(radios.find((r) => !r.props.accessibilityState?.checked)!);
     expect(revenueCat.setDevPlan).toHaveBeenCalled();
   });
 });

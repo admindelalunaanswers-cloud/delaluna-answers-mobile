@@ -1,5 +1,6 @@
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { pressWithoutAwaitingHandler } from '@/test-utils/press-pending';
 
 import SupportScreen from '@/app/(util)/support';
 
@@ -16,21 +17,21 @@ jest.mock('react-native-safe-area-context', () => ({
 
 describe('SupportScreen', () => {
   // Open / closed was only the chevron.
-  it('reports FAQ rows as expandable', () => {
-    render(<SupportScreen />);
+  it('reports FAQ rows as expandable', async () => {
+    await render(<SupportScreen />);
 
     const row = screen.getByRole('button', { name: /How do I read my birth chart/ });
     expect(row.props.accessibilityState?.expanded).toBe(false);
-    fireEvent.press(row);
+    await fireEvent.press(row);
     expect(screen.getByRole('button', { name: /How do I read my birth chart/ }).props.accessibilityState?.expanded).toBe(true);
   });
 
   // The FAQ told users to tap the wheel (it has no touch targets) and to pull
   // to refresh (Home has none).
-  it('only describes things the app can do', () => {
-    render(<SupportScreen />);
-    fireEvent.press(screen.getByRole('button', { name: /How do I read my birth chart/ }));
-    fireEvent.press(screen.getByRole('button', { name: /same as yesterday/ }));
+  it('only describes things the app can do', async () => {
+    await render(<SupportScreen />);
+    await fireEvent.press(screen.getByRole('button', { name: /How do I read my birth chart/ }));
+    await fireEvent.press(screen.getByRole('button', { name: /same as yesterday/ }));
 
     expect(screen.queryByText(/Tap any planet or sign on the wheel/)).toBeNull();
     expect(screen.queryByText(/pull to refresh/i)).toBeNull();
@@ -38,17 +39,17 @@ describe('SupportScreen', () => {
   });
 
   // It stayed tappable while restoring, so a second tap started a second restore.
-  it('disables Restore Purchases while it works', () => {
-    render(<SupportScreen />);
+  it('disables Restore Purchases while it works', async () => {
+    await render(<SupportScreen />);
 
-    fireEvent.press(screen.getByRole('button', { name: /Restore Purchases/ }));
+    await pressWithoutAwaitingHandler(screen.getByRole('button', { name: /Restore Purchases/ }));
     const restore = screen.getByRole('button', { name: /Restore Purchases/ });
     expect(restore).toBeDisabled();
     expect(restore.props.accessibilityState?.busy).toBe(true);
   });
 
-  it('marks sections as headings and hides the decorative moon', () => {
-    render(<SupportScreen />);
+  it('marks sections as headings and hides the decorative moon', async () => {
+    await render(<SupportScreen />);
 
     expect(screen.getByRole('header', { name: 'CONTACT' })).toBeTruthy();
     expect(screen.getByRole('header', { name: 'FREQUENTLY ASKED' })).toBeTruthy();

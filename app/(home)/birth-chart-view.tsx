@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import type { ScrollView as ScrollViewType } from 'react-native';
+import type { ScrollViewInstance } from 'react-native';
 
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -45,7 +45,7 @@ export default function BirthChartScreen() {
   const [breakdownTab, setBreakdownTab] = useState<BreakdownTab>('Insights');
 
   // Scroll-position persistence: one ref for the ScrollView, one map for saved offsets
-  const scrollRef      = useRef<ScrollViewType>(null);
+  const scrollRef      = useRef<ScrollViewInstance>(null);
   const scrollOffsets  = useRef<Partial<Record<BreakdownTab, number>>>({});
 
   function selectChartTab(tab: ChartTab) {

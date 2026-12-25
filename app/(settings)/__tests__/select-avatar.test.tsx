@@ -30,24 +30,24 @@ const checked = (name: string) =>
 
 describe('SelectProfileImageScreen', () => {
   // Selection was only a border and a check icon.
-  it('exposes the images as radios with the saved one checked', () => {
-    render(<SelectProfileImageScreen />);
+  it('exposes the images as radios with the saved one checked', async () => {
+    await render(<SelectProfileImageScreen />);
 
     expect(screen.getAllByRole('radio')).toHaveLength(10);
     expect(checked('Moon')).toBe(true);
     expect(checked('Saturn')).toBe(false);
 
-    fireEvent.press(screen.getByRole('radio', { name: 'Saturn' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Saturn' }));
     expect(checked('Saturn')).toBe(true);
     expect(checked('Moon')).toBe(false);
   });
 
   // Save does nothing until the selection changes; it now says so.
-  it('tells a screen reader when there is nothing to save', () => {
-    render(<SelectProfileImageScreen />);
+  it('tells a screen reader when there is nothing to save', async () => {
+    await render(<SelectProfileImageScreen />);
     expect(mockHeader.mock.calls.at(-1)[0].rightAccessibilityLabel).toBe('Save, no changes yet');
 
-    fireEvent.press(screen.getByRole('radio', { name: 'Saturn' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Saturn' }));
     expect(mockHeader.mock.calls.at(-1)[0].rightAccessibilityLabel).toBe('Save');
   });
 });

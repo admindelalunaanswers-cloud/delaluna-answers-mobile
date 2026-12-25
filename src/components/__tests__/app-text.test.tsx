@@ -10,7 +10,7 @@ import { AccessibilityPrefsProvider } from '@/src/context/accessibility-context'
 async function renderAt(textSize: 'default' | 'large' | 'xl', ui: React.ReactElement) {
   (AsyncStorage.getItem as jest.Mock).mockResolvedValue(JSON.stringify({ textSize }));
   jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(false);
-  render(<AccessibilityPrefsProvider>{ui}</AccessibilityPrefsProvider>);
+  await render(<AccessibilityPrefsProvider>{ui}</AccessibilityPrefsProvider>);
   await act(async () => {});
 }
 

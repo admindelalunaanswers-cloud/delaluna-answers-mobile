@@ -41,7 +41,7 @@ describe('AdminProvider', () => {
   // non-admin's counter, which then disagreed with the server.
   it("ignores an admin's saved limits for anyone else", async () => {
     mockRevenueCat.isAdmin = false;
-    render(
+    await render(
       <AdminProvider>
         <Limits />
       </AdminProvider>,
@@ -58,7 +58,7 @@ describe('AdminProvider', () => {
 
   it('applies them for an admin', async () => {
     mockRevenueCat.isAdmin = true;
-    render(
+    await render(
       <AdminProvider>
         <Limits />
       </AdminProvider>,

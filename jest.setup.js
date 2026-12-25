@@ -1,5 +1,4 @@
 // Jest setup and global configuration
-import '@testing-library/jest-native/extend-expect';
 
 // Mock Firebase
 jest.mock('firebase/app', () => ({

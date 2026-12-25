@@ -42,11 +42,11 @@ describe('useScreenPerfLog', () => {
   });
 
   describe('markReady', () => {
-    it('calls logScreenLoad with the screen path and elapsed ms', () => {
-      const { result } = renderHook(() => useScreenPerfLog('/(main)/chat'));
+    it('calls logScreenLoad with the screen path and elapsed ms', async () => {
+      const { result } = await renderHook(() => useScreenPerfLog('/(main)/chat'));
 
       // Advance time by 500ms after mount
-      act(() => {
+      await act(() => {
         jest.advanceTimersByTime(500);
         result.current.markReady();
       });
@@ -59,10 +59,10 @@ describe('useScreenPerfLog', () => {
       expect(opts).toEqual({ userId: 'uid-test', isPro: false });
     });
 
-    it('fires only once even when called multiple times (idempotent)', () => {
-      const { result } = renderHook(() => useScreenPerfLog('/(main)/chat'));
+    it('fires only once even when called multiple times (idempotent)', async () => {
+      const { result } = await renderHook(() => useScreenPerfLog('/(main)/chat'));
 
-      act(() => {
+      await act(() => {
         result.current.markReady();
         result.current.markReady();
         result.current.markReady();
@@ -71,11 +71,11 @@ describe('useScreenPerfLog', () => {
       expect(perfLog.logScreenLoad).toHaveBeenCalledTimes(1);
     });
 
-    it('passes isPro = true when user is premium', () => {
+    it('passes isPro = true when user is premium', async () => {
       setupMocks('uid-pro', true);
-      const { result } = renderHook(() => useScreenPerfLog('/(main)/chat'));
+      const { result } = await renderHook(() => useScreenPerfLog('/(main)/chat'));
 
-      act(() => { result.current.markReady(); });
+      await act(() => { result.current.markReady(); });
 
       expect(perfLog.logScreenLoad).toHaveBeenCalledWith(
         '/(main)/chat',
@@ -84,29 +84,29 @@ describe('useScreenPerfLog', () => {
       );
     });
 
-    it('writes nothing while signed out — the rules deny it', () => {
+    it('writes nothing while signed out — the rules deny it', async () => {
       mockUseUser.mockReturnValue({ authUser: null });
       mockUseRevenueCat.mockReturnValue({ isPro: false });
 
-      const { result } = renderHook(() => useScreenPerfLog('/(main)/chat'));
-      act(() => { result.current.markReady(); });
+      const { result } = await renderHook(() => useScreenPerfLog('/(main)/chat'));
+      await act(() => { result.current.markReady(); });
 
       expect(perfLog.logScreenLoad).not.toHaveBeenCalled();
     });
 
-    it('flushes the held load time once authUser resolves', () => {
+    it('flushes the held load time once authUser resolves', async () => {
       mockUseUser.mockReturnValue({ authUser: null });
       mockUseRevenueCat.mockReturnValue({ isPro: false });
 
-      const { result, rerender } = renderHook(() => useScreenPerfLog('/(main)/chat'));
-      act(() => {
+      const { result, rerender } = await renderHook(() => useScreenPerfLog('/(main)/chat'));
+      await act(() => {
         jest.advanceTimersByTime(500);
         result.current.markReady();
       });
       expect(perfLog.logScreenLoad).not.toHaveBeenCalled();
 
       mockUseUser.mockReturnValue({ authUser: { uid: 'uid-late' } });
-      act(() => { rerender({}); });
+      await rerender({});
 
       expect(perfLog.logScreenLoad).toHaveBeenCalledTimes(1);
       const [path, duration, opts] = (perfLog.logScreenLoad as jest.Mock).mock.calls[0];
@@ -115,20 +115,20 @@ describe('useScreenPerfLog', () => {
       expect(opts).toEqual({ userId: 'uid-late', isPro: false });
     });
 
-    it('reports the load only once when auth resolves after a successful write', () => {
-      const { result, rerender } = renderHook(() => useScreenPerfLog('/(main)/chat'));
-      act(() => { result.current.markReady(); });
-      act(() => { rerender({}); });
+    it('reports the load only once when auth resolves after a successful write', async () => {
+      const { result, rerender } = await renderHook(() => useScreenPerfLog('/(main)/chat'));
+      await act(() => { result.current.markReady(); });
+      await rerender({});
 
       expect(perfLog.logScreenLoad).toHaveBeenCalledTimes(1);
     });
   });
 
   describe('logOp', () => {
-    it('calls logOperation with correct args', () => {
-      const { result } = renderHook(() => useScreenPerfLog('/(main)/chat'));
+    it('calls logOperation with correct args', async () => {
+      const { result } = await renderHook(() => useScreenPerfLog('/(main)/chat'));
 
-      act(() => { result.current.logOp('chat_send', 2400); });
+      await act(() => { result.current.logOp('chat_send', 2400); });
 
       expect(perfLog.logOperation).toHaveBeenCalledWith(
         '/(main)/chat',
@@ -140,10 +140,10 @@ describe('useScreenPerfLog', () => {
   });
 
   describe('logError', () => {
-    it('calls logError with correct args', () => {
-      const { result } = renderHook(() => useScreenPerfLog('/(main)/chat'));
+    it('calls logError with correct args', async () => {
+      const { result } = await renderHook(() => useScreenPerfLog('/(main)/chat'));
 
-      act(() => { result.current.logError('network timeout'); });
+      await act(() => { result.current.logError('network timeout'); });
 
       expect(perfLog.logError).toHaveBeenCalledWith(
         '/(main)/chat',
@@ -154,34 +154,34 @@ describe('useScreenPerfLog', () => {
   });
 
   describe('stable callbacks', () => {
-    it('markReady reference does not change across re-renders', () => {
-      const { result, rerender } = renderHook(() => useScreenPerfLog('/(main)/chat'));
+    it('markReady reference does not change across re-renders', async () => {
+      const { result, rerender } = await renderHook(() => useScreenPerfLog('/(main)/chat'));
       const first = result.current.markReady;
-      rerender({});
+      await rerender({});
       expect(result.current.markReady).toBe(first);
     });
 
-    it('logOp reference does not change across re-renders', () => {
-      const { result, rerender } = renderHook(() => useScreenPerfLog('/(main)/chat'));
+    it('logOp reference does not change across re-renders', async () => {
+      const { result, rerender } = await renderHook(() => useScreenPerfLog('/(main)/chat'));
       const first = result.current.logOp;
-      rerender({});
+      await rerender({});
       expect(result.current.logOp).toBe(first);
     });
 
-    it('logError reference does not change across re-renders', () => {
-      const { result, rerender } = renderHook(() => useScreenPerfLog('/(main)/chat'));
+    it('logError reference does not change across re-renders', async () => {
+      const { result, rerender } = await renderHook(() => useScreenPerfLog('/(main)/chat'));
       const first = result.current.logError;
-      rerender({});
+      await rerender({});
       expect(result.current.logError).toBe(first);
     });
   });
   describe('signed out', () => {
-    it('logOp and logError write nothing', () => {
+    it('logOp and logError write nothing', async () => {
       mockUseUser.mockReturnValue({ authUser: null });
       mockUseRevenueCat.mockReturnValue({ isPro: false });
 
-      const { result } = renderHook(() => useScreenPerfLog('/(main)/chat'));
-      act(() => {
+      const { result } = await renderHook(() => useScreenPerfLog('/(main)/chat'));
+      await act(() => {
         result.current.logOp('chat_send', 2400);
         result.current.logError('boom');
       });
