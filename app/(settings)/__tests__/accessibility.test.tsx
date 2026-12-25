@@ -24,7 +24,7 @@ const setItem = AsyncStorage.setItem as jest.Mock;
 async function renderScreen(stored?: object, deviceReduceMotion = false) {
   getItem.mockResolvedValue(stored ? JSON.stringify(stored) : null);
   jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(deviceReduceMotion);
-  render(
+  await render(
     <AccessibilityPrefsProvider>
       <AccessibilityScreen />
     </AccessibilityPrefsProvider>,
@@ -34,7 +34,7 @@ async function renderScreen(stored?: object, deviceReduceMotion = false) {
 
 // Saving happens a microtask after the state change, so flush before asserting on it.
 async function press(el: Parameters<typeof fireEvent.press>[0]) {
-  fireEvent.press(el);
+  await fireEvent.press(el);
   await act(async () => {});
 }
 

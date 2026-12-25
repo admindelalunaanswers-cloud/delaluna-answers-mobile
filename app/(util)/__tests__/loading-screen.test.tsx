@@ -16,8 +16,8 @@ jest.mock('lottie-react-native', () => (props: unknown) => {
 });
 
 // The real provider, so Reduce Motion is read from the device as in the app.
-const renderInApp = (ui: React.ReactElement) =>
-  render(<AccessibilityPrefsProvider>{ui}</AccessibilityPrefsProvider>);
+const renderInApp = async (ui: React.ReactElement) =>
+  await render(<AccessibilityPrefsProvider>{ui}</AccessibilityPrefsProvider>);
 
 describe('LoadingScreen', () => {
   beforeEach(() => {
@@ -26,7 +26,7 @@ describe('LoadingScreen', () => {
   });
 
   it("reads as one element with the caller's message", async () => {
-    renderInApp(<LoadingScreen message="Creating your account..." />);
+    await renderInApp(<LoadingScreen message="Creating your account..." />);
     await act(async () => {});
 
     expect(screen.getByLabelText('Creating your account...').props.accessibilityState?.busy).toBe(true);
@@ -34,7 +34,7 @@ describe('LoadingScreen', () => {
 
   // The rotating sayings change every 3s; reading each would be noise.
   it('falls back to a steady "Loading" when cycling', async () => {
-    renderInApp(<LoadingScreen />);
+    await renderInApp(<LoadingScreen />);
     await act(async () => {});
 
     expect(screen.getByLabelText('Loading')).toBeTruthy();
@@ -42,7 +42,7 @@ describe('LoadingScreen', () => {
 
   // The bar was plain Views with no role or value.
   it('exposes progress as a progress bar', async () => {
-    renderInApp(<LoadingScreen progress={0.6} />);
+    await renderInApp(<LoadingScreen progress={0.6} />);
     await act(async () => {});
 
     const bar = screen.getByRole('progressbar', { name: 'Loading' });
@@ -51,7 +51,7 @@ describe('LoadingScreen', () => {
 
   it('stills the animation when Reduce Motion is on', async () => {
     (AccessibilityInfo.isReduceMotionEnabled as jest.Mock).mockResolvedValue(true);
-    renderInApp(<LoadingScreen />);
+    await renderInApp(<LoadingScreen />);
     await act(async () => {});
 
     expect(mockLottie.mock.calls.at(-1)[0]).toEqual(expect.objectContaining({ autoPlay: false, loop: false }));
@@ -60,7 +60,7 @@ describe('LoadingScreen', () => {
   it('stills the animation when Motion is set to Reduced in the app', async () => {
     const AsyncStorage = jest.requireMock('@react-native-async-storage/async-storage');
     AsyncStorage.getItem.mockResolvedValueOnce(JSON.stringify({ motion: 'reduced' }));
-    renderInApp(<LoadingScreen />);
+    await renderInApp(<LoadingScreen />);
     await act(async () => {});
 
     expect(mockLottie.mock.calls.at(-1)[0]).toEqual(expect.objectContaining({ autoPlay: false, loop: false }));

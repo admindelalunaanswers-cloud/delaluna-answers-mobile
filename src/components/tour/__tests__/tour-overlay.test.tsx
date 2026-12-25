@@ -47,7 +47,7 @@ jest.mock('@/src/services/analytics.service', () => ({
 const suppressedNow = () => mockSetSuppressed.mock.calls.at(-1)?.[0];
 
 async function renderTour() {
-  render(
+  await render(
     <TourProvider>
       <TourOverlay />
     </TourProvider>,
@@ -58,7 +58,7 @@ async function renderTour() {
 
 /** Give the overlay a size, then let the target search give up (nothing is registered here). */
 async function showStep() {
-  fireEvent(screen.getByTestId('tour-root'), 'layout', {
+  await fireEvent(screen.getByTestId('tour-root'), 'layout', {
     nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 844 } },
   });
   await act(async () => {
@@ -102,11 +102,11 @@ describe('TourOverlay', () => {
         <TourOverlay />
       </TourProvider>
     );
-    const { rerender } = render(tree);
+    const { rerender } = await render(tree);
     await act(async () => {});
 
     mockUser = { ...mockUser, userDoc: { ...mockUser.userDoc } };
-    rerender(
+    await rerender(
       <TourProvider>
         <TourOverlay />
       </TourProvider>,
@@ -132,7 +132,7 @@ describe('TourOverlay', () => {
 
   it('records a decline so it is not offered again', async () => {
     await renderTour();
-    fireEvent.press(screen.getByRole('button', { name: "I'll explore on my own" }));
+    await fireEvent.press(screen.getByRole('button', { name: "I'll explore on my own" }));
     await act(async () => {});
     expect(AsyncStorage.setItem).toHaveBeenCalledWith(TOUR_SEEN_KEY, 'constellation_v1');
     expect(screen.queryByText('Show me around')).toBeNull();
@@ -140,7 +140,7 @@ describe('TourOverlay', () => {
 
   it('walks the steps, names each one with its position, and goes back', async () => {
     await renderTour();
-    fireEvent.press(screen.getByRole('button', { name: 'Show me around' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Show me around' }));
     await showStep();
 
     const total = TOUR_STEPS.length;
@@ -148,25 +148,25 @@ describe('TourOverlay', () => {
     // No Back on the first step.
     expect(screen.queryByRole('button', { name: 'Back' })).toBeNull();
 
-    fireEvent.press(screen.getByRole('button', { name: 'Next' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Next' }));
     await showStep();
     expect(screen.getByRole('header', { name: `Step 2 of ${total}. ${TOUR_STEPS[1].title}` })).toBeTruthy();
     // Sections that refresh say when. The natal chart never changes, so no schedule.
     expect(TOUR_STEPS[1].schedule).toBeUndefined();
     expect(TOUR_STEPS.find((s) => s.id === 'date_switcher')?.schedule).toBe('New every day at midnight');
 
-    fireEvent.press(screen.getByRole('button', { name: 'Back' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Back' }));
     await showStep();
     expect(screen.getByRole('header', { name: `Step 1 of ${total}. ${TOUR_STEPS[0].title}` })).toBeTruthy();
   });
 
   it('shows when a section refreshes', async () => {
     await renderTour();
-    fireEvent.press(screen.getByRole('button', { name: 'Show me around' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Show me around' }));
     const index = TOUR_STEPS.findIndex((s) => s.id === 'date_switcher');
     for (let i = 0; i < index; i++) {
       await showStep();
-      fireEvent.press(screen.getByRole('button', { name: 'Next' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Next' }));
     }
     await showStep();
     expect(screen.getByText('New every day at midnight')).toBeTruthy();
@@ -175,11 +175,11 @@ describe('TourOverlay', () => {
   // Display only — the overlay imports nothing that can send or bill a chat.
   it('shows a scripted tarot example with its spread, face up under reduced motion', async () => {
     await renderTour();
-    fireEvent.press(screen.getByRole('button', { name: 'Show me around' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Show me around' }));
     const index = TOUR_STEPS.findIndex((s) => s.id === 'chat_tarot');
     for (let i = 0; i < index; i++) {
       await showStep();
-      fireEvent.press(screen.getByRole('button', { name: 'Next' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Next' }));
     }
     await showStep();
     expect(screen.getByLabelText('Example question: What energies are influencing me right now?')).toBeTruthy();
@@ -192,17 +192,17 @@ describe('TourOverlay', () => {
   // the user behind a dimmed screen with no card.
   it('shows the card without a spotlight when the target is missing', async () => {
     await renderTour();
-    fireEvent.press(screen.getByRole('button', { name: 'Show me around' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Show me around' }));
     await showStep();
     expect(screen.getByRole('button', { name: 'Skip tour' })).toBeTruthy();
   });
 
   it('skips from any step and records it', async () => {
     await renderTour();
-    fireEvent.press(screen.getByRole('button', { name: 'Show me around' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Show me around' }));
     await showStep();
     expect(suppressedNow()).toBe(true);
-    fireEvent.press(screen.getByRole('button', { name: 'Skip tour' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Skip tour' }));
     await act(async () => {});
 
     expect(suppressedNow()).toBe(false);
@@ -213,12 +213,12 @@ describe('TourOverlay', () => {
   // No "you're done" screen: Finish on the last step closes the tour outright.
   it('closes on Finish, records it, and turns reporting back on', async () => {
     await renderTour();
-    fireEvent.press(screen.getByRole('button', { name: 'Show me around' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Show me around' }));
     for (let i = 0; i < TOUR_STEPS.length; i++) {
       await showStep();
       expect(suppressedNow()).toBe(true);
       const label = i === TOUR_STEPS.length - 1 ? 'Finish' : 'Next';
-      fireEvent.press(screen.getByRole('button', { name: label }));
+      await fireEvent.press(screen.getByRole('button', { name: label }));
     }
     await act(async () => {});
 

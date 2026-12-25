@@ -24,18 +24,18 @@ describe('sectionsInView', () => {
 });
 
 describe('useSectionsReached', () => {
-  it('reports each section once, as it scrolls into view', () => {
+  it('reports each section once, as it scrolls into view', async () => {
     const onReach = jest.fn();
-    const { result } = renderHook(() => useSectionsReached(onReach));
+    const { result } = await renderHook(() => useSectionsReached(onReach));
 
-    act(() => {
+    await act(() => {
       result.current.onViewportLayout(layout(0, 500));
       result.current.onLayout('a')(layout(0, 300));
       result.current.onLayout('b')(layout(900, 300));
     });
     expect(onReach.mock.calls).toEqual([['a']]);
 
-    act(() => {
+    await act(() => {
       result.current.onScroll(scroll(600));
       result.current.onScroll(scroll(0));
       result.current.onScroll(scroll(600));
@@ -44,19 +44,19 @@ describe('useSectionsReached', () => {
   });
 
   // A section seen as a loading skeleton hasn't been read.
-  it('waits until enabled, then counts what is already on screen', () => {
+  it('waits until enabled, then counts what is already on screen', async () => {
     const onReach = jest.fn();
-    const { result, rerender } = renderHook(({ enabled }: { enabled: boolean }) => useSectionsReached(onReach, enabled), {
+    const { result, rerender } = await renderHook(({ enabled }: { enabled: boolean }) => useSectionsReached(onReach, enabled), {
       initialProps: { enabled: false },
     });
 
-    act(() => {
+    await act(() => {
       result.current.onViewportLayout(layout(0, 500));
       result.current.onLayout('a')(layout(0, 300));
     });
     expect(onReach).not.toHaveBeenCalled();
 
-    rerender({ enabled: true });
+    await rerender({ enabled: true });
     expect(onReach.mock.calls).toEqual([['a']]);
   });
 });

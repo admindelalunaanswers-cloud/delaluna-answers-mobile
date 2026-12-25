@@ -1,6 +1,7 @@
 import { createHash, randomInt } from "crypto";
-import * as admin from "firebase-admin";
-import { FieldValue, Timestamp } from "firebase-admin/firestore";
+import { initializeApp } from "firebase-admin/app";
+import { getAuth } from "firebase-admin/auth";
+import { DocumentReference, FieldValue, getFirestore, Timestamp } from "firebase-admin/firestore";
 import { defineSecret, projectID } from "firebase-functions/params";
 import {
   onDocumentCreated,
@@ -67,8 +68,8 @@ const adminEmails = defineSecret("ADMIN_EMAILS");
 const revenueCatSecretKey = defineSecret("REVENUECAT_KEY_V2");
 
 // ─── Init ─────────────────────────────────────────────────────────────────────
-admin.initializeApp();
-const db = admin.firestore();
+initializeApp();
+const db = getFirestore();
 
 const isEmulator = process.env.FUNCTIONS_EMULATOR === "true";
 console.log(
@@ -380,7 +381,7 @@ export const sendVerificationCode = onCall(
     // ID token is cached for up to an hour, so right after an email change the
     // token still carries the old address and we'd mail the code there.
     // verifyCode compares against this same source, so the two stay in step.
-    const authUser = await admin.auth().getUser(uid);
+    const authUser = await getAuth().getUser(uid);
     const email = authUser.email;
 
     if (!email) {
@@ -472,7 +473,7 @@ export const verifyCode = onCall({ invoker: "public" }, async (request) => {
   // Read the address off the Auth record rather than request.auth.token.email:
   // the ID token is cached for up to an hour, so a token minted before the
   // email change would still carry the old address.
-  const authUser = await admin.auth().getUser(uid);
+  const authUser = await getAuth().getUser(uid);
   const currentEmail = (authUser.email ?? "").toLowerCase();
 
   // The check and the attempt it spends happen in one transaction. Read, compare
@@ -564,7 +565,7 @@ export const verifyCode = onCall({ invoker: "public" }, async (request) => {
   // so this doesn't throw NOT_FOUND if the users/{uid} doc is ever missing
   // or out of sync with the Auth user (e.g. cleared independently in a
   // local emulator, or a signup that errored after creating the Auth user).
-  await admin.auth().updateUser(uid, { emailVerified: true });
+  await getAuth().updateUser(uid, { emailVerified: true });
   await db
     .collection("users")
     .doc(uid)
@@ -599,7 +600,7 @@ export const syncAdminClaim = onCall(
     // token is cached for up to an hour, so a token issued before an email
     // change (or before emailVerified was reset by one) can misrepresent both
     // fields — and this is the function that hands out the admin claim.
-    const userRecord = await admin.auth().getUser(uid);
+    const userRecord = await getAuth().getUser(uid);
     const email = (userRecord.email ?? "").toLowerCase();
     const emailVerified = userRecord.emailVerified === true;
 
@@ -627,7 +628,7 @@ export const syncAdminClaim = onCall(
     } else {
       delete nextClaims.admin;
     }
-    await admin.auth().setCustomUserClaims(uid, nextClaims);
+    await getAuth().setCustomUserClaims(uid, nextClaims);
 
     // Mirror to Firestore for client-side UI (e.g. showing the admin tab).
     // Privilege itself is enforced via the auth claim, not this field.
@@ -662,7 +663,7 @@ export const revokeMyRefreshTokens = onCall(
     if (!request.auth) {
       throw new HttpsError("unauthenticated", "Must be signed in.");
     }
-    await admin.auth().revokeRefreshTokens(request.auth.uid);
+    await getAuth().revokeRefreshTokens(request.auth.uid);
     return { revoked: true };
   },
 );
@@ -701,7 +702,7 @@ interface ExpoPushMessage {
  * have nothing to read and the archive only holds answered turns anyway.
  */
 export const clearDailyChatHistory = onSchedule("every day 00:00", async () => {
-  const cutoff = admin.firestore.Timestamp.fromMillis(
+  const cutoff = Timestamp.fromMillis(
     Date.now() - 24 * 60 * 60 * 1000,
   );
 
@@ -1409,7 +1410,7 @@ function requireAdminActingOnOther(
 async function assertTargetIsNotAdmin(targetUid: string): Promise<void> {
   let target;
   try {
-    target = await admin.auth().getUser(targetUid);
+    target = await getAuth().getUser(targetUid);
   } catch {
     throw new HttpsError("not-found", "No such user.");
   }
@@ -1447,15 +1448,14 @@ export const setUserDisabled = onCall(
     const adminUid = requireAdminActingOnOther(request, input.targetUid);
     await assertTargetIsNotAdmin(input.targetUid);
 
-    await admin
-      .auth()
+    await getAuth()
       .updateUser(input.targetUid, { disabled: input.disabled });
 
     if (input.disabled) {
       // Order matters: disable first, then revoke. Revoking first would leave a
       // window where the user could obtain a fresh token from a still-enabled
       // account and keep it for another hour.
-      await admin.auth().revokeRefreshTokens(input.targetUid);
+      await getAuth().revokeRefreshTokens(input.targetUid);
     }
 
     await db
@@ -1619,7 +1619,7 @@ export const submitFeedback = onCall(
     // Only with consent, and off the Auth record — the ID token can carry a
     // stale address for up to an hour after an email change.
     const contactEmail = input.allowFollowUp
-      ? ((await admin.auth().getUser(uid)).email ?? null)
+      ? ((await getAuth().getUser(uid)).email ?? null)
       : null;
 
     const throttleRef = db.collection("feedbackThrottle").doc(uid);
@@ -1930,7 +1930,7 @@ async function purchasedChatCredits(uid: string): Promise<number> {
  */
 async function refundChatQuestion(
   uid: string,
-  msgRef: admin.firestore.DocumentReference,
+  msgRef: DocumentReference,
 ): Promise<void> {
   const usageRef = db.collection("users").doc(uid).collection("chatUsage");
 
@@ -2322,8 +2322,7 @@ async function sendBreakdownReadyPush(
   // Check the Auth record, not users/{uid}.isEmailVerified — the mirror is a
   // display field that can lag an email change, and historically the client
   // could seed it at signup.
-  const verified = await admin
-    .auth()
+  const verified = await getAuth()
     .getUser(userId)
     .then((u) => u.emailVerified)
     .catch(() => false);
@@ -2784,7 +2783,7 @@ const GENERATION_MODERATED_FEATURE: Record<string, string> = {
 /** Admins are exempt from generation limits, as they are from chat metering. */
 async function isAdminUid(uid: string): Promise<boolean> {
   try {
-    const user = await admin.auth().getUser(uid);
+    const user = await getAuth().getUser(uid);
     return (user.customClaims ?? {}).admin === true;
   } catch {
     return false;

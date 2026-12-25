@@ -1,6 +1,7 @@
 import React from 'react';
 import { Alert, TextInput } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { pressWithoutAwaitingHandler } from '@/test-utils/press-pending';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 
 import Login from '@/app/(auth)/login';
@@ -61,11 +62,9 @@ const deferred = () => {
 };
 
 const fillAndSubmit = async () => {
-  fireEvent.changeText(screen.getByLabelText('Email'), 'luna@example.com');
-  fireEvent.changeText(screen.getByLabelText('Password'), 'wrong-password');
-  await act(async () => {
-    fireEvent.press(screen.getByRole('button', { name: 'Login' }));
-  });
+  await fireEvent.changeText(screen.getByLabelText('Email'), 'luna@example.com');
+  await fireEvent.changeText(screen.getByLabelText('Password'), 'wrong-password');
+  await pressWithoutAwaitingHandler(screen.getByRole('button', { name: 'Login' }));
 };
 
 describe('Login', () => {
@@ -85,8 +84,8 @@ describe('Login', () => {
    * "Login", so Voice Control's "Tap Login" did not match its spoken name
    * (WCAG 2.5.3 Label in Name).
    */
-  it('names the login button by its visible text', () => {
-    render(<Login />);
+  it('names the login button by its visible text', async () => {
+    await render(<Login />);
 
     const button = screen.getByRole('button', { name: 'Login' });
     expect(button.props.accessibilityLabel).toBeUndefined();
@@ -96,7 +95,7 @@ describe('Login', () => {
     const pending = deferred();
     signIn.mockReturnValue(pending.promise);
 
-    render(<Login />);
+    await render(<Login />);
     await fillAndSubmit();
 
     const button = screen.getByRole('button', { name: 'Signing in…' });
@@ -113,7 +112,7 @@ describe('Login', () => {
   it('returns focus to the password field after incorrect credentials', async () => {
     signIn.mockRejectedValue(Object.assign(new Error('raw'), { code: 'auth/invalid-credential' }));
 
-    render(<Login />);
+    await render(<Login />);
     await fillAndSubmit();
 
     expect(alertSpy).toHaveBeenCalledWith(
@@ -126,7 +125,7 @@ describe('Login', () => {
     // tells us which field it was called on.
     const focus = (TextInput as any).prototype.focus as jest.Mock;
     focus.mockClear();
-    act(() => {
+    await act(() => {
       alertSpy.mock.calls[0][2][0].onPress();
     });
 
@@ -135,15 +134,14 @@ describe('Login', () => {
   });
 
   it('returns focus to the email field when it is missing', async () => {
-    render(<Login />);
-    fireEvent.changeText(screen.getByLabelText('Password'), 'secret');
-    await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Login' }));
-    });
+    await render(<Login />);
+    await fireEvent.changeText(screen.getByLabelText('Password'), 'secret');
+    await fireEvent.press(screen.getByRole('button', { name: 'Login' }));
+    await act(async () => {});
 
     const focus = (TextInput as any).prototype.focus as jest.Mock;
     focus.mockClear();
-    act(() => {
+    await act(() => {
       alertSpy.mock.calls[0][2][0].onPress();
     });
 
@@ -151,10 +149,10 @@ describe('Login', () => {
     expect(focus.mock.contexts[0].props.accessibilityLabel).toBe('Email');
   });
 
-  it('labels the password visibility toggle by what it will do', () => {
-    render(<Login />);
+  it('labels the password visibility toggle by what it will do', async () => {
+    await render(<Login />);
 
-    fireEvent.press(screen.getByRole('button', { name: 'Show password' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Show password' }));
     expect(screen.getByRole('button', { name: 'Hide password' })).toBeTruthy();
   });
 });

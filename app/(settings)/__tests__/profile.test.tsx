@@ -1,7 +1,8 @@
 import React from 'react';
 import { AccessibilityInfo } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
+import { pressWithoutAwaitingHandler } from '@/test-utils/press-pending';
 import { reauthenticateWithCredential } from 'firebase/auth';
 import { router } from 'expo-router';
 
@@ -86,66 +87,64 @@ describe('ProfileScreen', () => {
   });
 
   // Icon-only, and the main way to change your picture.
-  it('names the avatar edit button', () => {
-    render(<ProfileScreen />);
+  it('names the avatar edit button', async () => {
+    await render(<ProfileScreen />);
 
-    fireEvent.press(screen.getByRole('button', { name: 'Change profile image' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Change profile image' }));
     expect(router.push).toHaveBeenCalledWith('/(settings)/select-avatar');
   });
 
   // Reopening the sheet from Profile also records it as seen, so Home won't
   // show it again afterwards.
   it("reopens What's new and marks it seen", async () => {
-    render(<ProfileScreen />);
+    await render(<ProfileScreen />);
 
     expect(screen.queryByRole('header', { name: "What's new in Delaluna" })).toBeNull();
-    await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: "What's new" }));
-    });
+    await fireEvent.press(screen.getByRole('button', { name: "What's new" }));
+    await act(async () => {});
 
     expect(screen.getByRole('header', { name: "What's new in Delaluna" })).toBeTruthy();
     expect(AsyncStorage.setItem).toHaveBeenCalledWith('whatsNew:lastSeen:v1', expect.any(String));
   });
 
   // The badge is ~30pt; the hit slop is what makes it a 44pt target.
-  it('gives the avatar edit button a touch target larger than the badge', () => {
-    render(<ProfileScreen />);
+  it('gives the avatar edit button a touch target larger than the badge', async () => {
+    await render(<ProfileScreen />);
 
     expect(screen.getByRole('button', { name: 'Change profile image' }).props.hitSlop).toEqual({
       top: 7, bottom: 7, left: 7, right: 7,
     });
   });
 
-  it('marks the section labels as headings', () => {
-    render(<ProfileScreen />);
+  it('marks the section labels as headings', async () => {
+    await render(<ProfileScreen />);
 
     expect(screen.getByRole('header', { name: 'ACCOUNT' })).toBeTruthy();
     expect(screen.getByRole('header', { name: 'BIRTH DETAILS' })).toBeTruthy();
   });
 
   // Label and value used to be two separate stops.
-  it('reads each detail row as one element', () => {
-    render(<ProfileScreen />);
+  it('reads each detail row as one element', async () => {
+    await render(<ProfileScreen />);
 
     // The nearest host View above the label is the row itself.
     let row = screen.getByText('First name').parent;
     while (row && (row.type as unknown) !== 'View') row = row.parent;
     expect(row!.props.accessible).toBe(true);
-    expect(row!.findByProps({ children: 'Luna' })).toBeTruthy();
+    expect(within(row!).getByText('Luna')).toBeTruthy();
   });
 
   // The visible "Copied" lasts 1.5s and isn't where focus is.
   it('announces that the user ID was copied', async () => {
-    render(<ProfileScreen />);
+    await render(<ProfileScreen />);
 
-    await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: /User ID/ }));
-    });
+    await fireEvent.press(screen.getByRole('button', { name: /User ID/ }));
+    await act(async () => {});
     expect(announce).toHaveBeenCalledWith('User ID copied');
   });
 
-  it('gives every settings action a button role', () => {
-    render(<ProfileScreen />);
+  it('gives every settings action a button role', async () => {
+    await render(<ProfileScreen />);
 
     for (const name of [
       'Edit Profile',
@@ -166,11 +165,11 @@ describe('ProfileScreen', () => {
     }
   });
 
-  it('opens the paywall in place from Upgrade to Premium', () => {
+  it('opens the paywall in place from Upgrade to Premium', async () => {
     const { presentPaywall } = jest.requireMock('@/src/context/revenuecat-context').useRevenueCat();
-    render(<ProfileScreen />);
+    await render(<ProfileScreen />);
 
-    fireEvent.press(screen.getByRole('button', { name: /Upgrade to Premium/ }));
+    await fireEvent.press(screen.getByRole('button', { name: /Upgrade to Premium/ }));
 
     expect(presentPaywall).toHaveBeenCalledTimes(1);
     expect(router.push).not.toHaveBeenCalledWith('/(settings)/paywall');
@@ -179,8 +178,8 @@ describe('ProfileScreen', () => {
   // The icon is a font glyph, so on iOS it joined the derived label as an
   // empty part: ", Edit Profile". The mocked icon renders nothing, so check
   // the label is set outright rather than derived.
-  it('names the icon buttons outright', () => {
-    render(<ProfileScreen />);
+  it('names the icon buttons outright', async () => {
+    await render(<ProfileScreen />);
 
     for (const name of ['Edit Profile', 'Change Theme']) {
       expect(screen.getByRole('button', { name })).toHaveProp('accessibilityLabel', name);
@@ -195,16 +194,14 @@ describe('ProfileScreen', () => {
         finish = r;
       }),
     );
-    render(<ProfileScreen />);
+    await render(<ProfileScreen />);
 
-    fireEvent.press(screen.getByRole('button', { name: 'Delete account' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Delete account' }));
     expect(screen.getByRole('header', { name: 'Delete your account?' })).toBeTruthy();
-    fireEvent.changeText(screen.getByLabelText('Password'), 'secret');
+    await fireEvent.changeText(screen.getByLabelText('Password'), 'secret');
 
     const confirm = screen.getAllByRole('button', { name: 'Delete account' }).at(-1)!;
-    await act(async () => {
-      fireEvent.press(confirm);
-    });
+    await pressWithoutAwaitingHandler(confirm);
 
     const busy = screen.getByRole('button', { name: 'Deleting account' });
     expect(busy.props.accessibilityState).toEqual(expect.objectContaining({ busy: true }));

@@ -61,13 +61,13 @@ describe('connection fields', () => {
   });
 
   // The label beside a Switch isn't its name.
-  it('names the Use my chart switch', () => {
-    render(<DelalunaToggle label="Use my chart" value={false} onToggle={jest.fn()} />);
+  it('names the Use my chart switch', async () => {
+    await render(<DelalunaToggle label="Use my chart" value={false} onToggle={jest.fn()} />);
     expect(screen.getByRole('switch', { name: 'Use my chart' })).toBeTruthy();
   });
 
-  it('names text inputs by person, and hides the duplicate caption', () => {
-    render(
+  it('names text inputs by person, and hides the duplicate caption', async () => {
+    await render(
       <DelalunaInputRow
         person={PERSON}
         fields={[{ label: 'First Name', type: 'text' }]}
@@ -78,28 +78,28 @@ describe('connection fields', () => {
     expect(screen.queryByText('FIRST NAME')).toBeNull();
   });
 
-  it('exposes pronouns as radios under a person-named group', () => {
+  it('exposes pronouns as radios under a person-named group', async () => {
     const onChange = jest.fn();
-    render(<PronounsField person={PERSON} value="They/Them" onChange={onChange} />);
+    await render(<PronounsField person={PERSON} value="They/Them" onChange={onChange} />);
 
     expect(screen.getByLabelText('Second Individual, pronouns')).toBeTruthy();
     expect(screen.getByRole('radio', { name: 'They/Them' }).props.accessibilityState?.checked).toBe(true);
-    fireEvent.press(screen.getByRole('radio', { name: 'He/Him' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'He/Him' }));
     expect(onChange).toHaveBeenCalledWith({ Pronouns: 'He/Him' });
   });
 
   describe('birthday', () => {
-    it('names the field and the calendar button by person', () => {
-      render(<ConnectionsBirthdayField person={PERSON} value="" onChange={jest.fn()} />);
+    it('names the field and the calendar button by person', async () => {
+      await render(<ConnectionsBirthdayField person={PERSON} value="" onChange={jest.fn()} />);
 
       expect(screen.getByLabelText('Second Individual, birthday')).toBeTruthy();
-      fireEvent.press(screen.getByRole('button', { name: 'Choose birthday from a calendar, Second Individual' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Choose birthday from a calendar, Second Individual' }));
       expect(screen.getByRole('button', { name: 'Type birthday instead, Second Individual' })).toBeTruthy();
     });
 
     // Locked was only a dimmer icon.
-    it('reports the calendar as disabled once locked', () => {
-      render(<ConnectionsBirthdayField person={PERSON} value="03/15/1990" onChange={jest.fn()} editable={false} />);
+    it('reports the calendar as disabled once locked', async () => {
+      await render(<ConnectionsBirthdayField person={PERSON} value="03/15/1990" onChange={jest.fn()} editable={false} />);
 
       expect(screen.getByRole('button', { name: /calendar/ })).toBeDisabled();
     });
@@ -111,9 +111,9 @@ describe('connection fields', () => {
      * text. The picker, "I don't know" and "Enter time" could still change a
      * locked time.
      */
-    it('blocks every way of changing it', () => {
+    it('blocks every way of changing it', async () => {
       const onChange = jest.fn();
-      render(
+      await render(
         <ConnectionsTimeOfBirthField person={PERSON} value="3:45 PM" onChange={onChange} editable={false} />,
       );
 
@@ -121,7 +121,7 @@ describe('connection fields', () => {
       const choose = screen.getByRole('button', { name: /Choose time of birth/ });
       expect(choose).toBeDisabled();
       // And a press really does nothing (TouchableOpacity also honours accessibilityState.disabled).
-      fireEvent.press(choose);
+      await fireEvent.press(choose);
       expect(mockPicker).not.toHaveBeenCalled();
       expect(screen.queryByRole('button', { name: /I don't know/ })).toBeNull();
       expect(onChange).not.toHaveBeenCalled();
@@ -129,22 +129,22 @@ describe('connection fields', () => {
 
     // The picker can already be open when the field locks (the change count
     // arrives from Firestore after the form renders); its change must not land.
-    it('ignores a change from a picker that was already open', () => {
+    it('ignores a change from a picker that was already open', async () => {
       const onChange = jest.fn();
-      const { rerender } = render(<ConnectionsTimeOfBirthField value="" onChange={onChange} editable />);
-      fireEvent.press(screen.getByRole('button', { name: 'Choose time of birth' }));
+      const { rerender } = await render(<ConnectionsTimeOfBirthField value="" onChange={onChange} editable />);
+      await fireEvent.press(screen.getByRole('button', { name: 'Choose time of birth' }));
 
-      rerender(<ConnectionsTimeOfBirthField value="" onChange={onChange} editable={false} />);
+      await rerender(<ConnectionsTimeOfBirthField value="" onChange={onChange} editable={false} />);
       const picker = mockPicker.mock.calls.at(-1)[0];
-      act(() => {
+      await act(() => {
         picker.onChange({}, new Date(2000, 0, 1, 15, 45));
       });
 
       expect(onChange).not.toHaveBeenCalled();
     });
 
-    it('hides Enter time when the time is unknown and locked', () => {
-      render(<ConnectionsTimeOfBirthField person={PERSON} value="" isUnknown onChange={jest.fn()} editable={false} />);
+    it('hides Enter time when the time is unknown and locked', async () => {
+      await render(<ConnectionsTimeOfBirthField person={PERSON} value="" isUnknown onChange={jest.fn()} editable={false} />);
 
       expect(screen.getByLabelText('Second Individual, time of birth, unknown')).toBeTruthy();
       expect(screen.queryByRole('button', { name: /Enter time of birth/ })).toBeNull();
@@ -152,8 +152,8 @@ describe('connection fields', () => {
   });
 
   describe('place of birth', () => {
-    it('says which person "I don\'t know" is for', () => {
-      render(<ConnectionsPlaceOfBirthField person={PERSON} value="" birthday="" onChange={jest.fn()} />);
+    it('says which person "I don\'t know" is for', async () => {
+      await render(<ConnectionsPlaceOfBirthField person={PERSON} value="" birthday="" onChange={jest.fn()} />);
       expect(
         screen.getByRole('button', { name: "I don't know the place of birth, Second Individual" }),
       ).toBeTruthy();
@@ -166,9 +166,9 @@ describe('connection fields', () => {
         { place_id: 1, display_name: 'Paris, France', lat: '48.8', lon: '2.3' },
         { place_id: 2, display_name: 'Paris, Texas', lat: '33.6', lon: '-95.5' },
       ]);
-      render(<ConnectionsPlaceOfBirthField person={PERSON} value="" birthday="" onChange={jest.fn()} />);
+      await render(<ConnectionsPlaceOfBirthField person={PERSON} value="" birthday="" onChange={jest.fn()} />);
 
-      fireEvent.changeText(screen.getByLabelText('Second Individual, place of birth'), 'Paris');
+      await fireEvent.changeText(screen.getByLabelText('Second Individual, place of birth'), 'Paris');
       await act(async () => {
         jest.advanceTimersByTime(600);
       });

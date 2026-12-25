@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-import { Image, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, TouchableOpacity, View, type ScrollViewInstance } from 'react-native';
 import { Text } from '@/src/components/app-text';
 
 import { router } from 'expo-router';
@@ -194,7 +194,7 @@ export default function HomeScreen() {
   const filteredRetrogrades = (activeHoroscope?.planetsRetrograde ?? []).filter(p => p.toLowerCase() !== 'none');
   const retrogrades = filteredRetrogrades.length > 0 ? filteredRetrogrades : [noRetrogradesLabel];
 
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const dateSwitcherDates = Object.keys(cardDraw).sort();
 
   // The tour's "Today's Cards" step: today's reading (the only one a free

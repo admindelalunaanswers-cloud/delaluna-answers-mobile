@@ -1,0 +1,4051 @@
+{
+  "generatedAt": "2026-11-30T04:14:34.225Z",
+  "engine": "src/services/astroEngine.ts via sweph (Moshier, Placidus)",
+  "defaults": "birth time unknown → 12:00; place unknown → 0°, 0°, UTC+0 (sign-up flow)",
+  "signs": [
+    {
+      "sign": "Aries",
+      "id": "aries",
+      "symbol": "♈",
+      "dates": "Mar 21 – Apr 19",
+      "element": "Fire",
+      "modality": "Cardinal",
+      "ruler": "Mars",
+      "birth": {
+        "date": "2000-04-05",
+        "time": "12:00",
+        "isBirthTimeUnknown": true,
+        "placeOfBirth": null,
+        "isPlaceOfBirthUnknown": true,
+        "lat": 0,
+        "lon": 0,
+        "timezone": 0
+      },
+      "omitted": [
+        "Chiron"
+      ],
+      "summary": {
+        "planets": [
+          {
+            "name": "Sun",
+            "sign": "Aries",
+            "house": 10,
+            "degree": 16,
+            "isRetrograde": false
+          },
+          {
+            "name": "Moon",
+            "sign": "Aries",
+            "house": 10,
+            "degree": 25,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mercury",
+            "sign": "Pisces",
+            "house": 9,
+            "degree": 19,
+            "isRetrograde": false
+          },
+          {
+            "name": "Venus",
+            "sign": "Pisces",
+            "house": 9,
+            "degree": 28,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mars",
+            "sign": "Taurus",
+            "house": 10,
+            "degree": 9,
+            "isRetrograde": false
+          },
+          {
+            "name": "Jupiter",
+            "sign": "Taurus",
+            "house": 10,
+            "degree": 10,
+            "isRetrograde": false
+          },
+          {
+            "name": "Saturn",
+            "sign": "Taurus",
+            "house": 10,
+            "degree": 16,
+            "isRetrograde": false
+          },
+          {
+            "name": "Uranus",
+            "sign": "Aquarius",
+            "house": 8,
+            "degree": 19,
+            "isRetrograde": false
+          },
+          {
+            "name": "Neptune",
+            "sign": "Aquarius",
+            "house": 7,
+            "degree": 6,
+            "isRetrograde": false
+          },
+          {
+            "name": "Pluto",
+            "sign": "Sagittarius",
+            "house": 5,
+            "degree": 12,
+            "isRetrograde": true
+          },
+          {
+            "name": "N. Node",
+            "sign": "Leo",
+            "house": 1,
+            "degree": 0,
+            "isRetrograde": true
+          },
+          {
+            "name": "S. Node",
+            "sign": "Aquarius",
+            "house": 7,
+            "degree": 0,
+            "isRetrograde": true
+          }
+        ],
+        "ascendant": {
+          "sign": "Cancer",
+          "degree": 12
+        },
+        "midheaven": {
+          "sign": "Aries",
+          "degree": 15
+        },
+        "moon": {
+          "sign": "Aries",
+          "phase": "Waxing Crescent",
+          "illumination": 1
+        }
+      },
+      "chart": {
+        "planets": [
+          {
+            "name": "Sun",
+            "symbol": "☉",
+            "color": "#ffffff",
+            "longitude": 16.004120806688864,
+            "sign": "Aries",
+            "signSymbol": "♈",
+            "degree": 16,
+            "minutes": 0,
+            "seconds": 14,
+            "speed": 0.9846632350369537,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Moon",
+            "symbol": "☽",
+            "color": "#ffffff",
+            "longitude": 25.61286420333644,
+            "sign": "Aries",
+            "signSymbol": "♈",
+            "degree": 25,
+            "minutes": 36,
+            "seconds": 46,
+            "speed": 14.036416164480434,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Mercury",
+            "symbol": "☿",
+            "color": "#ffffff",
+            "longitude": 349.4589505058849,
+            "sign": "Pisces",
+            "signSymbol": "♓",
+            "degree": 19,
+            "minutes": 27,
+            "seconds": 32,
+            "speed": 1.288131810863091,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Venus",
+            "symbol": "♀",
+            "color": "#ffffff",
+            "longitude": 358.4251829160132,
+            "sign": "Pisces",
+            "signSymbol": "♓",
+            "degree": 28,
+            "minutes": 25,
+            "seconds": 30,
+            "speed": 1.2342631398294044,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Mars",
+            "symbol": "♂",
+            "color": "#ffffff",
+            "longitude": 39.810459629151666,
+            "sign": "Taurus",
+            "signSymbol": "♉",
+            "degree": 9,
+            "minutes": 48,
+            "seconds": 37,
+            "speed": 0.7247221164906419,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Jupiter",
+            "symbol": "♃",
+            "color": "#ffffff",
+            "longitude": 40.19617746554662,
+            "sign": "Taurus",
+            "signSymbol": "♉",
+            "degree": 10,
+            "minutes": 11,
+            "seconds": 46,
+            "speed": 0.22847646251036355,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Saturn",
+            "symbol": "♄",
+            "color": "#ffffff",
+            "longitude": 46.022038251363014,
+            "sign": "Taurus",
+            "signSymbol": "♉",
+            "degree": 16,
+            "minutes": 1,
+            "seconds": 19,
+            "speed": 0.11746931970047214,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Uranus",
+            "symbol": "♅",
+            "color": "#ffffff",
+            "longitude": 319.83629823685214,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 19,
+            "minutes": 50,
+            "seconds": 10,
+            "speed": 0.03810155911214873,
+            "isRetrograde": false,
+            "house": 8
+          },
+          {
+            "name": "Neptune",
+            "symbol": "♆",
+            "color": "#ffffff",
+            "longitude": 306.27695836858004,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 6,
+            "minutes": 16,
+            "seconds": 37,
+            "speed": 0.017701521538821586,
+            "isRetrograde": false,
+            "house": 7
+          },
+          {
+            "name": "Pluto",
+            "symbol": "P",
+            "color": "#ffffff",
+            "longitude": 252.77993349416158,
+            "sign": "Sagittarius",
+            "signSymbol": "♐",
+            "degree": 12,
+            "minutes": 46,
+            "seconds": 47,
+            "speed": -0.011388974168328701,
+            "isRetrograde": true,
+            "house": 5
+          },
+          {
+            "name": "N. Node",
+            "symbol": "☊",
+            "color": "#ffffff",
+            "longitude": 120.53055118173104,
+            "sign": "Leo",
+            "signSymbol": "♌",
+            "degree": 0,
+            "minutes": 31,
+            "seconds": 49,
+            "speed": -0.19835071335354573,
+            "isRetrograde": true,
+            "house": 1
+          },
+          {
+            "name": "S. Node",
+            "symbol": "☋",
+            "color": "#ffffff",
+            "longitude": 300.53055118173097,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 0,
+            "minutes": 31,
+            "seconds": 49,
+            "speed": -0.19835071335354573,
+            "isRetrograde": true,
+            "house": 7
+          }
+        ],
+        "houses": {
+          "cusps": [
+            0,
+            102.97126137447158,
+            131.6337408556303,
+            162.74432380620328,
+            195.30334186450946,
+            226.55913677379928,
+            255.34672810448302,
+            282.97126137447157,
+            311.6337408556303,
+            342.7443238062033,
+            15.30334186450947,
+            46.559136773799274,
+            75.34672810448303
+          ],
+          "ascendant": 102.97126137447158,
+          "mc": 15.30334186450947
+        },
+        "moon": {
+          "longitude": 25.61286420333644,
+          "sign": "Aries",
+          "signSymbol": "♈",
+          "degree": 25,
+          "minutes": 36,
+          "phase": "Waxing Crescent",
+          "illumination": 1,
+          "sunMoonAngle": 9.61,
+          "isRetrograde": false
+        },
+        "ascendant": {
+          "sign": "Cancer",
+          "signSymbol": "♋",
+          "degree": 12,
+          "minutes": 58
+        },
+        "midheaven": {
+          "sign": "Aries",
+          "signSymbol": "♈",
+          "degree": 15,
+          "minutes": 18
+        }
+      }
+    },
+    {
+      "sign": "Taurus",
+      "id": "taurus",
+      "symbol": "♉",
+      "dates": "Apr 20 – May 20",
+      "element": "Earth",
+      "modality": "Fixed",
+      "ruler": "Venus",
+      "birth": {
+        "date": "2000-05-05",
+        "time": "12:00",
+        "isBirthTimeUnknown": true,
+        "placeOfBirth": null,
+        "isPlaceOfBirthUnknown": true,
+        "lat": 0,
+        "lon": 0,
+        "timezone": 0
+      },
+      "omitted": [
+        "Chiron"
+      ],
+      "summary": {
+        "planets": [
+          {
+            "name": "Sun",
+            "sign": "Taurus",
+            "house": 9,
+            "degree": 15,
+            "isRetrograde": false
+          },
+          {
+            "name": "Moon",
+            "sign": "Gemini",
+            "house": 10,
+            "degree": 3,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mercury",
+            "sign": "Taurus",
+            "house": 9,
+            "degree": 10,
+            "isRetrograde": false
+          },
+          {
+            "name": "Venus",
+            "sign": "Taurus",
+            "house": 9,
+            "degree": 5,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mars",
+            "sign": "Gemini",
+            "house": 10,
+            "degree": 1,
+            "isRetrograde": false
+          },
+          {
+            "name": "Jupiter",
+            "sign": "Taurus",
+            "house": 10,
+            "degree": 17,
+            "isRetrograde": false
+          },
+          {
+            "name": "Saturn",
+            "sign": "Taurus",
+            "house": 10,
+            "degree": 19,
+            "isRetrograde": false
+          },
+          {
+            "name": "Uranus",
+            "sign": "Aquarius",
+            "house": 7,
+            "degree": 20,
+            "isRetrograde": false
+          },
+          {
+            "name": "Neptune",
+            "sign": "Aquarius",
+            "house": 6,
+            "degree": 6,
+            "isRetrograde": false
+          },
+          {
+            "name": "Pluto",
+            "sign": "Sagittarius",
+            "house": 4,
+            "degree": 12,
+            "isRetrograde": true
+          },
+          {
+            "name": "N. Node",
+            "sign": "Cancer",
+            "house": 12,
+            "degree": 27,
+            "isRetrograde": true
+          },
+          {
+            "name": "S. Node",
+            "sign": "Capricorn",
+            "house": 6,
+            "degree": 27,
+            "isRetrograde": true
+          }
+        ],
+        "ascendant": {
+          "sign": "Leo",
+          "degree": 11
+        },
+        "midheaven": {
+          "sign": "Taurus",
+          "degree": 16
+        },
+        "moon": {
+          "sign": "Gemini",
+          "phase": "Waxing Crescent",
+          "illumination": 2
+        }
+      },
+      "chart": {
+        "planets": [
+          {
+            "name": "Sun",
+            "symbol": "☉",
+            "color": "#ffffff",
+            "longitude": 45.28924187984858,
+            "sign": "Taurus",
+            "signSymbol": "♉",
+            "degree": 15,
+            "minutes": 17,
+            "seconds": 21,
+            "speed": 0.968919083426621,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Moon",
+            "symbol": "☽",
+            "color": "#ffffff",
+            "longitude": 63.448883955352365,
+            "sign": "Gemini",
+            "signSymbol": "♊",
+            "degree": 3,
+            "minutes": 26,
+            "seconds": 55,
+            "speed": 14.754729998701185,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Mercury",
+            "symbol": "☿",
+            "color": "#ffffff",
+            "longitude": 40.973319280186416,
+            "sign": "Taurus",
+            "signSymbol": "♉",
+            "degree": 10,
+            "minutes": 58,
+            "seconds": 23,
+            "speed": 2.117297622486804,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Venus",
+            "symbol": "♀",
+            "color": "#ffffff",
+            "longitude": 35.39524801125988,
+            "sign": "Taurus",
+            "signSymbol": "♉",
+            "degree": 5,
+            "minutes": 23,
+            "seconds": 42,
+            "speed": 1.2308062108733644,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Mars",
+            "symbol": "♂",
+            "color": "#ffffff",
+            "longitude": 61.18974719848361,
+            "sign": "Gemini",
+            "signSymbol": "♊",
+            "degree": 1,
+            "minutes": 11,
+            "seconds": 23,
+            "speed": 0.7010411434778814,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Jupiter",
+            "symbol": "♃",
+            "color": "#ffffff",
+            "longitude": 47.24040261300856,
+            "sign": "Taurus",
+            "signSymbol": "♉",
+            "degree": 17,
+            "minutes": 14,
+            "seconds": 25,
+            "speed": 0.23816930917224063,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Saturn",
+            "symbol": "♄",
+            "color": "#ffffff",
+            "longitude": 49.75394881835849,
+            "sign": "Taurus",
+            "signSymbol": "♉",
+            "degree": 19,
+            "minutes": 45,
+            "seconds": 14,
+            "speed": 0.12862227225928122,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Uranus",
+            "symbol": "♅",
+            "color": "#ffffff",
+            "longitude": 320.66348320323294,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 20,
+            "minutes": 39,
+            "seconds": 48,
+            "speed": 0.016205045413290504,
+            "isRetrograde": false,
+            "house": 7
+          },
+          {
+            "name": "Neptune",
+            "symbol": "♆",
+            "color": "#ffffff",
+            "longitude": 306.5706636303348,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 6,
+            "minutes": 34,
+            "seconds": 14,
+            "speed": 0.0016451839095534084,
+            "isRetrograde": false,
+            "house": 6
+          },
+          {
+            "name": "Pluto",
+            "symbol": "P",
+            "color": "#ffffff",
+            "longitude": 252.24379218402558,
+            "sign": "Sagittarius",
+            "signSymbol": "♐",
+            "degree": 12,
+            "minutes": 14,
+            "seconds": 37,
+            "speed": -0.023258996769022742,
+            "isRetrograde": true,
+            "house": 4
+          },
+          {
+            "name": "N. Node",
+            "symbol": "☊",
+            "color": "#ffffff",
+            "longitude": 117.30256092937685,
+            "sign": "Cancer",
+            "signSymbol": "♋",
+            "degree": 27,
+            "minutes": 18,
+            "seconds": 9,
+            "speed": -0.1391705938658487,
+            "isRetrograde": true,
+            "house": 12
+          },
+          {
+            "name": "S. Node",
+            "symbol": "☋",
+            "color": "#ffffff",
+            "longitude": 297.3025609293768,
+            "sign": "Capricorn",
+            "signSymbol": "♑",
+            "degree": 27,
+            "minutes": 18,
+            "seconds": 9,
+            "speed": -0.1391705938658487,
+            "isRetrograde": true,
+            "house": 6
+          }
+        ],
+        "houses": {
+          "cusps": [
+            0,
+            131.20599190600652,
+            162.28149866792404,
+            194.8388041113627,
+            226.12844909041712,
+            254.94657342654244,
+            282.572381388018,
+            311.2059919060065,
+            342.28149866792404,
+            14.83880411136272,
+            46.12844909041711,
+            74.94657342654244,
+            102.57238138801802
+          ],
+          "ascendant": 131.20599190600652,
+          "mc": 46.12844909041711
+        },
+        "moon": {
+          "longitude": 63.448883955352365,
+          "sign": "Gemini",
+          "signSymbol": "♊",
+          "degree": 3,
+          "minutes": 26,
+          "phase": "Waxing Crescent",
+          "illumination": 2,
+          "sunMoonAngle": 18.16,
+          "isRetrograde": false
+        },
+        "ascendant": {
+          "sign": "Leo",
+          "signSymbol": "♌",
+          "degree": 11,
+          "minutes": 12
+        },
+        "midheaven": {
+          "sign": "Taurus",
+          "signSymbol": "♉",
+          "degree": 16,
+          "minutes": 7
+        }
+      }
+    },
+    {
+      "sign": "Gemini",
+      "id": "gemini",
+      "symbol": "♊",
+      "dates": "May 21 – Jun 20",
+      "element": "Air",
+      "modality": "Mutable",
+      "ruler": "Mercury",
+      "birth": {
+        "date": "2000-06-05",
+        "time": "12:00",
+        "isBirthTimeUnknown": true,
+        "placeOfBirth": null,
+        "isPlaceOfBirthUnknown": true,
+        "lat": 0,
+        "lon": 0,
+        "timezone": 0
+      },
+      "omitted": [
+        "Chiron"
+      ],
+      "summary": {
+        "planets": [
+          {
+            "name": "Sun",
+            "sign": "Gemini",
+            "house": 9,
+            "degree": 15,
+            "isRetrograde": false
+          },
+          {
+            "name": "Moon",
+            "sign": "Cancer",
+            "house": 11,
+            "degree": 27,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mercury",
+            "sign": "Cancer",
+            "house": 10,
+            "degree": 8,
+            "isRetrograde": false
+          },
+          {
+            "name": "Venus",
+            "sign": "Gemini",
+            "house": 9,
+            "degree": 13,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mars",
+            "sign": "Gemini",
+            "house": 10,
+            "degree": 22,
+            "isRetrograde": false
+          },
+          {
+            "name": "Jupiter",
+            "sign": "Taurus",
+            "house": 9,
+            "degree": 24,
+            "isRetrograde": false
+          },
+          {
+            "name": "Saturn",
+            "sign": "Taurus",
+            "house": 9,
+            "degree": 23,
+            "isRetrograde": false
+          },
+          {
+            "name": "Uranus",
+            "sign": "Aquarius",
+            "house": 6,
+            "degree": 20,
+            "isRetrograde": true
+          },
+          {
+            "name": "Neptune",
+            "sign": "Aquarius",
+            "house": 5,
+            "degree": 6,
+            "isRetrograde": true
+          },
+          {
+            "name": "Pluto",
+            "sign": "Sagittarius",
+            "house": 3,
+            "degree": 11,
+            "isRetrograde": true
+          },
+          {
+            "name": "N. Node",
+            "sign": "Cancer",
+            "house": 11,
+            "degree": 25,
+            "isRetrograde": false
+          },
+          {
+            "name": "S. Node",
+            "sign": "Capricorn",
+            "house": 5,
+            "degree": 25,
+            "isRetrograde": false
+          }
+        ],
+        "ascendant": {
+          "sign": "Virgo",
+          "degree": 12
+        },
+        "midheaven": {
+          "sign": "Gemini",
+          "degree": 15
+        },
+        "moon": {
+          "sign": "Cancer",
+          "phase": "Waxing Crescent",
+          "illumination": 13
+        }
+      },
+      "chart": {
+        "planets": [
+          {
+            "name": "Sun",
+            "symbol": "☉",
+            "color": "#ffffff",
+            "longitude": 75.1206442530162,
+            "sign": "Gemini",
+            "signSymbol": "♊",
+            "degree": 15,
+            "minutes": 7,
+            "seconds": 14,
+            "speed": 0.9574770677685676,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Moon",
+            "symbol": "☽",
+            "color": "#ffffff",
+            "longitude": 117.08284400236379,
+            "sign": "Cancer",
+            "signSymbol": "♋",
+            "degree": 27,
+            "minutes": 4,
+            "seconds": 58,
+            "speed": 14.746875319035366,
+            "isRetrograde": false,
+            "house": 11
+          },
+          {
+            "name": "Mercury",
+            "symbol": "☿",
+            "color": "#ffffff",
+            "longitude": 98.6266480725823,
+            "sign": "Cancer",
+            "signSymbol": "♋",
+            "degree": 8,
+            "minutes": 37,
+            "seconds": 35,
+            "speed": 1.1972916943855743,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Venus",
+            "symbol": "♀",
+            "color": "#ffffff",
+            "longitude": 73.5049838455766,
+            "sign": "Gemini",
+            "signSymbol": "♊",
+            "degree": 13,
+            "minutes": 30,
+            "seconds": 17,
+            "speed": 1.2287802633778897,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Mars",
+            "symbol": "♂",
+            "color": "#ffffff",
+            "longitude": 82.56221101378068,
+            "sign": "Gemini",
+            "signSymbol": "♊",
+            "degree": 22,
+            "minutes": 33,
+            "seconds": 43,
+            "speed": 0.6786814442243922,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Jupiter",
+            "symbol": "♃",
+            "color": "#ffffff",
+            "longitude": 54.534670943429454,
+            "sign": "Taurus",
+            "signSymbol": "♉",
+            "degree": 24,
+            "minutes": 32,
+            "seconds": 4,
+            "speed": 0.22951683174672552,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Saturn",
+            "symbol": "♄",
+            "color": "#ffffff",
+            "longitude": 53.69768506503208,
+            "sign": "Taurus",
+            "signSymbol": "♉",
+            "degree": 23,
+            "minutes": 41,
+            "seconds": 51,
+            "speed": 0.12310818823045679,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Uranus",
+            "symbol": "♅",
+            "color": "#ffffff",
+            "longitude": 320.7741244959425,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 20,
+            "minutes": 46,
+            "seconds": 26,
+            "speed": -0.00895947845936776,
+            "isRetrograde": true,
+            "house": 6
+          },
+          {
+            "name": "Neptune",
+            "symbol": "♆",
+            "color": "#ffffff",
+            "longitude": 306.3677067517091,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 6,
+            "minutes": 22,
+            "seconds": 3,
+            "speed": -0.01420577296997266,
+            "isRetrograde": true,
+            "house": 5
+          },
+          {
+            "name": "Pluto",
+            "symbol": "P",
+            "color": "#ffffff",
+            "longitude": 251.439078379568,
+            "sign": "Sagittarius",
+            "signSymbol": "♐",
+            "degree": 11,
+            "minutes": 26,
+            "seconds": 20,
+            "speed": -0.027011557210243994,
+            "isRetrograde": true,
+            "house": 3
+          },
+          {
+            "name": "N. Node",
+            "symbol": "☊",
+            "color": "#ffffff",
+            "longitude": 115.1789614093868,
+            "sign": "Cancer",
+            "signSymbol": "♋",
+            "degree": 25,
+            "minutes": 10,
+            "seconds": 44,
+            "speed": 0.0030076070248006934,
+            "isRetrograde": false,
+            "house": 11
+          },
+          {
+            "name": "S. Node",
+            "symbol": "☋",
+            "color": "#ffffff",
+            "longitude": 295.17896140938683,
+            "sign": "Capricorn",
+            "signSymbol": "♑",
+            "degree": 25,
+            "minutes": 10,
+            "seconds": 44,
+            "speed": 0.0030076070248006934,
+            "isRetrograde": false,
+            "house": 5
+          }
+        ],
+        "houses": {
+          "cusps": [
+            0,
+            162.87813922475092,
+            195.4374759336115,
+            226.6834182836176,
+            255.46227052186623,
+            283.0865729697741,
+            311.7574829137651,
+            342.87813922475095,
+            15.437475933611495,
+            46.683418283617584,
+            75.46227052186623,
+            103.08657296977414,
+            131.7574829137651
+          ],
+          "ascendant": 162.87813922475092,
+          "mc": 75.46227052186623
+        },
+        "moon": {
+          "longitude": 117.08284400236379,
+          "sign": "Cancer",
+          "signSymbol": "♋",
+          "degree": 27,
+          "minutes": 4,
+          "phase": "Waxing Crescent",
+          "illumination": 13,
+          "sunMoonAngle": 41.96,
+          "isRetrograde": false
+        },
+        "ascendant": {
+          "sign": "Virgo",
+          "signSymbol": "♍",
+          "degree": 12,
+          "minutes": 52
+        },
+        "midheaven": {
+          "sign": "Gemini",
+          "signSymbol": "♊",
+          "degree": 15,
+          "minutes": 27
+        }
+      }
+    },
+    {
+      "sign": "Cancer",
+      "id": "cancer",
+      "symbol": "♋",
+      "dates": "Jun 21 – Jul 22",
+      "element": "Water",
+      "modality": "Cardinal",
+      "ruler": "the Moon",
+      "birth": {
+        "date": "2000-07-07",
+        "time": "12:00",
+        "isBirthTimeUnknown": true,
+        "placeOfBirth": null,
+        "isPlaceOfBirthUnknown": true,
+        "lat": 0,
+        "lon": 0,
+        "timezone": 0
+      },
+      "omitted": [
+        "Chiron"
+      ],
+      "summary": {
+        "planets": [
+          {
+            "name": "Sun",
+            "sign": "Cancer",
+            "house": 10,
+            "degree": 15,
+            "isRetrograde": false
+          },
+          {
+            "name": "Moon",
+            "sign": "Libra",
+            "house": 12,
+            "degree": 2,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mercury",
+            "sign": "Cancer",
+            "house": 9,
+            "degree": 14,
+            "isRetrograde": true
+          },
+          {
+            "name": "Venus",
+            "sign": "Cancer",
+            "house": 10,
+            "degree": 22,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mars",
+            "sign": "Cancer",
+            "house": 9,
+            "degree": 13,
+            "isRetrograde": false
+          },
+          {
+            "name": "Jupiter",
+            "sign": "Gemini",
+            "house": 8,
+            "degree": 1,
+            "isRetrograde": false
+          },
+          {
+            "name": "Saturn",
+            "sign": "Taurus",
+            "house": 8,
+            "degree": 27,
+            "isRetrograde": false
+          },
+          {
+            "name": "Uranus",
+            "sign": "Aquarius",
+            "house": 5,
+            "degree": 20,
+            "isRetrograde": true
+          },
+          {
+            "name": "Neptune",
+            "sign": "Aquarius",
+            "house": 4,
+            "degree": 5,
+            "isRetrograde": true
+          },
+          {
+            "name": "Pluto",
+            "sign": "Sagittarius",
+            "house": 2,
+            "degree": 10,
+            "isRetrograde": true
+          },
+          {
+            "name": "N. Node",
+            "sign": "Cancer",
+            "house": 10,
+            "degree": 24,
+            "isRetrograde": false
+          },
+          {
+            "name": "S. Node",
+            "sign": "Capricorn",
+            "house": 4,
+            "degree": 24,
+            "isRetrograde": false
+          }
+        ],
+        "ascendant": {
+          "sign": "Libra",
+          "degree": 17
+        },
+        "midheaven": {
+          "sign": "Cancer",
+          "degree": 14
+        },
+        "moon": {
+          "sign": "Libra",
+          "phase": "Waxing Crescent",
+          "illumination": 39
+        }
+      },
+      "chart": {
+        "planets": [
+          {
+            "name": "Sun",
+            "symbol": "☉",
+            "color": "#ffffff",
+            "longitude": 105.66617801614535,
+            "sign": "Cancer",
+            "signSymbol": "♋",
+            "degree": 15,
+            "minutes": 39,
+            "seconds": 58,
+            "speed": 0.9534869566067986,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Moon",
+            "symbol": "☽",
+            "color": "#ffffff",
+            "longitude": 182.9348606765642,
+            "sign": "Libra",
+            "signSymbol": "♎",
+            "degree": 2,
+            "minutes": 56,
+            "seconds": 5,
+            "speed": 13.443020984851852,
+            "isRetrograde": false,
+            "house": 12
+          },
+          {
+            "name": "Mercury",
+            "symbol": "☿",
+            "color": "#ffffff",
+            "longitude": 104.07001949449186,
+            "sign": "Cancer",
+            "signSymbol": "♋",
+            "degree": 14,
+            "minutes": 4,
+            "seconds": 12,
+            "speed": -0.6085547427085609,
+            "isRetrograde": true,
+            "house": 9
+          },
+          {
+            "name": "Venus",
+            "symbol": "♀",
+            "color": "#ffffff",
+            "longitude": 112.82687576016022,
+            "sign": "Cancer",
+            "signSymbol": "♋",
+            "degree": 22,
+            "minutes": 49,
+            "seconds": 36,
+            "speed": 1.2293704480768124,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Mars",
+            "symbol": "♂",
+            "color": "#ffffff",
+            "longitude": 103.9572066404767,
+            "sign": "Cancer",
+            "signSymbol": "♋",
+            "degree": 13,
+            "minutes": 57,
+            "seconds": 25,
+            "speed": 0.6594022169964971,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Jupiter",
+            "symbol": "♃",
+            "color": "#ffffff",
+            "longitude": 61.47131305243595,
+            "sign": "Gemini",
+            "signSymbol": "♊",
+            "degree": 1,
+            "minutes": 28,
+            "seconds": 16,
+            "speed": 0.20039937135798433,
+            "isRetrograde": false,
+            "house": 8
+          },
+          {
+            "name": "Saturn",
+            "symbol": "♄",
+            "color": "#ffffff",
+            "longitude": 57.312203664737666,
+            "sign": "Taurus",
+            "signSymbol": "♉",
+            "degree": 27,
+            "minutes": 18,
+            "seconds": 43,
+            "speed": 0.09986147613634379,
+            "isRetrograde": false,
+            "house": 8
+          },
+          {
+            "name": "Uranus",
+            "symbol": "♅",
+            "color": "#ffffff",
+            "longitude": 320.12027345197123,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 20,
+            "minutes": 7,
+            "seconds": 12,
+            "speed": -0.030509127396534316,
+            "isRetrograde": true,
+            "house": 5
+          },
+          {
+            "name": "Neptune",
+            "symbol": "♆",
+            "color": "#ffffff",
+            "longitude": 305.71896851349754,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 5,
+            "minutes": 43,
+            "seconds": 8,
+            "speed": -0.025044790172945034,
+            "isRetrograde": true,
+            "house": 4
+          },
+          {
+            "name": "Pluto",
+            "symbol": "P",
+            "color": "#ffffff",
+            "longitude": 250.64812353908866,
+            "sign": "Sagittarius",
+            "signSymbol": "♐",
+            "degree": 10,
+            "minutes": 38,
+            "seconds": 53,
+            "speed": -0.020812952704580816,
+            "isRetrograde": true,
+            "house": 2
+          },
+          {
+            "name": "N. Node",
+            "symbol": "☊",
+            "color": "#ffffff",
+            "longitude": 114.66185821678445,
+            "sign": "Cancer",
+            "signSymbol": "♋",
+            "degree": 24,
+            "minutes": 39,
+            "seconds": 42,
+            "speed": 0.011608836030018187,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "S. Node",
+            "symbol": "☋",
+            "color": "#ffffff",
+            "longitude": 294.6618582167845,
+            "sign": "Capricorn",
+            "signSymbol": "♑",
+            "degree": 24,
+            "minutes": 39,
+            "seconds": 42,
+            "speed": 0.011608836030018187,
+            "isRetrograde": false,
+            "house": 4
+          }
+        ],
+        "houses": {
+          "cusps": [
+            0,
+            197.09615584980523,
+            228.21876020991783,
+            256.89127571349877,
+            284.515508358709,
+            313.29266723248134,
+            344.5367292291028,
+            17.0961558498052,
+            48.21876020991783,
+            76.89127571349877,
+            104.51550835870901,
+            133.29266723248136,
+            164.5367292291028
+          ],
+          "ascendant": 197.09615584980523,
+          "mc": 104.51550835870901
+        },
+        "moon": {
+          "longitude": 182.9348606765642,
+          "sign": "Libra",
+          "signSymbol": "♎",
+          "degree": 2,
+          "minutes": 56,
+          "phase": "Waxing Crescent",
+          "illumination": 39,
+          "sunMoonAngle": 77.27,
+          "isRetrograde": false
+        },
+        "ascendant": {
+          "sign": "Libra",
+          "signSymbol": "♎",
+          "degree": 17,
+          "minutes": 5
+        },
+        "midheaven": {
+          "sign": "Cancer",
+          "signSymbol": "♋",
+          "degree": 14,
+          "minutes": 30
+        }
+      }
+    },
+    {
+      "sign": "Leo",
+      "id": "leo",
+      "symbol": "♌",
+      "dates": "Jul 23 – Aug 22",
+      "element": "Fire",
+      "modality": "Fixed",
+      "ruler": "the Sun",
+      "birth": {
+        "date": "2000-08-07",
+        "time": "12:00",
+        "isBirthTimeUnknown": true,
+        "placeOfBirth": null,
+        "isPlaceOfBirthUnknown": true,
+        "lat": 0,
+        "lon": 0,
+        "timezone": 0
+      },
+      "omitted": [
+        "Chiron"
+      ],
+      "summary": {
+        "planets": [
+          {
+            "name": "Sun",
+            "sign": "Leo",
+            "house": 10,
+            "degree": 15,
+            "isRetrograde": false
+          },
+          {
+            "name": "Moon",
+            "sign": "Scorpio",
+            "house": 1,
+            "degree": 20,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mercury",
+            "sign": "Leo",
+            "house": 9,
+            "degree": 0,
+            "isRetrograde": false
+          },
+          {
+            "name": "Venus",
+            "sign": "Virgo",
+            "house": 10,
+            "degree": 0,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mars",
+            "sign": "Leo",
+            "house": 9,
+            "degree": 4,
+            "isRetrograde": false
+          },
+          {
+            "name": "Jupiter",
+            "sign": "Gemini",
+            "house": 7,
+            "degree": 6,
+            "isRetrograde": false
+          },
+          {
+            "name": "Saturn",
+            "sign": "Taurus",
+            "house": 7,
+            "degree": 29,
+            "isRetrograde": false
+          },
+          {
+            "name": "Uranus",
+            "sign": "Aquarius",
+            "house": 4,
+            "degree": 18,
+            "isRetrograde": true
+          },
+          {
+            "name": "Neptune",
+            "sign": "Aquarius",
+            "house": 3,
+            "degree": 4,
+            "isRetrograde": true
+          },
+          {
+            "name": "Pluto",
+            "sign": "Sagittarius",
+            "house": 1,
+            "degree": 10,
+            "isRetrograde": true
+          },
+          {
+            "name": "N. Node",
+            "sign": "Cancer",
+            "house": 9,
+            "degree": 24,
+            "isRetrograde": false
+          },
+          {
+            "name": "S. Node",
+            "sign": "Capricorn",
+            "house": 3,
+            "degree": 24,
+            "isRetrograde": false
+          }
+        ],
+        "ascendant": {
+          "sign": "Scorpio",
+          "degree": 18
+        },
+        "midheaven": {
+          "sign": "Leo",
+          "degree": 13
+        },
+        "moon": {
+          "sign": "Scorpio",
+          "phase": "First Quarter",
+          "illumination": 55
+        }
+      },
+      "chart": {
+        "planets": [
+          {
+            "name": "Sun",
+            "symbol": "☉",
+            "color": "#ffffff",
+            "longitude": 135.2775358023289,
+            "sign": "Leo",
+            "signSymbol": "♌",
+            "degree": 15,
+            "minutes": 16,
+            "seconds": 39,
+            "speed": 0.9583614935771119,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Moon",
+            "symbol": "☽",
+            "color": "#ffffff",
+            "longitude": 230.5346367121975,
+            "sign": "Scorpio",
+            "signSymbol": "♏",
+            "degree": 20,
+            "minutes": 32,
+            "seconds": 4,
+            "speed": 12.38559143255638,
+            "isRetrograde": false,
+            "house": 1
+          },
+          {
+            "name": "Mercury",
+            "symbol": "☿",
+            "color": "#ffffff",
+            "longitude": 120.46880129950793,
+            "sign": "Leo",
+            "signSymbol": "♌",
+            "degree": 0,
+            "minutes": 28,
+            "seconds": 7,
+            "speed": 1.7931927081659786,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Venus",
+            "symbol": "♀",
+            "color": "#ffffff",
+            "longitude": 150.9457711752847,
+            "sign": "Virgo",
+            "signSymbol": "♍",
+            "degree": 0,
+            "minutes": 56,
+            "seconds": 44,
+            "speed": 1.2295821218598793,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Mars",
+            "symbol": "♂",
+            "color": "#ffffff",
+            "longitude": 124.16526241006332,
+            "sign": "Leo",
+            "signSymbol": "♌",
+            "degree": 4,
+            "minutes": 9,
+            "seconds": 54,
+            "speed": 0.6449777685339942,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Jupiter",
+            "symbol": "♃",
+            "color": "#ffffff",
+            "longitude": 66.95674180140598,
+            "sign": "Gemini",
+            "signSymbol": "♊",
+            "degree": 6,
+            "minutes": 57,
+            "seconds": 24,
+            "speed": 0.14914962393661113,
+            "isRetrograde": false,
+            "house": 7
+          },
+          {
+            "name": "Saturn",
+            "symbol": "♄",
+            "color": "#ffffff",
+            "longitude": 59.84647726422161,
+            "sign": "Taurus",
+            "signSymbol": "♉",
+            "degree": 29,
+            "minutes": 50,
+            "seconds": 47,
+            "speed": 0.06096374243162538,
+            "isRetrograde": false,
+            "house": 7
+          },
+          {
+            "name": "Uranus",
+            "symbol": "♅",
+            "color": "#ffffff",
+            "longitude": 318.9945830384037,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 18,
+            "minutes": 59,
+            "seconds": 40,
+            "speed": -0.03979034718328239,
+            "isRetrograde": true,
+            "house": 4
+          },
+          {
+            "name": "Neptune",
+            "symbol": "♆",
+            "color": "#ffffff",
+            "longitude": 304.89398198864114,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 4,
+            "minutes": 53,
+            "seconds": 38,
+            "speed": -0.026598267944525678,
+            "isRetrograde": true,
+            "house": 3
+          },
+          {
+            "name": "Pluto",
+            "symbol": "P",
+            "color": "#ffffff",
+            "longitude": 250.20047864600554,
+            "sign": "Sagittarius",
+            "signSymbol": "♐",
+            "degree": 10,
+            "minutes": 12,
+            "seconds": 1,
+            "speed": -0.007155446909161518,
+            "isRetrograde": true,
+            "house": 1
+          },
+          {
+            "name": "N. Node",
+            "symbol": "☊",
+            "color": "#ffffff",
+            "longitude": 114.45684685180214,
+            "sign": "Cancer",
+            "signSymbol": "♋",
+            "degree": 24,
+            "minutes": 27,
+            "seconds": 24,
+            "speed": 0.0012171491636697386,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "S. Node",
+            "symbol": "☋",
+            "color": "#ffffff",
+            "longitude": 294.4568468518021,
+            "sign": "Capricorn",
+            "signSymbol": "♑",
+            "degree": 24,
+            "minutes": 27,
+            "seconds": 24,
+            "speed": 0.0012171491636697386,
+            "isRetrograde": false,
+            "house": 3
+          }
+        ],
+        "houses": {
+          "cusps": [
+            0,
+            228.77012661446503,
+            257.405321163433,
+            285.0310078888124,
+            313.84739574466346,
+            345.13517357412127,
+            17.692635113102597,
+            48.77012661446503,
+            77.40532116343297,
+            105.03100788881238,
+            133.8473957446635,
+            165.1351735741213,
+            197.6926351131026
+          ],
+          "ascendant": 228.77012661446503,
+          "mc": 133.8473957446635
+        },
+        "moon": {
+          "longitude": 230.5346367121975,
+          "sign": "Scorpio",
+          "signSymbol": "♏",
+          "degree": 20,
+          "minutes": 32,
+          "phase": "First Quarter",
+          "illumination": 55,
+          "sunMoonAngle": 95.26,
+          "isRetrograde": false
+        },
+        "ascendant": {
+          "sign": "Scorpio",
+          "signSymbol": "♏",
+          "degree": 18,
+          "minutes": 46
+        },
+        "midheaven": {
+          "sign": "Leo",
+          "signSymbol": "♌",
+          "degree": 13,
+          "minutes": 50
+        }
+      }
+    },
+    {
+      "sign": "Virgo",
+      "id": "virgo",
+      "symbol": "♍",
+      "dates": "Aug 23 – Sep 22",
+      "element": "Earth",
+      "modality": "Mutable",
+      "ruler": "Mercury",
+      "birth": {
+        "date": "2000-09-07",
+        "time": "12:00",
+        "isBirthTimeUnknown": true,
+        "placeOfBirth": null,
+        "isPlaceOfBirthUnknown": true,
+        "lat": 0,
+        "lon": 0,
+        "timezone": 0
+      },
+      "omitted": [
+        "Chiron"
+      ],
+      "summary": {
+        "planets": [
+          {
+            "name": "Sun",
+            "sign": "Virgo",
+            "house": 9,
+            "degree": 15,
+            "isRetrograde": false
+          },
+          {
+            "name": "Moon",
+            "sign": "Capricorn",
+            "house": 1,
+            "degree": 5,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mercury",
+            "sign": "Virgo",
+            "house": 10,
+            "degree": 29,
+            "isRetrograde": false
+          },
+          {
+            "name": "Venus",
+            "sign": "Libra",
+            "house": 10,
+            "degree": 9,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mars",
+            "sign": "Leo",
+            "house": 9,
+            "degree": 23,
+            "isRetrograde": false
+          },
+          {
+            "name": "Jupiter",
+            "sign": "Gemini",
+            "house": 6,
+            "degree": 10,
+            "isRetrograde": false
+          },
+          {
+            "name": "Saturn",
+            "sign": "Gemini",
+            "house": 6,
+            "degree": 0,
+            "isRetrograde": false
+          },
+          {
+            "name": "Uranus",
+            "sign": "Aquarius",
+            "house": 3,
+            "degree": 17,
+            "isRetrograde": true
+          },
+          {
+            "name": "Neptune",
+            "sign": "Aquarius",
+            "house": 2,
+            "degree": 4,
+            "isRetrograde": true
+          },
+          {
+            "name": "Pluto",
+            "sign": "Sagittarius",
+            "house": 12,
+            "degree": 10,
+            "isRetrograde": false
+          },
+          {
+            "name": "N. Node",
+            "sign": "Cancer",
+            "house": 8,
+            "degree": 23,
+            "isRetrograde": false
+          },
+          {
+            "name": "S. Node",
+            "sign": "Capricorn",
+            "house": 2,
+            "degree": 23,
+            "isRetrograde": false
+          }
+        ],
+        "ascendant": {
+          "sign": "Sagittarius",
+          "degree": 17
+        },
+        "midheaven": {
+          "sign": "Virgo",
+          "degree": 15
+        },
+        "moon": {
+          "sign": "Capricorn",
+          "phase": "Waxing Gibbous",
+          "illumination": 67
+        }
+      },
+      "chart": {
+        "planets": [
+          {
+            "name": "Sun",
+            "symbol": "☉",
+            "color": "#ffffff",
+            "longitude": 165.16234196812263,
+            "sign": "Virgo",
+            "signSymbol": "♍",
+            "degree": 15,
+            "minutes": 9,
+            "seconds": 44,
+            "speed": 0.9706220071078212,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Moon",
+            "symbol": "☽",
+            "color": "#ffffff",
+            "longitude": 275.0372300048258,
+            "sign": "Capricorn",
+            "signSymbol": "♑",
+            "degree": 5,
+            "minutes": 2,
+            "seconds": 14,
+            "speed": 11.81650874133154,
+            "isRetrograde": false,
+            "house": 1
+          },
+          {
+            "name": "Mercury",
+            "symbol": "☿",
+            "color": "#ffffff",
+            "longitude": 179.28530436848536,
+            "sign": "Virgo",
+            "signSymbol": "♍",
+            "degree": 29,
+            "minutes": 17,
+            "seconds": 7,
+            "speed": 1.6577545779640346,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Venus",
+            "symbol": "♀",
+            "color": "#ffffff",
+            "longitude": 189.0170683161788,
+            "sign": "Libra",
+            "signSymbol": "♎",
+            "degree": 9,
+            "minutes": 1,
+            "seconds": 1,
+            "speed": 1.2259797388033074,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Mars",
+            "symbol": "♂",
+            "color": "#ffffff",
+            "longitude": 143.98335452643818,
+            "sign": "Leo",
+            "signSymbol": "♌",
+            "degree": 23,
+            "minutes": 59,
+            "seconds": 0,
+            "speed": 0.6339698894669411,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Jupiter",
+            "symbol": "♃",
+            "color": "#ffffff",
+            "longitude": 70.43822533792523,
+            "sign": "Gemini",
+            "signSymbol": "♊",
+            "degree": 10,
+            "minutes": 26,
+            "seconds": 17,
+            "speed": 0.07066089734495923,
+            "isRetrograde": false,
+            "house": 6
+          },
+          {
+            "name": "Saturn",
+            "symbol": "♄",
+            "color": "#ffffff",
+            "longitude": 60.956160176456216,
+            "sign": "Gemini",
+            "signSymbol": "♊",
+            "degree": 0,
+            "minutes": 57,
+            "seconds": 22,
+            "speed": 0.008985767060298636,
+            "isRetrograde": false,
+            "house": 6
+          },
+          {
+            "name": "Uranus",
+            "symbol": "♅",
+            "color": "#ffffff",
+            "longitude": 317.81255684516003,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 17,
+            "minutes": 48,
+            "seconds": 45,
+            "speed": -0.03388329793646055,
+            "isRetrograde": true,
+            "house": 3
+          },
+          {
+            "name": "Neptune",
+            "symbol": "♆",
+            "color": "#ffffff",
+            "longitude": 304.16842364285503,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 4,
+            "minutes": 10,
+            "seconds": 6,
+            "speed": -0.018727312207107993,
+            "isRetrograde": true,
+            "house": 2
+          },
+          {
+            "name": "Pluto",
+            "symbol": "P",
+            "color": "#ffffff",
+            "longitude": 250.23749617244096,
+            "sign": "Sagittarius",
+            "signSymbol": "♐",
+            "degree": 10,
+            "minutes": 14,
+            "seconds": 14,
+            "speed": 0.009731719500382105,
+            "isRetrograde": false,
+            "house": 12
+          },
+          {
+            "name": "N. Node",
+            "symbol": "☊",
+            "color": "#ffffff",
+            "longitude": 113.409524877472,
+            "sign": "Cancer",
+            "signSymbol": "♋",
+            "degree": 23,
+            "minutes": 24,
+            "seconds": 34,
+            "speed": 0.022084882661293794,
+            "isRetrograde": false,
+            "house": 8
+          },
+          {
+            "name": "S. Node",
+            "symbol": "☋",
+            "color": "#ffffff",
+            "longitude": 293.409524877472,
+            "sign": "Capricorn",
+            "signSymbol": "♑",
+            "degree": 23,
+            "minutes": 24,
+            "seconds": 34,
+            "speed": 0.022084882661293794,
+            "isRetrograde": false,
+            "house": 2
+          }
+        ],
+        "houses": {
+          "cusps": [
+            0,
+            257.9188013550645,
+            285.5467386621255,
+            314.4028366205982,
+            345.73388393388075,
+            18.288308357477945,
+            49.320367371437044,
+            77.91880135506449,
+            105.5467386621255,
+            134.40283662059818,
+            165.73388393388075,
+            198.28830835747794,
+            229.32036737143704
+          ],
+          "ascendant": 257.9188013550645,
+          "mc": 165.73388393388075
+        },
+        "moon": {
+          "longitude": 275.0372300048258,
+          "sign": "Capricorn",
+          "signSymbol": "♑",
+          "degree": 5,
+          "minutes": 2,
+          "phase": "Waxing Gibbous",
+          "illumination": 67,
+          "sunMoonAngle": 109.87,
+          "isRetrograde": false
+        },
+        "ascendant": {
+          "sign": "Sagittarius",
+          "signSymbol": "♐",
+          "degree": 17,
+          "minutes": 55
+        },
+        "midheaven": {
+          "sign": "Virgo",
+          "signSymbol": "♍",
+          "degree": 15,
+          "minutes": 44
+        }
+      }
+    },
+    {
+      "sign": "Libra",
+      "id": "libra",
+      "symbol": "♎",
+      "dates": "Sep 23 – Oct 22",
+      "element": "Air",
+      "modality": "Cardinal",
+      "ruler": "Venus",
+      "birth": {
+        "date": "2000-10-07",
+        "time": "12:00",
+        "isBirthTimeUnknown": true,
+        "placeOfBirth": null,
+        "isPlaceOfBirthUnknown": true,
+        "lat": 0,
+        "lon": 0,
+        "timezone": 0
+      },
+      "omitted": [
+        "Chiron"
+      ],
+      "summary": {
+        "planets": [
+          {
+            "name": "Sun",
+            "sign": "Libra",
+            "house": 9,
+            "degree": 14,
+            "isRetrograde": false
+          },
+          {
+            "name": "Moon",
+            "sign": "Aquarius",
+            "house": 1,
+            "degree": 6,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mercury",
+            "sign": "Scorpio",
+            "house": 10,
+            "degree": 9,
+            "isRetrograde": false
+          },
+          {
+            "name": "Venus",
+            "sign": "Scorpio",
+            "house": 10,
+            "degree": 15,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mars",
+            "sign": "Virgo",
+            "house": 8,
+            "degree": 12,
+            "isRetrograde": false
+          },
+          {
+            "name": "Jupiter",
+            "sign": "Gemini",
+            "house": 5,
+            "degree": 11,
+            "isRetrograde": true
+          },
+          {
+            "name": "Saturn",
+            "sign": "Gemini",
+            "house": 5,
+            "degree": 0,
+            "isRetrograde": true
+          },
+          {
+            "name": "Uranus",
+            "sign": "Aquarius",
+            "house": 2,
+            "degree": 17,
+            "isRetrograde": true
+          },
+          {
+            "name": "Neptune",
+            "sign": "Aquarius",
+            "house": 1,
+            "degree": 3,
+            "isRetrograde": true
+          },
+          {
+            "name": "Pluto",
+            "sign": "Sagittarius",
+            "house": 11,
+            "degree": 10,
+            "isRetrograde": false
+          },
+          {
+            "name": "N. Node",
+            "sign": "Cancer",
+            "house": 7,
+            "degree": 20,
+            "isRetrograde": true
+          },
+          {
+            "name": "S. Node",
+            "sign": "Capricorn",
+            "house": 1,
+            "degree": 20,
+            "isRetrograde": true
+          }
+        ],
+        "ascendant": {
+          "sign": "Capricorn",
+          "degree": 15
+        },
+        "midheaven": {
+          "sign": "Libra",
+          "degree": 17
+        },
+        "moon": {
+          "sign": "Aquarius",
+          "phase": "Waxing Gibbous",
+          "illumination": 69
+        }
+      },
+      "chart": {
+        "planets": [
+          {
+            "name": "Sun",
+            "symbol": "☉",
+            "color": "#ffffff",
+            "longitude": 194.52147675469527,
+            "sign": "Libra",
+            "signSymbol": "♎",
+            "degree": 14,
+            "minutes": 31,
+            "seconds": 17,
+            "speed": 0.9868169597960923,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Moon",
+            "symbol": "☽",
+            "color": "#ffffff",
+            "longitude": 306.6351825091462,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 6,
+            "minutes": 38,
+            "seconds": 6,
+            "speed": 11.871544309488526,
+            "isRetrograde": false,
+            "house": 1
+          },
+          {
+            "name": "Mercury",
+            "symbol": "☿",
+            "color": "#ffffff",
+            "longitude": 219.8474139394396,
+            "sign": "Scorpio",
+            "signSymbol": "♏",
+            "degree": 9,
+            "minutes": 50,
+            "seconds": 50,
+            "speed": 0.9270402089253756,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Venus",
+            "symbol": "♀",
+            "color": "#ffffff",
+            "longitude": 225.69320591699795,
+            "sign": "Scorpio",
+            "signSymbol": "♏",
+            "degree": 15,
+            "minutes": 41,
+            "seconds": 35,
+            "speed": 1.2185382205807027,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Mars",
+            "symbol": "♂",
+            "color": "#ffffff",
+            "longitude": 162.8697995788554,
+            "sign": "Virgo",
+            "signSymbol": "♍",
+            "degree": 12,
+            "minutes": 52,
+            "seconds": 11,
+            "speed": 0.6250639334432239,
+            "isRetrograde": false,
+            "house": 8
+          },
+          {
+            "name": "Jupiter",
+            "symbol": "♃",
+            "color": "#ffffff",
+            "longitude": 71.12795991682964,
+            "sign": "Gemini",
+            "signSymbol": "♊",
+            "degree": 11,
+            "minutes": 7,
+            "seconds": 40,
+            "speed": -0.02675075089423058,
+            "isRetrograde": true,
+            "house": 5
+          },
+          {
+            "name": "Saturn",
+            "symbol": "♄",
+            "color": "#ffffff",
+            "longitude": 60.424611540866294,
+            "sign": "Gemini",
+            "signSymbol": "♊",
+            "degree": 0,
+            "minutes": 25,
+            "seconds": 28,
+            "speed": -0.04334372783163268,
+            "isRetrograde": true,
+            "house": 5
+          },
+          {
+            "name": "Uranus",
+            "symbol": "♅",
+            "color": "#ffffff",
+            "longitude": 317.04603647735195,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 17,
+            "minutes": 2,
+            "seconds": 45,
+            "speed": -0.015499560972135699,
+            "isRetrograde": true,
+            "house": 2
+          },
+          {
+            "name": "Neptune",
+            "symbol": "♆",
+            "color": "#ffffff",
+            "longitude": 303.8083368912355,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 3,
+            "minutes": 48,
+            "seconds": 30,
+            "speed": -0.00444544388286098,
+            "isRetrograde": true,
+            "house": 1
+          },
+          {
+            "name": "Pluto",
+            "symbol": "P",
+            "color": "#ffffff",
+            "longitude": 250.763258845909,
+            "sign": "Sagittarius",
+            "signSymbol": "♐",
+            "degree": 10,
+            "minutes": 45,
+            "seconds": 47,
+            "speed": 0.024842221936630455,
+            "isRetrograde": false,
+            "house": 11
+          },
+          {
+            "name": "N. Node",
+            "symbol": "☊",
+            "color": "#ffffff",
+            "longitude": 110.87219338713226,
+            "sign": "Cancer",
+            "signSymbol": "♋",
+            "degree": 20,
+            "minutes": 52,
+            "seconds": 19,
+            "speed": -0.02412933130226291,
+            "isRetrograde": true,
+            "house": 7
+          },
+          {
+            "name": "S. Node",
+            "symbol": "☋",
+            "color": "#ffffff",
+            "longitude": 290.87219338713226,
+            "sign": "Capricorn",
+            "signSymbol": "♑",
+            "degree": 20,
+            "minutes": 52,
+            "seconds": 19,
+            "speed": -0.02412933130226291,
+            "isRetrograde": true,
+            "house": 1
+          }
+        ],
+        "houses": {
+          "cusps": [
+            0,
+            285.14616537176715,
+            313.97136083198177,
+            345.26886498307994,
+            17.825787047463223,
+            48.893174691212835,
+            77.52008465519714,
+            105.14616537176715,
+            133.97136083198177,
+            165.26886498308,
+            197.82578704746322,
+            228.89317469121286,
+            257.52008465519714
+          ],
+          "ascendant": 285.14616537176715,
+          "mc": 197.82578704746322
+        },
+        "moon": {
+          "longitude": 306.6351825091462,
+          "sign": "Aquarius",
+          "signSymbol": "♒",
+          "degree": 6,
+          "minutes": 38,
+          "phase": "Waxing Gibbous",
+          "illumination": 69,
+          "sunMoonAngle": 112.11,
+          "isRetrograde": false
+        },
+        "ascendant": {
+          "sign": "Capricorn",
+          "signSymbol": "♑",
+          "degree": 15,
+          "minutes": 8
+        },
+        "midheaven": {
+          "sign": "Libra",
+          "signSymbol": "♎",
+          "degree": 17,
+          "minutes": 49
+        }
+      }
+    },
+    {
+      "sign": "Scorpio",
+      "id": "scorpio",
+      "symbol": "♏",
+      "dates": "Oct 23 – Nov 21",
+      "element": "Water",
+      "modality": "Fixed",
+      "ruler": "Pluto",
+      "birth": {
+        "date": "2000-11-07",
+        "time": "12:00",
+        "isBirthTimeUnknown": true,
+        "placeOfBirth": null,
+        "isPlaceOfBirthUnknown": true,
+        "lat": 0,
+        "lon": 0,
+        "timezone": 0
+      },
+      "omitted": [
+        "Chiron"
+      ],
+      "summary": {
+        "planets": [
+          {
+            "name": "Sun",
+            "sign": "Scorpio",
+            "house": 9,
+            "degree": 15,
+            "isRetrograde": false
+          },
+          {
+            "name": "Moon",
+            "sign": "Pisces",
+            "house": 2,
+            "degree": 20,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mercury",
+            "sign": "Libra",
+            "house": 9,
+            "degree": 29,
+            "isRetrograde": true
+          },
+          {
+            "name": "Venus",
+            "sign": "Sagittarius",
+            "house": 11,
+            "degree": 23,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mars",
+            "sign": "Libra",
+            "house": 8,
+            "degree": 2,
+            "isRetrograde": false
+          },
+          {
+            "name": "Jupiter",
+            "sign": "Gemini",
+            "house": 4,
+            "degree": 8,
+            "isRetrograde": true
+          },
+          {
+            "name": "Saturn",
+            "sign": "Taurus",
+            "house": 4,
+            "degree": 28,
+            "isRetrograde": true
+          },
+          {
+            "name": "Uranus",
+            "sign": "Aquarius",
+            "house": 1,
+            "degree": 16,
+            "isRetrograde": false
+          },
+          {
+            "name": "Neptune",
+            "sign": "Aquarius",
+            "house": 12,
+            "degree": 3,
+            "isRetrograde": false
+          },
+          {
+            "name": "Pluto",
+            "sign": "Sagittarius",
+            "house": 10,
+            "degree": 11,
+            "isRetrograde": false
+          },
+          {
+            "name": "N. Node",
+            "sign": "Cancer",
+            "house": 6,
+            "degree": 17,
+            "isRetrograde": true
+          },
+          {
+            "name": "S. Node",
+            "sign": "Capricorn",
+            "house": 12,
+            "degree": 17,
+            "isRetrograde": true
+          }
+        ],
+        "ascendant": {
+          "sign": "Aquarius",
+          "degree": 14
+        },
+        "midheaven": {
+          "sign": "Scorpio",
+          "degree": 19
+        },
+        "moon": {
+          "sign": "Pisces",
+          "phase": "Waxing Gibbous",
+          "illumination": 79
+        }
+      },
+      "chart": {
+        "planets": [
+          {
+            "name": "Sun",
+            "symbol": "☉",
+            "color": "#ffffff",
+            "longitude": 225.3846427477303,
+            "sign": "Scorpio",
+            "signSymbol": "♏",
+            "degree": 15,
+            "minutes": 23,
+            "seconds": 4,
+            "speed": 1.003580851606066,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Moon",
+            "symbol": "☽",
+            "color": "#ffffff",
+            "longitude": 350.96286609997884,
+            "sign": "Pisces",
+            "signSymbol": "♓",
+            "degree": 20,
+            "minutes": 57,
+            "seconds": 46,
+            "speed": 12.602191331113088,
+            "isRetrograde": false,
+            "house": 2
+          },
+          {
+            "name": "Mercury",
+            "symbol": "☿",
+            "color": "#ffffff",
+            "longitude": 209.97492121277992,
+            "sign": "Libra",
+            "signSymbol": "♎",
+            "degree": 29,
+            "minutes": 58,
+            "seconds": 29,
+            "speed": -0.11437140268665888,
+            "isRetrograde": true,
+            "house": 9
+          },
+          {
+            "name": "Venus",
+            "symbol": "♀",
+            "color": "#ffffff",
+            "longitude": 263.27542404662864,
+            "sign": "Sagittarius",
+            "signSymbol": "♐",
+            "degree": 23,
+            "minutes": 16,
+            "seconds": 31,
+            "speed": 1.2043816087686532,
+            "isRetrograde": false,
+            "house": 11
+          },
+          {
+            "name": "Mars",
+            "symbol": "♂",
+            "color": "#ffffff",
+            "longitude": 182.1041049324778,
+            "sign": "Libra",
+            "signSymbol": "♎",
+            "degree": 2,
+            "minutes": 6,
+            "seconds": 14,
+            "speed": 0.6152120681423475,
+            "isRetrograde": false,
+            "house": 8
+          },
+          {
+            "name": "Jupiter",
+            "symbol": "♃",
+            "color": "#ffffff",
+            "longitude": 68.81605741373559,
+            "sign": "Gemini",
+            "signSymbol": "♊",
+            "degree": 8,
+            "minutes": 48,
+            "seconds": 57,
+            "speed": -0.11542833597241893,
+            "isRetrograde": true,
+            "house": 4
+          },
+          {
+            "name": "Saturn",
+            "symbol": "♄",
+            "color": "#ffffff",
+            "longitude": 58.4579123182369,
+            "sign": "Taurus",
+            "signSymbol": "♉",
+            "degree": 28,
+            "minutes": 27,
+            "seconds": 28,
+            "speed": -0.07823419636769267,
+            "isRetrograde": true,
+            "house": 4
+          },
+          {
+            "name": "Uranus",
+            "symbol": "♅",
+            "color": "#ffffff",
+            "longitude": 316.95534094237564,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 16,
+            "minutes": 57,
+            "seconds": 19,
+            "speed": 0.010124614301385775,
+            "isRetrograde": false,
+            "house": 1
+          },
+          {
+            "name": "Neptune",
+            "symbol": "♆",
+            "color": "#ffffff",
+            "longitude": 303.9377097823766,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 3,
+            "minutes": 56,
+            "seconds": 15,
+            "speed": 0.012806751198037276,
+            "isRetrograde": false,
+            "house": 12
+          },
+          {
+            "name": "Pluto",
+            "symbol": "P",
+            "color": "#ffffff",
+            "longitude": 251.71549926168097,
+            "sign": "Sagittarius",
+            "signSymbol": "♐",
+            "degree": 11,
+            "minutes": 42,
+            "seconds": 55,
+            "speed": 0.0354954695834791,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "N. Node",
+            "symbol": "☊",
+            "color": "#ffffff",
+            "longitude": 107.74428342626211,
+            "sign": "Cancer",
+            "signSymbol": "♋",
+            "degree": 17,
+            "minutes": 44,
+            "seconds": 39,
+            "speed": -0.11174164413536923,
+            "isRetrograde": true,
+            "house": 6
+          },
+          {
+            "name": "S. Node",
+            "symbol": "☋",
+            "color": "#ffffff",
+            "longitude": 287.7442834262621,
+            "sign": "Capricorn",
+            "signSymbol": "♑",
+            "degree": 17,
+            "minutes": 44,
+            "seconds": 39,
+            "speed": -0.11174164413536923,
+            "isRetrograde": true,
+            "house": 12
+          }
+        ],
+        "houses": {
+          "cusps": [
+            0,
+            314.52700545778504,
+            345.8676524295171,
+            18.421247502362366,
+            49.44311510045293,
+            78.03341813597967,
+            105.66197094991935,
+            134.52700545778504,
+            165.86765242951708,
+            198.42124750236238,
+            229.4431151004529,
+            258.0334181359797,
+            285.66197094991935
+          ],
+          "ascendant": 314.52700545778504,
+          "mc": 229.4431151004529
+        },
+        "moon": {
+          "longitude": 350.96286609997884,
+          "sign": "Pisces",
+          "signSymbol": "♓",
+          "degree": 20,
+          "minutes": 57,
+          "phase": "Waxing Gibbous",
+          "illumination": 79,
+          "sunMoonAngle": 125.58,
+          "isRetrograde": false
+        },
+        "ascendant": {
+          "sign": "Aquarius",
+          "signSymbol": "♒",
+          "degree": 14,
+          "minutes": 31
+        },
+        "midheaven": {
+          "sign": "Scorpio",
+          "signSymbol": "♏",
+          "degree": 19,
+          "minutes": 26
+        }
+      }
+    },
+    {
+      "sign": "Sagittarius",
+      "id": "sagittarius",
+      "symbol": "♐",
+      "dates": "Nov 22 – Dec 21",
+      "element": "Fire",
+      "modality": "Mutable",
+      "ruler": "Jupiter",
+      "birth": {
+        "date": "2000-12-06",
+        "time": "12:00",
+        "isBirthTimeUnknown": true,
+        "placeOfBirth": null,
+        "isPlaceOfBirthUnknown": true,
+        "lat": 0,
+        "lon": 0,
+        "timezone": 0
+      },
+      "omitted": [
+        "Chiron"
+      ],
+      "summary": {
+        "planets": [
+          {
+            "name": "Sun",
+            "sign": "Sagittarius",
+            "house": 9,
+            "degree": 14,
+            "isRetrograde": false
+          },
+          {
+            "name": "Moon",
+            "sign": "Aries",
+            "house": 1,
+            "degree": 11,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mercury",
+            "sign": "Sagittarius",
+            "house": 9,
+            "degree": 4,
+            "isRetrograde": false
+          },
+          {
+            "name": "Venus",
+            "sign": "Capricorn",
+            "house": 11,
+            "degree": 27,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mars",
+            "sign": "Libra",
+            "house": 8,
+            "degree": 19,
+            "isRetrograde": false
+          },
+          {
+            "name": "Jupiter",
+            "sign": "Gemini",
+            "house": 3,
+            "degree": 5,
+            "isRetrograde": true
+          },
+          {
+            "name": "Saturn",
+            "sign": "Taurus",
+            "house": 3,
+            "degree": 26,
+            "isRetrograde": true
+          },
+          {
+            "name": "Uranus",
+            "sign": "Aquarius",
+            "house": 12,
+            "degree": 17,
+            "isRetrograde": false
+          },
+          {
+            "name": "Neptune",
+            "sign": "Aquarius",
+            "house": 11,
+            "degree": 4,
+            "isRetrograde": false
+          },
+          {
+            "name": "Pluto",
+            "sign": "Sagittarius",
+            "house": 9,
+            "degree": 12,
+            "isRetrograde": false
+          },
+          {
+            "name": "N. Node",
+            "sign": "Cancer",
+            "house": 5,
+            "degree": 15,
+            "isRetrograde": true
+          },
+          {
+            "name": "S. Node",
+            "sign": "Capricorn",
+            "house": 11,
+            "degree": 15,
+            "isRetrograde": true
+          }
+        ],
+        "ascendant": {
+          "sign": "Pisces",
+          "degree": 14
+        },
+        "midheaven": {
+          "sign": "Sagittarius",
+          "degree": 16
+        },
+        "moon": {
+          "sign": "Aries",
+          "phase": "Waxing Gibbous",
+          "illumination": 73
+        }
+      },
+      "chart": {
+        "planets": [
+          {
+            "name": "Sun",
+            "symbol": "☉",
+            "color": "#ffffff",
+            "longitude": 254.67780953320985,
+            "sign": "Sagittarius",
+            "signSymbol": "♐",
+            "degree": 14,
+            "minutes": 40,
+            "seconds": 40,
+            "speed": 1.0151127936150335,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Moon",
+            "symbol": "☽",
+            "color": "#ffffff",
+            "longitude": 11.546320193908324,
+            "sign": "Aries",
+            "signSymbol": "♈",
+            "degree": 11,
+            "minutes": 32,
+            "seconds": 46,
+            "speed": 12.94369741133146,
+            "isRetrograde": false,
+            "house": 1
+          },
+          {
+            "name": "Mercury",
+            "symbol": "☿",
+            "color": "#ffffff",
+            "longitude": 244.0926008423869,
+            "sign": "Sagittarius",
+            "signSymbol": "♐",
+            "degree": 4,
+            "minutes": 5,
+            "seconds": 33,
+            "speed": 1.5480634547260286,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Venus",
+            "symbol": "♀",
+            "color": "#ffffff",
+            "longitude": 297.81388522086877,
+            "sign": "Capricorn",
+            "signSymbol": "♑",
+            "degree": 27,
+            "minutes": 48,
+            "seconds": 49,
+            "speed": 1.1726709497637733,
+            "isRetrograde": false,
+            "house": 11
+          },
+          {
+            "name": "Mars",
+            "symbol": "♂",
+            "color": "#ffffff",
+            "longitude": 199.77810370628234,
+            "sign": "Libra",
+            "signSymbol": "♎",
+            "degree": 19,
+            "minutes": 46,
+            "seconds": 41,
+            "speed": 0.6023723962136098,
+            "isRetrograde": false,
+            "house": 8
+          },
+          {
+            "name": "Jupiter",
+            "symbol": "♃",
+            "color": "#ffffff",
+            "longitude": 65.01441602456002,
+            "sign": "Gemini",
+            "signSymbol": "♊",
+            "degree": 5,
+            "minutes": 0,
+            "seconds": 51,
+            "speed": -0.1324527523933777,
+            "isRetrograde": true,
+            "house": 3
+          },
+          {
+            "name": "Saturn",
+            "symbol": "♄",
+            "color": "#ffffff",
+            "longitude": 56.1433802117845,
+            "sign": "Taurus",
+            "signSymbol": "♉",
+            "degree": 26,
+            "minutes": 8,
+            "seconds": 36,
+            "speed": -0.07490440538162586,
+            "isRetrograde": true,
+            "house": 3
+          },
+          {
+            "name": "Uranus",
+            "symbol": "♅",
+            "color": "#ffffff",
+            "longitude": 317.59402932249634,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 17,
+            "minutes": 35,
+            "seconds": 38,
+            "speed": 0.03323252320752928,
+            "isRetrograde": false,
+            "house": 12
+          },
+          {
+            "name": "Neptune",
+            "symbol": "♆",
+            "color": "#ffffff",
+            "longitude": 304.5242319659086,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 4,
+            "minutes": 31,
+            "seconds": 27,
+            "speed": 0.026961067660213545,
+            "isRetrograde": false,
+            "house": 11
+          },
+          {
+            "name": "Pluto",
+            "symbol": "P",
+            "color": "#ffffff",
+            "longitude": 252.80984827156868,
+            "sign": "Sagittarius",
+            "signSymbol": "♐",
+            "degree": 12,
+            "minutes": 48,
+            "seconds": 35,
+            "speed": 0.03870858140477531,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "N. Node",
+            "symbol": "☊",
+            "color": "#ffffff",
+            "longitude": 105.9523106643449,
+            "sign": "Cancer",
+            "signSymbol": "♋",
+            "degree": 15,
+            "minutes": 57,
+            "seconds": 8,
+            "speed": -0.058908246188527406,
+            "isRetrograde": true,
+            "house": 5
+          },
+          {
+            "name": "S. Node",
+            "symbol": "☋",
+            "color": "#ffffff",
+            "longitude": 285.95231066434485,
+            "sign": "Capricorn",
+            "signSymbol": "♑",
+            "degree": 15,
+            "minutes": 57,
+            "seconds": 8,
+            "speed": -0.058908246188527406,
+            "isRetrograde": true,
+            "house": 11
+          }
+        ],
+        "houses": {
+          "cusps": [
+            0,
+            344.34033728704657,
+            16.90025237452972,
+            48.03762166650006,
+            76.72246730810491,
+            104.34632968854504,
+            133.11068278700918,
+            164.34033728704662,
+            196.9002523745297,
+            228.03762166650006,
+            256.7224673081049,
+            284.34632968854504,
+            313.1106827870092
+          ],
+          "ascendant": 344.34033728704657,
+          "mc": 256.7224673081049
+        },
+        "moon": {
+          "longitude": 11.546320193908324,
+          "sign": "Aries",
+          "signSymbol": "♈",
+          "degree": 11,
+          "minutes": 32,
+          "phase": "Waxing Gibbous",
+          "illumination": 73,
+          "sunMoonAngle": 116.87,
+          "isRetrograde": false
+        },
+        "ascendant": {
+          "sign": "Pisces",
+          "signSymbol": "♓",
+          "degree": 14,
+          "minutes": 20
+        },
+        "midheaven": {
+          "sign": "Sagittarius",
+          "signSymbol": "♐",
+          "degree": 16,
+          "minutes": 43
+        }
+      }
+    },
+    {
+      "sign": "Capricorn",
+      "id": "capricorn",
+      "symbol": "♑",
+      "dates": "Dec 22 – Jan 19",
+      "element": "Earth",
+      "modality": "Cardinal",
+      "ruler": "Saturn",
+      "birth": {
+        "date": "2000-01-05",
+        "time": "12:00",
+        "isBirthTimeUnknown": true,
+        "placeOfBirth": null,
+        "isPlaceOfBirthUnknown": true,
+        "lat": 0,
+        "lon": 0,
+        "timezone": 0
+      },
+      "omitted": [
+        "Chiron"
+      ],
+      "summary": {
+        "planets": [
+          {
+            "name": "Sun",
+            "sign": "Capricorn",
+            "house": 10,
+            "degree": 14,
+            "isRetrograde": false
+          },
+          {
+            "name": "Moon",
+            "sign": "Capricorn",
+            "house": 9,
+            "degree": 0,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mercury",
+            "sign": "Capricorn",
+            "house": 9,
+            "degree": 8,
+            "isRetrograde": false
+          },
+          {
+            "name": "Venus",
+            "sign": "Sagittarius",
+            "house": 8,
+            "degree": 6,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mars",
+            "sign": "Pisces",
+            "house": 11,
+            "degree": 1,
+            "isRetrograde": false
+          },
+          {
+            "name": "Jupiter",
+            "sign": "Aries",
+            "house": 1,
+            "degree": 25,
+            "isRetrograde": false
+          },
+          {
+            "name": "Saturn",
+            "sign": "Taurus",
+            "house": 1,
+            "degree": 10,
+            "isRetrograde": true
+          },
+          {
+            "name": "Uranus",
+            "sign": "Aquarius",
+            "house": 11,
+            "degree": 15,
+            "isRetrograde": false
+          },
+          {
+            "name": "Neptune",
+            "sign": "Aquarius",
+            "house": 10,
+            "degree": 3,
+            "isRetrograde": false
+          },
+          {
+            "name": "Pluto",
+            "sign": "Sagittarius",
+            "house": 8,
+            "degree": 11,
+            "isRetrograde": false
+          },
+          {
+            "name": "N. Node",
+            "sign": "Leo",
+            "house": 4,
+            "degree": 3,
+            "isRetrograde": true
+          },
+          {
+            "name": "S. Node",
+            "sign": "Aquarius",
+            "house": 10,
+            "degree": 3,
+            "isRetrograde": true
+          }
+        ],
+        "ascendant": {
+          "sign": "Aries",
+          "degree": 15
+        },
+        "midheaven": {
+          "sign": "Capricorn",
+          "degree": 13
+        },
+        "moon": {
+          "sign": "Capricorn",
+          "phase": "Waning Crescent",
+          "illumination": 1
+        }
+      },
+      "chart": {
+        "planets": [
+          {
+            "name": "Sun",
+            "symbol": "☉",
+            "color": "#ffffff",
+            "longitude": 284.44720886082075,
+            "sign": "Capricorn",
+            "signSymbol": "♑",
+            "degree": 14,
+            "minutes": 26,
+            "seconds": 49,
+            "speed": 1.0196452174061632,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Moon",
+            "symbol": "☽",
+            "color": "#ffffff",
+            "longitude": 270.7903556275732,
+            "sign": "Capricorn",
+            "signSymbol": "♑",
+            "degree": 0,
+            "minutes": 47,
+            "seconds": 25,
+            "speed": 11.832810957062831,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Mercury",
+            "symbol": "☿",
+            "color": "#ffffff",
+            "longitude": 278.15839727117026,
+            "sign": "Capricorn",
+            "signSymbol": "♑",
+            "degree": 8,
+            "minutes": 9,
+            "seconds": 30,
+            "speed": 1.5788120973367243,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Venus",
+            "symbol": "♀",
+            "color": "#ffffff",
+            "longitude": 246.4105797069988,
+            "sign": "Sagittarius",
+            "signSymbol": "♐",
+            "degree": 6,
+            "minutes": 24,
+            "seconds": 38,
+            "speed": 1.2132201719972466,
+            "isRetrograde": false,
+            "house": 8
+          },
+          {
+            "name": "Mars",
+            "symbol": "♂",
+            "color": "#ffffff",
+            "longitude": 331.0660582116189,
+            "sign": "Pisces",
+            "signSymbol": "♓",
+            "degree": 1,
+            "minutes": 3,
+            "seconds": 57,
+            "speed": 0.7756447588103373,
+            "isRetrograde": false,
+            "house": 11
+          },
+          {
+            "name": "Jupiter",
+            "symbol": "♃",
+            "color": "#ffffff",
+            "longitude": 25.44293085819745,
+            "sign": "Aries",
+            "signSymbol": "♈",
+            "degree": 25,
+            "minutes": 26,
+            "seconds": 34,
+            "speed": 0.05413505115329744,
+            "isRetrograde": false,
+            "house": 1
+          },
+          {
+            "name": "Saturn",
+            "symbol": "♄",
+            "color": "#ffffff",
+            "longitude": 40.330602543241,
+            "sign": "Taurus",
+            "signSymbol": "♉",
+            "degree": 10,
+            "minutes": 19,
+            "seconds": 50,
+            "speed": -0.012552112097597351,
+            "isRetrograde": true,
+            "house": 1
+          },
+          {
+            "name": "Uranus",
+            "symbol": "♅",
+            "color": "#ffffff",
+            "longitude": 315.0140266334977,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 15,
+            "minutes": 0,
+            "seconds": 50,
+            "speed": 0.052021144453824344,
+            "isRetrograde": false,
+            "house": 11
+          },
+          {
+            "name": "Neptune",
+            "symbol": "♆",
+            "color": "#ffffff",
+            "longitude": 303.3368987432067,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 3,
+            "minutes": 20,
+            "seconds": 12,
+            "speed": 0.036359258015623744,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Pluto",
+            "symbol": "P",
+            "color": "#ffffff",
+            "longitude": 251.59323970639466,
+            "sign": "Sagittarius",
+            "signSymbol": "♐",
+            "degree": 11,
+            "minutes": 35,
+            "seconds": 35,
+            "speed": 0.034083301925354345,
+            "isRetrograde": false,
+            "house": 8
+          },
+          {
+            "name": "N. Node",
+            "symbol": "☊",
+            "color": "#ffffff",
+            "longitude": 123.712614816893,
+            "sign": "Leo",
+            "signSymbol": "♌",
+            "degree": 3,
+            "minutes": 42,
+            "seconds": 45,
+            "speed": -0.046376620784141745,
+            "isRetrograde": true,
+            "house": 4
+          },
+          {
+            "name": "S. Node",
+            "symbol": "☋",
+            "color": "#ffffff",
+            "longitude": 303.71261481689294,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 3,
+            "minutes": 42,
+            "seconds": 45,
+            "speed": -0.046376620784141745,
+            "isRetrograde": true,
+            "house": 10
+          }
+        ],
+        "houses": {
+          "cusps": [
+            0,
+            15.63374218773156,
+            46.86523212252476,
+            75.63133688575935,
+            103.2553666758401,
+            131.93865879458218,
+            163.07402821664448,
+            195.63374218773157,
+            226.86523212252476,
+            255.63133688575937,
+            283.2553666758401,
+            311.9386587945822,
+            343.0740282166445
+          ],
+          "ascendant": 15.63374218773156,
+          "mc": 283.2553666758401
+        },
+        "moon": {
+          "longitude": 270.7903556275732,
+          "sign": "Capricorn",
+          "signSymbol": "♑",
+          "degree": 0,
+          "minutes": 47,
+          "phase": "Waning Crescent",
+          "illumination": 1,
+          "sunMoonAngle": 346.34,
+          "isRetrograde": false
+        },
+        "ascendant": {
+          "sign": "Aries",
+          "signSymbol": "♈",
+          "degree": 15,
+          "minutes": 38
+        },
+        "midheaven": {
+          "sign": "Capricorn",
+          "signSymbol": "♑",
+          "degree": 13,
+          "minutes": 15
+        }
+      }
+    },
+    {
+      "sign": "Aquarius",
+      "id": "aquarius",
+      "symbol": "♒",
+      "dates": "Jan 20 – Feb 18",
+      "element": "Air",
+      "modality": "Fixed",
+      "ruler": "Uranus",
+      "birth": {
+        "date": "2000-02-03",
+        "time": "12:00",
+        "isBirthTimeUnknown": true,
+        "placeOfBirth": null,
+        "isPlaceOfBirthUnknown": true,
+        "lat": 0,
+        "lon": 0,
+        "timezone": 0
+      },
+      "omitted": [
+        "Chiron"
+      ],
+      "summary": {
+        "planets": [
+          {
+            "name": "Sun",
+            "sign": "Aquarius",
+            "house": 10,
+            "degree": 13,
+            "isRetrograde": false
+          },
+          {
+            "name": "Moon",
+            "sign": "Capricorn",
+            "house": 9,
+            "degree": 21,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mercury",
+            "sign": "Aquarius",
+            "house": 10,
+            "degree": 26,
+            "isRetrograde": false
+          },
+          {
+            "name": "Venus",
+            "sign": "Capricorn",
+            "house": 8,
+            "degree": 11,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mars",
+            "sign": "Pisces",
+            "house": 11,
+            "degree": 23,
+            "isRetrograde": false
+          },
+          {
+            "name": "Jupiter",
+            "sign": "Aries",
+            "house": 12,
+            "degree": 28,
+            "isRetrograde": false
+          },
+          {
+            "name": "Saturn",
+            "sign": "Taurus",
+            "house": 12,
+            "degree": 10,
+            "isRetrograde": false
+          },
+          {
+            "name": "Uranus",
+            "sign": "Aquarius",
+            "house": 10,
+            "degree": 16,
+            "isRetrograde": false
+          },
+          {
+            "name": "Neptune",
+            "sign": "Aquarius",
+            "house": 9,
+            "degree": 4,
+            "isRetrograde": false
+          },
+          {
+            "name": "Pluto",
+            "sign": "Sagittarius",
+            "house": 7,
+            "degree": 12,
+            "isRetrograde": false
+          },
+          {
+            "name": "N. Node",
+            "sign": "Leo",
+            "house": 3,
+            "degree": 3,
+            "isRetrograde": false
+          },
+          {
+            "name": "S. Node",
+            "sign": "Aquarius",
+            "house": 9,
+            "degree": 3,
+            "isRetrograde": false
+          }
+        ],
+        "ascendant": {
+          "sign": "Taurus",
+          "degree": 15
+        },
+        "midheaven": {
+          "sign": "Aquarius",
+          "degree": 10
+        },
+        "moon": {
+          "sign": "Capricorn",
+          "phase": "Waning Crescent",
+          "illumination": 4
+        }
+      },
+      "chart": {
+        "planets": [
+          {
+            "name": "Sun",
+            "symbol": "☉",
+            "color": "#ffffff",
+            "longitude": 313.95685210904884,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 13,
+            "minutes": 57,
+            "seconds": 24,
+            "speed": 1.014840457525959,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Moon",
+            "symbol": "☽",
+            "color": "#ffffff",
+            "longitude": 291.2172404917521,
+            "sign": "Capricorn",
+            "signSymbol": "♑",
+            "degree": 21,
+            "minutes": 13,
+            "seconds": 2,
+            "speed": 11.981528508512543,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Mercury",
+            "symbol": "☿",
+            "color": "#ffffff",
+            "longitude": 326.87553573458825,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 26,
+            "minutes": 52,
+            "seconds": 31,
+            "speed": 1.7162033659388223,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Venus",
+            "symbol": "♀",
+            "color": "#ffffff",
+            "longitude": 281.8859347444774,
+            "sign": "Capricorn",
+            "signSymbol": "♑",
+            "degree": 11,
+            "minutes": 53,
+            "seconds": 9,
+            "speed": 1.2308581284313824,
+            "isRetrograde": false,
+            "house": 8
+          },
+          {
+            "name": "Mars",
+            "symbol": "♂",
+            "color": "#ffffff",
+            "longitude": 353.46202299472174,
+            "sign": "Pisces",
+            "signSymbol": "♓",
+            "degree": 23,
+            "minutes": 27,
+            "seconds": 43,
+            "speed": 0.7672589814819308,
+            "isRetrograde": false,
+            "house": 11
+          },
+          {
+            "name": "Jupiter",
+            "symbol": "♃",
+            "color": "#ffffff",
+            "longitude": 28.28318776484791,
+            "sign": "Aries",
+            "signSymbol": "♈",
+            "degree": 28,
+            "minutes": 16,
+            "seconds": 59,
+            "speed": 0.13747839495030278,
+            "isRetrograde": false,
+            "house": 12
+          },
+          {
+            "name": "Saturn",
+            "symbol": "♄",
+            "color": "#ffffff",
+            "longitude": 40.750445935388704,
+            "sign": "Taurus",
+            "signSymbol": "♉",
+            "degree": 10,
+            "minutes": 45,
+            "seconds": 1,
+            "speed": 0.04096882032354544,
+            "isRetrograde": false,
+            "house": 12
+          },
+          {
+            "name": "Uranus",
+            "symbol": "♅",
+            "color": "#ffffff",
+            "longitude": 316.63571909428566,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 16,
+            "minutes": 38,
+            "seconds": 8,
+            "speed": 0.058186461823554345,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Neptune",
+            "symbol": "♆",
+            "color": "#ffffff",
+            "longitude": 304.4267191315156,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 4,
+            "minutes": 25,
+            "seconds": 36,
+            "speed": 0.0376145320643653,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Pluto",
+            "symbol": "P",
+            "color": "#ffffff",
+            "longitude": 252.42812275622353,
+            "sign": "Sagittarius",
+            "signSymbol": "♐",
+            "degree": 12,
+            "minutes": 25,
+            "seconds": 41,
+            "speed": 0.022596976396724863,
+            "isRetrograde": false,
+            "house": 7
+          },
+          {
+            "name": "N. Node",
+            "symbol": "☊",
+            "color": "#ffffff",
+            "longitude": 123.7433251626494,
+            "sign": "Leo",
+            "signSymbol": "♌",
+            "degree": 3,
+            "minutes": 44,
+            "seconds": 35,
+            "speed": 0.010047831378273312,
+            "isRetrograde": false,
+            "house": 3
+          },
+          {
+            "name": "S. Node",
+            "symbol": "☋",
+            "color": "#ffffff",
+            "longitude": 303.7433251626494,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 3,
+            "minutes": 44,
+            "seconds": 35,
+            "speed": 0.010047831378273312,
+            "isRetrograde": false,
+            "house": 9
+          }
+        ],
+        "houses": {
+          "cusps": [
+            0,
+            45.448883507555166,
+            74.31570374926041,
+            101.94448921933417,
+            130.53329343277886,
+            161.55314467550465,
+            194.10644679599233,
+            225.44888350755517,
+            254.31570374926042,
+            281.9444892193342,
+            310.53329343277886,
+            341.5531446755047,
+            14.106446795992314
+          ],
+          "ascendant": 45.448883507555166,
+          "mc": 310.53329343277886
+        },
+        "moon": {
+          "longitude": 291.2172404917521,
+          "sign": "Capricorn",
+          "signSymbol": "♑",
+          "degree": 21,
+          "minutes": 13,
+          "phase": "Waning Crescent",
+          "illumination": 4,
+          "sunMoonAngle": 337.26,
+          "isRetrograde": false
+        },
+        "ascendant": {
+          "sign": "Taurus",
+          "signSymbol": "♉",
+          "degree": 15,
+          "minutes": 26
+        },
+        "midheaven": {
+          "sign": "Aquarius",
+          "signSymbol": "♒",
+          "degree": 10,
+          "minutes": 31
+        }
+      }
+    },
+    {
+      "sign": "Pisces",
+      "id": "pisces",
+      "symbol": "♓",
+      "dates": "Feb 19 – Mar 20",
+      "element": "Water",
+      "modality": "Mutable",
+      "ruler": "Neptune",
+      "birth": {
+        "date": "2000-03-05",
+        "time": "12:00",
+        "isBirthTimeUnknown": true,
+        "placeOfBirth": null,
+        "isPlaceOfBirthUnknown": true,
+        "lat": 0,
+        "lon": 0,
+        "timezone": 0
+      },
+      "omitted": [
+        "Chiron"
+      ],
+      "summary": {
+        "planets": [
+          {
+            "name": "Sun",
+            "sign": "Pisces",
+            "house": 10,
+            "degree": 15,
+            "isRetrograde": false
+          },
+          {
+            "name": "Moon",
+            "sign": "Pisces",
+            "house": 9,
+            "degree": 6,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mercury",
+            "sign": "Pisces",
+            "house": 9,
+            "degree": 7,
+            "isRetrograde": true
+          },
+          {
+            "name": "Venus",
+            "sign": "Aquarius",
+            "house": 9,
+            "degree": 20,
+            "isRetrograde": false
+          },
+          {
+            "name": "Mars",
+            "sign": "Aries",
+            "house": 11,
+            "degree": 16,
+            "isRetrograde": false
+          },
+          {
+            "name": "Jupiter",
+            "sign": "Taurus",
+            "house": 11,
+            "degree": 3,
+            "isRetrograde": false
+          },
+          {
+            "name": "Saturn",
+            "sign": "Taurus",
+            "house": 11,
+            "degree": 12,
+            "isRetrograde": false
+          },
+          {
+            "name": "Uranus",
+            "sign": "Aquarius",
+            "house": 9,
+            "degree": 18,
+            "isRetrograde": false
+          },
+          {
+            "name": "Neptune",
+            "sign": "Aquarius",
+            "house": 8,
+            "degree": 5,
+            "isRetrograde": false
+          },
+          {
+            "name": "Pluto",
+            "sign": "Sagittarius",
+            "house": 6,
+            "degree": 12,
+            "isRetrograde": false
+          },
+          {
+            "name": "N. Node",
+            "sign": "Leo",
+            "house": 2,
+            "degree": 3,
+            "isRetrograde": true
+          },
+          {
+            "name": "S. Node",
+            "sign": "Aquarius",
+            "house": 8,
+            "degree": 3,
+            "isRetrograde": true
+          }
+        ],
+        "ascendant": {
+          "sign": "Gemini",
+          "degree": 14
+        },
+        "midheaven": {
+          "sign": "Pisces",
+          "degree": 12
+        },
+        "moon": {
+          "sign": "Pisces",
+          "phase": "Waning Crescent",
+          "illumination": 1
+        }
+      },
+      "chart": {
+        "planets": [
+          {
+            "name": "Sun",
+            "symbol": "☉",
+            "color": "#ffffff",
+            "longitude": 345.2207831161915,
+            "sign": "Pisces",
+            "signSymbol": "♓",
+            "degree": 15,
+            "minutes": 13,
+            "seconds": 14,
+            "speed": 1.0017895926690394,
+            "isRetrograde": false,
+            "house": 10
+          },
+          {
+            "name": "Moon",
+            "symbol": "☽",
+            "color": "#ffffff",
+            "longitude": 336.63911281568664,
+            "sign": "Pisces",
+            "signSymbol": "♓",
+            "degree": 6,
+            "minutes": 38,
+            "seconds": 20,
+            "speed": 12.820196128956576,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Mercury",
+            "symbol": "☿",
+            "color": "#ffffff",
+            "longitude": 337.3986589429873,
+            "sign": "Pisces",
+            "signSymbol": "♓",
+            "degree": 7,
+            "minutes": 23,
+            "seconds": 55,
+            "speed": -0.9401207318467133,
+            "isRetrograde": true,
+            "house": 9
+          },
+          {
+            "name": "Venus",
+            "symbol": "♀",
+            "color": "#ffffff",
+            "longitude": 320.135022385604,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 20,
+            "minutes": 8,
+            "seconds": 6,
+            "speed": 1.2357737972037555,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Mars",
+            "symbol": "♂",
+            "color": "#ffffff",
+            "longitude": 16.972631010866635,
+            "sign": "Aries",
+            "signSymbol": "♈",
+            "degree": 16,
+            "minutes": 58,
+            "seconds": 21,
+            "speed": 0.7485024017172917,
+            "isRetrograde": false,
+            "house": 11
+          },
+          {
+            "name": "Jupiter",
+            "symbol": "♃",
+            "color": "#ffffff",
+            "longitude": 33.54231755777544,
+            "sign": "Taurus",
+            "signSymbol": "♉",
+            "degree": 3,
+            "minutes": 32,
+            "seconds": 32,
+            "speed": 0.19677547426029715,
+            "isRetrograde": false,
+            "house": 11
+          },
+          {
+            "name": "Saturn",
+            "symbol": "♄",
+            "color": "#ffffff",
+            "longitude": 42.78973573010489,
+            "sign": "Taurus",
+            "signSymbol": "♉",
+            "degree": 12,
+            "minutes": 47,
+            "seconds": 23,
+            "speed": 0.08799052254804628,
+            "isRetrograde": false,
+            "house": 11
+          },
+          {
+            "name": "Uranus",
+            "symbol": "♅",
+            "color": "#ffffff",
+            "longitude": 318.3939910437914,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 18,
+            "minutes": 23,
+            "seconds": 38,
+            "speed": 0.053388598517911244,
+            "isRetrograde": false,
+            "house": 9
+          },
+          {
+            "name": "Neptune",
+            "symbol": "♆",
+            "color": "#ffffff",
+            "longitude": 305.5090748134609,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 5,
+            "minutes": 30,
+            "seconds": 32,
+            "speed": 0.030946385036851824,
+            "isRetrograde": false,
+            "house": 8
+          },
+          {
+            "name": "Pluto",
+            "symbol": "P",
+            "color": "#ffffff",
+            "longitude": 252.87369038805616,
+            "sign": "Sagittarius",
+            "signSymbol": "♐",
+            "degree": 12,
+            "minutes": 52,
+            "seconds": 25,
+            "speed": 0.005702497471786082,
+            "isRetrograde": false,
+            "house": 6
+          },
+          {
+            "name": "N. Node",
+            "symbol": "☊",
+            "color": "#ffffff",
+            "longitude": 123.13226284863744,
+            "sign": "Leo",
+            "signSymbol": "♌",
+            "degree": 3,
+            "minutes": 7,
+            "seconds": 56,
+            "speed": -0.08312793646302231,
+            "isRetrograde": true,
+            "house": 2
+          },
+          {
+            "name": "S. Node",
+            "symbol": "☋",
+            "color": "#ffffff",
+            "longitude": 303.1322628486374,
+            "sign": "Aquarius",
+            "signSymbol": "♒",
+            "degree": 3,
+            "minutes": 7,
+            "seconds": 56,
+            "speed": -0.08312793646302231,
+            "isRetrograde": true,
+            "house": 8
+          }
+        ],
+        "houses": {
+          "cusps": [
+            0,
+            74.83156720680839,
+            102.45781042961377,
+            131.0831752916438,
+            162.14857538442175,
+            194.70529217620228,
+            226.00462569162147,
+            254.8315672068084,
+            282.4578104296138,
+            311.0831752916438,
+            342.1485753844217,
+            14.705292176202272,
+            46.00462569162147
+          ],
+          "ascendant": 74.83156720680839,
+          "mc": 342.1485753844217
+        },
+        "moon": {
+          "longitude": 336.63911281568664,
+          "sign": "Pisces",
+          "signSymbol": "♓",
+          "degree": 6,
+          "minutes": 38,
+          "phase": "Waning Crescent",
+          "illumination": 1,
+          "sunMoonAngle": 351.42,
+          "isRetrograde": false
+        },
+        "ascendant": {
+          "sign": "Gemini",
+          "signSymbol": "♊",
+          "degree": 14,
+          "minutes": 49
+        },
+        "midheaven": {
+          "sign": "Pisces",
+          "signSymbol": "♓",
+          "degree": 12,
+          "minutes": 8
+        }
+      }
+    }
+  ]
+}

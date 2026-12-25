@@ -57,8 +57,8 @@ jest.mock('expo-linear-gradient', () => {
   return { LinearGradient: View };
 });
 
-const renderScreen = (ignored = false) =>
-  render(
+const renderScreen = async (ignored = false) =>
+  await render(
     <MockThemeProvider ignored={ignored}>
       <ChangeThemeScreen />
     </MockThemeProvider>,
@@ -77,40 +77,40 @@ describe('ChangeThemeScreen', () => {
   });
 
   // Selection was only a border on the swatch.
-  it('exposes themes as radios with the active one checked', () => {
-    renderScreen();
+  it('exposes themes as radios with the active one checked', async () => {
+    await renderScreen();
 
     expect(screen.getByRole('radio', { name: 'Default' }).props.accessibilityState?.checked).toBe(true);
-    fireEvent.press(screen.getByRole('radio', { name: 'Sunrise' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Sunrise' }));
     expect(screen.getByRole('radio', { name: 'Sunrise' }).props.accessibilityState?.checked).toBe(true);
     expect(screen.getByRole('radio', { name: 'Default' }).props.accessibilityState?.checked).toBe(false);
   });
 
   // The drawn theme is pinned to default then, so selection has to follow the
   // chosen key — and say why the screen behind it isn't changing.
-  it('tracks the chosen theme and explains while custom themes are ignored', () => {
-    renderScreen(true);
+  it('tracks the chosen theme and explains while custom themes are ignored', async () => {
+    await renderScreen(true);
 
     expect(screen.getByText(/Custom themes are turned off in Accessibility/)).toBeTruthy();
-    fireEvent.press(screen.getByRole('radio', { name: 'Sunrise' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Sunrise' }));
     expect(screen.getByRole('radio', { name: 'Sunrise' }).props.accessibilityState?.checked).toBe(true);
   });
 
-  it('shows no notice when custom themes are in use', () => {
-    renderScreen();
+  it('shows no notice when custom themes are in use', async () => {
+    await renderScreen();
     expect(screen.queryByText(/Custom themes are turned off/)).toBeNull();
   });
 
   // The back arrow reverts the preview, which "Back" didn't say.
-  it('labels the back arrow as Cancel', () => {
-    renderScreen();
+  it('labels the back arrow as Cancel', async () => {
+    await renderScreen();
     expect(mockHeader.mock.calls.at(-1)[0].leftAccessibilityLabel).toBe('Cancel');
   });
 
   // It used to navigate away regardless, so the theme looked saved and reverted next launch.
   it('stays and says so when the theme fails to save', async () => {
     (setDoc as jest.Mock).mockRejectedValueOnce(new Error('offline'));
-    renderScreen();
+    await renderScreen();
 
     await act(async () => {
       await mockHeader.mock.calls.at(-1)[0].onRightPress();
@@ -121,8 +121,8 @@ describe('ChangeThemeScreen', () => {
   });
 
   it('saves the chosen key, not the default being drawn, while ignored', async () => {
-    renderScreen(true);
-    fireEvent.press(screen.getByRole('radio', { name: 'Sunrise' }));
+    await renderScreen(true);
+    await fireEvent.press(screen.getByRole('radio', { name: 'Sunrise' }));
 
     await act(async () => {
       await mockHeader.mock.calls.at(-1)[0].onRightPress();

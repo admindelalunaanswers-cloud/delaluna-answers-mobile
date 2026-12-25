@@ -134,7 +134,7 @@ export default function ChangeThemeScreen() {
                 saved but the standard theme is shown.
               </Text>
             </View>
-          ) : null
+          ) : undefined
         }
         accessibilityRole="radiogroup"
         accessibilityLabel="Color theme"

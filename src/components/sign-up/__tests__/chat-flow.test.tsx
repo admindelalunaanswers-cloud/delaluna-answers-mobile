@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AccessibilityInfo, Keyboard } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { pressWithoutAwaitingHandler } from '@/test-utils/press-pending';
 
 import ChatFlow, { type StepConfig } from '@/src/components/sign-up/chat-flow';
 
@@ -36,10 +37,8 @@ function Harness() {
 
 const answerFirstName = async () => {
   // Anchored: the question bubble's label ("Delaluna: Hey…") contains it too.
-  fireEvent.changeText(screen.getByLabelText(/^Hey, I'm glad you're here/), 'Luna');
-  await act(async () => {
-    fireEvent.press(screen.getByRole('button', { name: 'Next' }));
-  });
+  await fireEvent.changeText(screen.getByLabelText(/^Hey, I'm glad you're here/), 'Luna');
+  await pressWithoutAwaitingHandler(screen.getByRole('button', { name: 'Next' }));
 };
 
 describe('ChatFlow', () => {
@@ -58,7 +57,7 @@ describe('ChatFlow', () => {
 
   // No field to focus on a choices step, and the Next button that had focus is gone.
   it('announces the new question when there is nothing to focus', async () => {
-    render(<Harness />);
+    await render(<Harness />);
     await answerFirstName();
 
     expect(announce).toHaveBeenCalledWith('What are your pronouns, Luna?');
@@ -66,7 +65,7 @@ describe('ChatFlow', () => {
 
   // Selection was only a fill.
   it('offers pronouns as radios under the question', async () => {
-    render(<Harness />);
+    await render(<Harness />);
     await answerFirstName();
 
     expect(screen.getByLabelText('What are your pronouns, Luna?', { exact: true })).toBeTruthy();
@@ -76,7 +75,7 @@ describe('ChatFlow', () => {
 
   // Bubble side and colour were the only signal of who said what.
   it('says who is speaking in the history', async () => {
-    render(<Harness />);
+    await render(<Harness />);
     await answerFirstName();
 
     expect(screen.getByLabelText(/^Delaluna: Hey, I'm glad you're here/)).toBeTruthy();
@@ -85,11 +84,10 @@ describe('ChatFlow', () => {
   });
 
   it('says why Get Started is disabled', async () => {
-    render(<Harness />);
+    await render(<Harness />);
     await answerFirstName();
-    await act(async () => {
-      fireEvent.press(screen.getByRole('radio', { name: 'She/Her' }));
-    });
+    await fireEvent.press(screen.getByRole('radio', { name: 'She/Her' }));
+    await act(async () => {});
 
     const start = screen.getByRole('button', { name: 'Get Started' });
     expect(start).toBeDisabled();

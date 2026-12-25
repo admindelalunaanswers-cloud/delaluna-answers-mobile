@@ -107,8 +107,8 @@ describe('EditProfileScreen', () => {
    * the ScrollView, which VoiceOver then treats as one element — so no field
    * could be focused on its own.
    */
-  it('does not collapse the form into one accessibility element', () => {
-    render(<EditProfileScreen />);
+  it('does not collapse the form into one accessibility element', async () => {
+    await render(<EditProfileScreen />);
 
     let node = screen.getByLabelText('First name').parent;
     while (node && (node.type as unknown) !== 'RCTScrollView') node = node.parent;
@@ -116,8 +116,8 @@ describe('EditProfileScreen', () => {
     expect(node!.props.accessible).toBe(false);
   });
 
-  it('marks section titles and the screen title as headings', () => {
-    render(<EditProfileScreen />);
+  it('marks section titles and the screen title as headings', async () => {
+    await render(<EditProfileScreen />);
 
     expect(screen.getByRole('header', { name: 'Edit Profile' })).toBeTruthy();
     expect(screen.getByRole('header', { name: 'Personal Info' })).toBeTruthy();
@@ -125,13 +125,13 @@ describe('EditProfileScreen', () => {
   });
 
   // Selection was only a tint.
-  it('exposes pronouns as a radio group with the current choice checked', () => {
-    render(<EditProfileScreen />);
+  it('exposes pronouns as a radio group with the current choice checked', async () => {
+    await render(<EditProfileScreen />);
 
     expect(screen.getByRole('radio', { name: 'She/Her' }).props.accessibilityState).toEqual(
       expect.objectContaining({ checked: true }),
     );
-    fireEvent.press(screen.getByRole('radio', { name: 'They/Them' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'They/Them' }));
     expect(screen.getByRole('radio', { name: 'They/Them' }).props.accessibilityState).toEqual(
       expect.objectContaining({ checked: true }),
     );
@@ -141,32 +141,32 @@ describe('EditProfileScreen', () => {
   });
 
   // Its only text was the date; "Birthday" sat outside it.
-  it('names the birthday control with its field and value', () => {
-    render(<EditProfileScreen />);
+  it('names the birthday control with its field and value', async () => {
+    await render(<EditProfileScreen />);
 
     const birthday = screen.getByRole('button', { name: 'Birthday, March 15, 1990' });
     expect(birthday.props.accessibilityHint).toBe('Opens a date picker');
   });
 
   // Two identical "Change" links, out of context in the rotor.
-  it('says what each Change link changes', () => {
-    render(<EditProfileScreen />);
+  it('says what each Change link changes', async () => {
+    await render(<EditProfileScreen />);
 
     expect(screen.getByRole('button', { name: 'Change birth time' })).toBeTruthy();
     expect(screen.getByRole('button', { name: "I don't know my birth place" })).toBeTruthy();
   });
 
-  it('returns focus to the field a validation error is about', () => {
-    render(<EditProfileScreen />);
-    fireEvent.changeText(screen.getByLabelText('First name'), '');
-    fireEvent.press(screen.getByRole('button', { name: 'Save' }));
+  it('returns focus to the field a validation error is about', async () => {
+    await render(<EditProfileScreen />);
+    await fireEvent.changeText(screen.getByLabelText('First name'), '');
+    await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
 
     expect(alertSpy).toHaveBeenCalledWith(
       'Name required',
       'Please enter your first name.',
       [expect.objectContaining({ text: 'OK' })],
     );
-    act(() => {
+    await act(() => {
       alertSpy.mock.calls[0][2][0].onPress();
     });
     expect(focusedLabel()).toBe('First name');
@@ -179,9 +179,9 @@ describe('EditProfileScreen', () => {
       { display_name: 'Paris, France', lat: '48.85', lon: '2.35' },
       { display_name: 'Paris, Texas', lat: '33.66', lon: '-95.55' },
     ]);
-    render(<EditProfileScreen />);
+    await render(<EditProfileScreen />);
 
-    fireEvent.changeText(screen.getByLabelText('Place of birth'), 'Paris');
+    await fireEvent.changeText(screen.getByLabelText('Place of birth'), 'Paris');
     await act(async () => {
       jest.advanceTimersByTime(600);
     });

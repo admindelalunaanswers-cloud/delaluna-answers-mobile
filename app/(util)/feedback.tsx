@@ -21,6 +21,7 @@ import {
   Switch,
   TouchableOpacity,
   View,
+  type ScrollViewInstance,
 } from "react-native";
 import { Text, TextInput } from "@/src/components/app-text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -96,7 +97,7 @@ export default function FeedbackScreen() {
   // The comment box is the only field and sits near the bottom, so the
   // ScrollView never brought it up on its own: it opened under the keyboard.
   // Scrolling to the end once the keyboard is up shows it with Send below.
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   useEffect(() => {
     const sub = Keyboard.addListener("keyboardDidShow", () => {
       scrollRef.current?.scrollToEnd({ animated: true });

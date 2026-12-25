@@ -89,7 +89,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const admin = require("firebase-admin");
+const { applicationDefault, cert, initializeApp } = require("firebase-admin/app");
 const { getFirestore, FieldValue, Timestamp } = require("firebase-admin/firestore");
 
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -166,7 +166,7 @@ function fail(message) {
 function resolveCredential(args, expectedProjectId) {
   if (args.adc) {
     console.log("  credential : application default (project not verifiable from key)");
-    return admin.credential.applicationDefault();
+    return applicationDefault();
   }
 
   const candidates = [
@@ -207,7 +207,7 @@ function resolveCredential(args, expectedProjectId) {
     }
 
     console.log(`  credential : ${label} (${key.project_id})`);
-    return admin.credential.cert(key);
+    return cert(key);
   }
 
   fail(
@@ -354,7 +354,7 @@ async function main() {
   if (limit !== Infinity) console.log(`  limit      : ${limit}`);
   if (missingInsights) console.log("  also       : natal breakdowns missing their Insights fields");
 
-  admin.initializeApp({ credential: resolveCredential(args, projectId), projectId });
+  initializeApp({ credential: resolveCredential(args, projectId), projectId });
   const db = getFirestore();
 
   // ── 1. Scan ──

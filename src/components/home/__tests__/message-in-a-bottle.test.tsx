@@ -22,36 +22,36 @@ describe('MessageInABottleComponent', () => {
   });
 
   // A count of sends and nothing else: the message never leaves the device.
-  it('logs a send with no params', () => {
-    render(<MessageInABottleComponent placeholder="Message to the universe" />);
-    fireEvent.changeText(screen.getByLabelText('Message to the universe'), 'Something private');
-    fireEvent.press(screen.getByRole('button', { name: 'Send message' }));
+  it('logs a send with no params', async () => {
+    await render(<MessageInABottleComponent placeholder="Message to the universe" />);
+    await fireEvent.changeText(screen.getByLabelText('Message to the universe'), 'Something private');
+    await fireEvent.press(screen.getByRole('button', { name: 'Send message' }));
 
     expect(events()).toEqual([{ name: 'message_bottle_sent', params: undefined }]);
   });
 
   // Which harm category fired is sensitive, so a blocked attempt logs nothing.
-  it('logs nothing when the harm filter blocks the message', () => {
+  it('logs nothing when the harm filter blocks the message', async () => {
     mockHarm.mockReturnValue('selfHarm');
-    render(<MessageInABottleComponent placeholder="Message to the universe" />);
-    fireEvent.changeText(screen.getByLabelText('Message to the universe'), 'blocked text');
-    fireEvent.press(screen.getByRole('button', { name: 'Send message' }));
+    await render(<MessageInABottleComponent placeholder="Message to the universe" />);
+    await fireEvent.changeText(screen.getByLabelText('Message to the universe'), 'blocked text');
+    await fireEvent.press(screen.getByRole('button', { name: 'Send message' }));
 
     expect(events()).toEqual([]);
   });
 
   // Icon-only, so it had no name.
-  it('names Send and reports it disabled until there is a message', () => {
-    render(<MessageInABottleComponent placeholder="Message to the universe" />);
+  it('names Send and reports it disabled until there is a message', async () => {
+    await render(<MessageInABottleComponent placeholder="Message to the universe" />);
 
     expect(screen.getByRole('button', { name: 'Send message' })).toBeDisabled();
-    fireEvent.changeText(screen.getByLabelText('Message to the universe'), 'Hello');
+    await fireEvent.changeText(screen.getByLabelText('Message to the universe'), 'Hello');
     expect(screen.getByRole('button', { name: 'Send message' })).toBeEnabled();
   });
 
   // The circle is ~32pt; the hit slop is what makes it a 44pt target.
-  it('gives Send a touch target larger than the circle', () => {
-    render(<MessageInABottleComponent placeholder="Message to the universe" />);
+  it('gives Send a touch target larger than the circle', async () => {
+    await render(<MessageInABottleComponent placeholder="Message to the universe" />);
 
     expect(screen.getByRole('button', { name: 'Send message' }).props.hitSlop).toEqual({
       top: 6, bottom: 6, left: 6, right: 6,
@@ -59,10 +59,10 @@ describe('MessageInABottleComponent', () => {
   });
 
   // "Tap anywhere to close" meant nothing without sight of the screen.
-  it('reads the reply as one button that closes it', () => {
-    render(<MessageInABottleComponent placeholder="Message to the universe" />);
-    fireEvent.changeText(screen.getByLabelText('Message to the universe'), 'Hello');
-    fireEvent.press(screen.getByRole('button', { name: 'Send message' }));
+  it('reads the reply as one button that closes it', async () => {
+    await render(<MessageInABottleComponent placeholder="Message to the universe" />);
+    await fireEvent.changeText(screen.getByLabelText('Message to the universe'), 'Hello');
+    await fireEvent.press(screen.getByRole('button', { name: 'Send message' }));
 
     const reply = screen.getByRole('button', { name: 'The universe heard you.' });
     expect(reply.props.accessibilityHint).toBe('Closes the message');

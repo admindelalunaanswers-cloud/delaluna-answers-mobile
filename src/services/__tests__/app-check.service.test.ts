@@ -43,7 +43,7 @@ function loadService(): typeof import('@/src/services/app-check.service') {
 describe('app-check.service', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    mockInitializeNative.mockResolvedValue({ native: true });
+    mockInitializeNative.mockReturnValue({ native: true });
   });
 
   describe('tokenExpiryMillis', () => {

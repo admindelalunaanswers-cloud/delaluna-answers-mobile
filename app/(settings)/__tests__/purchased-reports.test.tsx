@@ -44,14 +44,14 @@ describe('PurchasedReportsScreen', () => {
     alertSpy.mockRestore();
   });
 
-  it('labels the loading spinner', () => {
-    render(<PurchasedReportsScreen />);
+  it('labels the loading spinner', async () => {
+    await render(<PurchasedReportsScreen />);
     expect(screen.getByLabelText('Loading reports')).toBeTruthy();
   });
 
   // The heart between the names is a font glyph.
   it('names a report by both people and the relationship', async () => {
-    render(<PurchasedReportsScreen />);
+    await render(<PurchasedReportsScreen />);
     await deliver([{
       id: 'c1', synastryUnlocked: true, relationshipType: 'Romantic',
       firstPerson: { firstName: 'Luna', lastName: 'Moon', birthday: '1990-03-15' },
@@ -63,16 +63,15 @@ describe('PurchasedReportsScreen', () => {
 
   // Returned silently before — the tap did nothing.
   it('explains when a report cannot be opened', async () => {
-    render(<PurchasedReportsScreen />);
+    await render(<PurchasedReportsScreen />);
     await deliver([{
       id: 'c1', synastryUnlocked: true,
       firstPerson: { firstName: 'Luna' },
       secondPerson: { firstName: 'Sol', birthday: '1991-07-01' },
     }]);
 
-    await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: /Luna and Sol/ }));
-    });
+    await fireEvent.press(screen.getByRole('button', { name: /Luna and Sol/ }));
+    await act(async () => {});
     expect(alertSpy).toHaveBeenCalledWith("Can't open report", expect.stringContaining('missing a birthday'));
   });
 });

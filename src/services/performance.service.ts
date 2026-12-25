@@ -133,7 +133,7 @@ export async function stopTrace(
  */
 export function setPerformanceEnabled(enabled: boolean): Promise<void | void> {
   return safe(async () => {
-    const perf = getPerformance();
-    perf.setPerformanceCollectionEnabled(enabled);
+    // The setter replaced setPerformanceCollectionEnabled in RNFB 27.
+    getPerformance().dataCollectionEnabled = enabled;
   }, 'setPerformanceEnabled');
 }

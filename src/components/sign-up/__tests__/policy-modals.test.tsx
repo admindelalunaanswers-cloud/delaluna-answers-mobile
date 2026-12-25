@@ -1,5 +1,4 @@
 import React from 'react';
-import { ImageBackground, Modal } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import PolicyModal from '@/src/components/sign-up/policy-modals';
@@ -42,8 +41,8 @@ We respect your privacy. See the [Terms of Service](#terms-of-service).
 
 Birth details.`;
 
-const renderModal = (onClose = jest.fn(), onLinkPress = jest.fn()) =>
-  render(
+const renderModal = async (onClose = jest.fn(), onLinkPress = jest.fn()) =>
+  await render(
     <PolicyModal
       visible
       onClose={onClose}
@@ -55,39 +54,41 @@ const renderModal = (onClose = jest.fn(), onLinkPress = jest.fn()) =>
 
 describe('PolicyModal', () => {
   // Without onRequestClose the Android back button did nothing here.
-  it('closes on the Android back button', () => {
+  it('closes on the Android back button', async () => {
     const onClose = jest.fn();
-    renderModal(onClose);
+    await renderModal(onClose);
 
-    screen.UNSAFE_getByType(Modal).props.onRequestClose();
+    screen.container.queryAll((n) => n.type === 'Modal')[0].props.onRequestClose();
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
   // A Modal is its own window, so the app's background never reached it and
   // the policy showed on plain white.
-  it('draws the theme background behind the policy', () => {
-    renderModal();
+  it('draws the theme background behind the policy', async () => {
+    await renderModal();
 
-    expect(screen.UNSAFE_getByType(ImageBackground).props.source).toEqual(THEME_IMAGE);
+    // ImageBackground draws its source on a host Image inside a View.
+    const images = screen.container.queryAll((n) => n.type === 'Image');
+    expect(images.map((n) => n.props.source)).toContainEqual(THEME_IMAGE);
   });
 
-  it('names Close by what it closes', () => {
+  it('names Close by what it closes', async () => {
     const onClose = jest.fn();
-    renderModal(onClose);
+    await renderModal(onClose);
 
-    fireEvent.press(screen.getByRole('button', { name: 'Close Privacy Policy' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Close Privacy Policy' }));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
   // Rendered as plain views and text, so the rotor couldn't jump sections or find links.
-  it('exposes markdown headings and links to assistive tech', () => {
+  it('exposes markdown headings and links to assistive tech', async () => {
     const onLinkPress = jest.fn();
-    renderModal(jest.fn(), onLinkPress);
+    await renderModal(jest.fn(), onLinkPress);
 
     expect(screen.getAllByRole('header', { name: 'Privacy Policy' }).length).toBeGreaterThan(0);
     expect(screen.getByRole('header', { name: 'Data we collect' })).toBeTruthy();
 
-    fireEvent.press(screen.getByRole('link', { name: 'Terms of Service' }));
+    await fireEvent.press(screen.getByRole('link', { name: 'Terms of Service' }));
     expect(onLinkPress).toHaveBeenCalledWith('#terms-of-service');
   });
 });

@@ -75,12 +75,12 @@ describe('ConnectionViewScreen', () => {
 
   // The ⓘ icon, the expand/collapse and the score were separate or unspoken.
   it('reads each score row as one control with its percentage and state', async () => {
-    render(<ConnectionViewScreen />);
+    await render(<ConnectionViewScreen />);
     await deliver({ ...PEOPLE, compatibility: REPORT });
 
     const interest = screen.getByRole('button', { name: 'Interest, 78 percent' });
     expect(interest.props.accessibilityState?.expanded).toBe(false);
-    fireEvent.press(interest);
+    await fireEvent.press(interest);
     expect(screen.getByRole('button', { name: 'Interest, 78 percent' }).props.accessibilityState?.expanded).toBe(true);
     // No definition, so not a button — just a readout.
     expect(screen.getByLabelText('Ego, 40 percent').props.accessibilityRole).toBe('text');
@@ -88,7 +88,7 @@ describe('ConnectionViewScreen', () => {
 
   // Generation can take a while and lands by snapshot, with focus elsewhere.
   it('announces the report when it arrives while waiting', async () => {
-    render(<ConnectionViewScreen />);
+    await render(<ConnectionViewScreen />);
     await deliver({ ...PEOPLE, status: { state: 'pending' } });
     expect(screen.getByLabelText('Weekly advice, loading')).toBeTruthy();
 
@@ -97,7 +97,7 @@ describe('ConnectionViewScreen', () => {
   });
 
   it('does not announce a report that was already there', async () => {
-    render(<ConnectionViewScreen />);
+    await render(<ConnectionViewScreen />);
     await deliver({ ...PEOPLE, compatibility: REPORT });
     await deliver({ ...PEOPLE, compatibility: REPORT });
 
@@ -105,7 +105,7 @@ describe('ConnectionViewScreen', () => {
   });
 
   it('marks the names and sections as headings', async () => {
-    render(<ConnectionViewScreen />);
+    await render(<ConnectionViewScreen />);
     await deliver({ ...PEOPLE, compatibility: REPORT });
 
     expect(screen.getByRole('header', { name: 'Luna Moon & Sol Sun' })).toBeTruthy();
@@ -116,12 +116,11 @@ describe('ConnectionViewScreen', () => {
   // A failure used to be swallowed, so the button seemed to do nothing.
   it('explains when the synastry charts cannot be calculated', async () => {
     (calculateNatalChart as jest.Mock).mockRejectedValue(new Error('swisseph'));
-    render(<ConnectionViewScreen />);
+    await render(<ConnectionViewScreen />);
     await deliver({ ...PEOPLE, compatibility: REPORT });
 
-    await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'View Synastry Analysis' }));
-    });
+    await fireEvent.press(screen.getByRole('button', { name: 'View Synastry Analysis' }));
+    await act(async () => {});
     expect(alertSpy).toHaveBeenCalledWith("Can't open synastry", expect.any(String));
   });
 
@@ -130,7 +129,7 @@ describe('ConnectionViewScreen', () => {
       (logEvent as jest.Mock).mock.calls.filter(([, n]) => n === name).map(([, , p]) => p);
 
     it('counts the report as viewed once it arrives, and only once', async () => {
-      render(<ConnectionViewScreen />);
+      await render(<ConnectionViewScreen />);
       await deliver({ ...PEOPLE, status: { state: 'pending' } });
       expect(events('connection_report_viewed')).toHaveLength(0);
 
@@ -141,11 +140,11 @@ describe('ConnectionViewScreen', () => {
 
     // The item is the app's own definition key, never a name or connection id.
     it('reports score definitions opening and closing', async () => {
-      render(<ConnectionViewScreen />);
+      await render(<ConnectionViewScreen />);
       await deliver({ ...PEOPLE, compatibility: REPORT });
 
-      fireEvent.press(screen.getByRole('button', { name: 'Interest, 78 percent' }));
-      fireEvent.press(screen.getByRole('button', { name: 'Interest, 78 percent' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Interest, 78 percent' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Interest, 78 percent' }));
 
       expect(events('ui_interaction')).toEqual([
         { screen: 'connection_report', feature: 'score_definition', action: 'expand', item: 'interest' },
@@ -155,13 +154,12 @@ describe('ConnectionViewScreen', () => {
 
     it('reports the synastry and chat buttons', async () => {
       (calculateNatalChart as jest.Mock).mockRejectedValue(new Error('swisseph'));
-      render(<ConnectionViewScreen />);
+      await render(<ConnectionViewScreen />);
       await deliver({ ...PEOPLE, compatibility: REPORT });
 
-      await act(async () => {
-        fireEvent.press(screen.getByRole('button', { name: 'View Synastry Analysis' }));
-      });
-      fireEvent.press(screen.getByRole('button', { name: 'Talk to Delaluna About It' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'View Synastry Analysis' }));
+      await act(async () => {});
+      await fireEvent.press(screen.getByRole('button', { name: 'Talk to Delaluna About It' }));
 
       expect(events('ui_interaction')).toEqual([
         { screen: 'connection_report', feature: 'synastry', action: 'tap' },

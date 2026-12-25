@@ -168,7 +168,7 @@ const deliverSessions = async (sessions: SavedChatSession[]) => {
 };
 
 const renderChat = async () => {
-  render(<ChatScreen />);
+  await render(<ChatScreen />);
   await act(async () => {}); // settle the mount-time storage reads
 };
 
@@ -196,7 +196,7 @@ describe('ChatScreen', () => {
     const send = screen.getByRole('button', { name: 'Send' });
     expect(send).toBeDisabled();
 
-    fireEvent.changeText(screen.getByLabelText('Message Delaluna'), 'Is today lucky?');
+    await fireEvent.changeText(screen.getByLabelText('Message Delaluna'), 'Is today lucky?');
     expect(screen.getByRole('button', { name: 'Send' })).toBeEnabled();
   });
 
@@ -211,11 +211,10 @@ describe('ChatScreen', () => {
 
   it('sends the typed question', async () => {
     await renderChat();
-    fireEvent.changeText(screen.getByLabelText('Message Delaluna'), 'Is today lucky?');
+    await fireEvent.changeText(screen.getByLabelText('Message Delaluna'), 'Is today lucky?');
 
-    await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Send' }));
-    });
+    await fireEvent.press(screen.getByRole('button', { name: 'Send' }));
+    await act(async () => {});
 
     expect(sendChatMessage).toHaveBeenCalledWith(
       expect.objectContaining({ uid: 'uid-1', userMessage: 'Is today lucky?' }),
@@ -241,9 +240,8 @@ describe('ChatScreen', () => {
       await renderChat();
       await deliverThread([]);
 
-      await act(async () => {
-        fireEvent.press(screen.getByText(q));
-      });
+      await fireEvent.press(screen.getByText(q));
+      await act(async () => {});
 
       expect(screen.getByLabelText(`You: ${q}`)).toBeTruthy();
       expect(screen.getByLabelText('Delaluna is typing')).toBeTruthy();
@@ -253,9 +251,8 @@ describe('ChatScreen', () => {
     it('hands over to the real document without doubling it', async () => {
       await renderChat();
       await deliverThread([]);
-      await act(async () => {
-        fireEvent.press(screen.getByText(q));
-      });
+      await fireEvent.press(screen.getByText(q));
+      await act(async () => {});
 
       await deliverThread([message('m1', { userMessage: q, isPending: true })]);
       await act(async () => finish());
@@ -266,9 +263,8 @@ describe('ChatScreen', () => {
     it('takes it back off screen when the send fails', async () => {
       await renderChat();
       await deliverThread([]);
-      await act(async () => {
-        fireEvent.press(screen.getByText(q));
-      });
+      await fireEvent.press(screen.getByText(q));
+      await act(async () => {});
 
       await act(async () => finish(new Error('unavailable')));
 
@@ -281,9 +277,8 @@ describe('ChatScreen', () => {
     it('is not replaced by a different new document', async () => {
       await renderChat();
       await deliverThread([]);
-      await act(async () => {
-        fireEvent.press(screen.getByText(q));
-      });
+      await fireEvent.press(screen.getByText(q));
+      await act(async () => {});
 
       await deliverThread([message('m9', { userMessage: 'Something else?' })]);
 
@@ -296,10 +291,9 @@ describe('ChatScreen', () => {
     it('holds the reply row for a tarot question', async () => {
       await renderChat();
       await deliverThread([]);
-      fireEvent.press(screen.getByRole('tab', { name: 'Tarot' }));
-      await act(async () => {
-        fireEvent.press(screen.getByText(q));
-      });
+      await fireEvent.press(screen.getByRole('tab', { name: 'Tarot' }));
+      await fireEvent.press(screen.getByText(q));
+      await act(async () => {});
 
       expect(screen.getByLabelText(`You: ${q}`)).toBeTruthy();
       expect(screen.queryByLabelText('Delaluna is typing')).toBeNull();
@@ -313,9 +307,8 @@ describe('ChatScreen', () => {
       try {
         await renderChat();
         await deliverThread([]);
-        await act(async () => {
-          fireEvent.press(screen.getByText(q));
-        });
+        await fireEvent.press(screen.getByText(q));
+        await act(async () => {});
         await act(async () => finish());
         expect(screen.getByLabelText(`You: ${q}`)).toBeTruthy();
         expect(screen.queryByRole('button', { name: 'Retry' })).toBeNull();
@@ -400,9 +393,8 @@ describe('ChatScreen', () => {
 
       expect(screen.getByText('Export this chat as text, PDF or an image')).toBeTruthy();
 
-      await act(async () => {
-        fireEvent.press(screen.getByRole('button', { name: 'Export chat' }));
-      });
+      await fireEvent.press(screen.getByRole('button', { name: 'Export chat' }));
+      await act(async () => {});
 
       expect(screen.queryByText('Export this chat as text, PDF or an image')).toBeNull();
       expect(AsyncStorage.setItem).toHaveBeenCalledWith('chat_export_tip_seen_v1', '1');
@@ -444,7 +436,7 @@ describe('ChatScreen', () => {
     const openHistory = async () => {
       await renderChat();
       await deliverSessions([SESSION]);
-      fireEvent.press(screen.getByRole('button', { name: 'Chat history' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Chat history' }));
     };
 
     it('labels the close button and the heading', async () => {
@@ -462,7 +454,7 @@ describe('ChatScreen', () => {
     it('makes delete reachable on its own, and confirms first', async () => {
       await openHistory();
 
-      fireEvent.press(screen.getByRole('button', { name: 'Delete Career questions' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Delete Career questions' }));
       expect(deleteChatSession).not.toHaveBeenCalled();
       expect(alertSpy).toHaveBeenCalledWith(
         'Delete saved chat?',
@@ -495,9 +487,8 @@ describe('ChatScreen', () => {
     it('exports a saved chat without opening it', async () => {
       await openHistory();
 
-      await act(async () => {
-        fireEvent.press(screen.getByRole('button', { name: 'Export Career questions' }));
-      });
+      await fireEvent.press(screen.getByRole('button', { name: 'Export Career questions' }));
+      await act(async () => {});
 
       expect(screen.getByRole('header', { name: 'Export chat' })).toBeTruthy();
       // The sheet's summary card, not the row behind it.
@@ -506,11 +497,10 @@ describe('ChatScreen', () => {
 
     it('exports from inside an opened saved chat', async () => {
       await openHistory();
-      fireEvent.press(screen.getByRole('button', { name: /^Career questions/ }));
+      await fireEvent.press(screen.getByRole('button', { name: /^Career questions/ }));
 
-      await act(async () => {
-        fireEvent.press(screen.getByRole('button', { name: 'Export chat' }));
-      });
+      await fireEvent.press(screen.getByRole('button', { name: 'Export chat' }));
+      await act(async () => {});
 
       expect(screen.getByRole('header', { name: 'Export chat' })).toBeTruthy();
       expect(screen.getByText(/^Astrology · .+ · 2 messages$/)).toBeTruthy();
@@ -518,7 +508,7 @@ describe('ChatScreen', () => {
 
     it('labels both speakers in a saved conversation', async () => {
       await openHistory();
-      fireEvent.press(screen.getByRole('button', { name: /^Career questions/ }));
+      await fireEvent.press(screen.getByRole('button', { name: /^Career questions/ }));
 
       expect(screen.getByLabelText('You: Should I move?')).toBeTruthy();
       expect(screen.getByLabelText('Delaluna: Yes.')).toBeTruthy();

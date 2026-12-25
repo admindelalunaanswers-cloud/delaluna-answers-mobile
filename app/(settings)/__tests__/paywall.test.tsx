@@ -51,7 +51,7 @@ describe('PaywallScreen', () => {
   });
 
   it('presents the paywall once and returns to the previous screen', async () => {
-    render(<PaywallScreen />);
+    await render(<PaywallScreen />);
     await act(async () => {});
 
     expect(presentPaywall).toHaveBeenCalledTimes(1);
@@ -59,11 +59,11 @@ describe('PaywallScreen', () => {
   });
 
   it('does not present again when the context hands back a new function identity', async () => {
-    const { rerender } = render(<PaywallScreen />);
+    const { rerender } = await render(<PaywallScreen />);
     await act(async () => {});
 
     // What `refresh()` causes after a purchase or a dismissal.
-    rerender(<PaywallScreen />);
+    await rerender(<PaywallScreen />);
     await act(async () => {});
 
     expect(presentPaywall).toHaveBeenCalledTimes(1);
@@ -73,9 +73,9 @@ describe('PaywallScreen', () => {
   it('pops once after a completed purchase rather than re-presenting', async () => {
     presentPaywall.mockResolvedValue(true);
 
-    const { rerender } = render(<PaywallScreen />);
+    const { rerender } = await render(<PaywallScreen />);
     await act(async () => {});
-    rerender(<PaywallScreen />);
+    await rerender(<PaywallScreen />);
     await act(async () => {});
 
     expect(presentPaywall).toHaveBeenCalledTimes(1);
@@ -86,7 +86,7 @@ describe('PaywallScreen', () => {
     // Reachable from a notification deep link, where `back()` would throw.
     (router.canGoBack as jest.Mock).mockReturnValue(false);
 
-    render(<PaywallScreen />);
+    await render(<PaywallScreen />);
     await act(async () => {});
 
     expect(router.back).not.toHaveBeenCalled();
@@ -97,8 +97,8 @@ describe('PaywallScreen', () => {
     const pending = deferred();
     presentPaywall.mockReturnValue(pending.promise);
 
-    const { unmount } = render(<PaywallScreen />);
-    unmount();
+    const { unmount } = await render(<PaywallScreen />);
+    await unmount();
     await act(async () => {
       pending.resolve(false);
     });

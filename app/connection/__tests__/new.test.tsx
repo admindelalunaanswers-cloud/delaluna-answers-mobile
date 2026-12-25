@@ -37,27 +37,27 @@ describe('SingleConnectionCreateScreen', () => {
    * The options were image-only — their names existed only in code — and the
    * field is required to save, so a screen-reader user could not finish.
    */
-  it('names the relationship options and reports the choice', () => {
-    render(<SingleConnectionCreateScreen />);
+  it('names the relationship options and reports the choice', async () => {
+    await render(<SingleConnectionCreateScreen />);
 
     expect(screen.getByLabelText('Relationship type')).toBeTruthy();
     expect(checked("It's Complicated")).toBe(false);
-    fireEvent.press(screen.getByRole('radio', { name: "It's Complicated" }));
+    await fireEvent.press(screen.getByRole('radio', { name: "It's Complicated" }));
     expect(checked("It's Complicated")).toBe(true);
     expect(checked("It's Consistent")).toBe(false);
   });
 
-  it('marks each person section as a heading', () => {
-    render(<SingleConnectionCreateScreen />);
+  it('marks each person section as a heading', async () => {
+    await render(<SingleConnectionCreateScreen />);
 
     expect(screen.getByRole('header', { name: 'First Individual' })).toBeTruthy();
     expect(screen.getByRole('header', { name: 'Second Individual' })).toBeTruthy();
   });
 
   // "Birthday, text field" was said twice with nothing to say whose.
-  it("names each field by its person once both are shown", () => {
-    render(<SingleConnectionCreateScreen />);
-    fireEvent(screen.getByRole('switch', { name: 'Use my chart' }), 'valueChange', false);
+  it("names each field by its person once both are shown", async () => {
+    await render(<SingleConnectionCreateScreen />);
+    await fireEvent(screen.getByRole('switch', { name: 'Use my chart' }), 'valueChange', false);
 
     expect(screen.getByLabelText('First Individual, birthday')).toBeTruthy();
     expect(screen.getByLabelText('Second Individual, birthday')).toBeTruthy();
@@ -68,11 +68,10 @@ describe('SingleConnectionCreateScreen', () => {
   });
 
   it('sends focus to the first missing field after a validation error', async () => {
-    render(<SingleConnectionCreateScreen />);
+    await render(<SingleConnectionCreateScreen />);
 
-    await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'View Connection' }));
-    });
+    await fireEvent.press(screen.getByRole('button', { name: 'View Connection' }));
+    await act(async () => {});
 
     expect(alertSpy).toHaveBeenCalledWith(
       'Missing Information',
@@ -81,7 +80,7 @@ describe('SingleConnectionCreateScreen', () => {
     );
     const focus = (TextInput as any).prototype.focus as jest.Mock;
     focus.mockClear();
-    act(() => {
+    await act(() => {
       alertSpy.mock.calls[0][2][0].onPress();
     });
     expect(focus.mock.contexts[0].props.accessibilityLabel).toBe('Second Individual, first name');
@@ -91,11 +90,11 @@ describe('SingleConnectionCreateScreen', () => {
     const events = (name: string) =>
       (logEvent as jest.Mock).mock.calls.filter(([, n]) => n === name).map(([, , p]) => p);
 
-    it('reports the Use my chart toggle and the relationship choice', () => {
-      render(<SingleConnectionCreateScreen />);
-      fireEvent(screen.getByRole('switch', { name: 'Use my chart' }), 'valueChange', false);
-      fireEvent.press(screen.getByRole('radio', { name: "It's Complicated" }));
-      fireEvent.press(screen.getByRole('radio', { name: "It's Complicated" })); // already chosen
+    it('reports the Use my chart toggle and the relationship choice', async () => {
+      await render(<SingleConnectionCreateScreen />);
+      await fireEvent(screen.getByRole('switch', { name: 'Use my chart' }), 'valueChange', false);
+      await fireEvent.press(screen.getByRole('radio', { name: "It's Complicated" }));
+      await fireEvent.press(screen.getByRole('radio', { name: "It's Complicated" })); // already chosen
 
       expect(events('ui_interaction')).toEqual([
         { screen: 'connection_new', feature: 'use_my_chart', action: 'select', item: 'off' },
@@ -105,10 +104,9 @@ describe('SingleConnectionCreateScreen', () => {
 
     // The field's name, so the report shows which one people skip — never its value.
     it('reports which required field blocked the save', async () => {
-      render(<SingleConnectionCreateScreen />);
-      await act(async () => {
-        fireEvent.press(screen.getByRole('button', { name: 'View Connection' }));
-      });
+      await render(<SingleConnectionCreateScreen />);
+      await fireEvent.press(screen.getByRole('button', { name: 'View Connection' }));
+      await act(async () => {});
 
       expect(events('ui_interaction')).toEqual([
         { screen: 'connection_new', feature: 'save', action: 'tap' },

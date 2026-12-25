@@ -99,16 +99,24 @@ export function startAppCheck(app: FirebaseApp, { debugToken }: AppCheckOptions 
     apple: { provider: __DEV__ ? 'debug' : 'deviceCheck', debugToken },
   });
 
-  const nativeAppCheck = native.initializeAppCheck(nativeApp, {
-    provider,
-    isTokenAutoRefreshEnabled: true,
-  });
-  nativeAppCheck.catch(logger.catchAsync('app_check_init'));
+  // Synchronous since RNFB 27 (firebase-js-sdk parity). Only invalid options
+  // throw here; a provider that fails to configure natively is reported by RNFB
+  // with console.warn, and then surfaces to us as getToken failures.
+  let nativeAppCheck: ReturnType<typeof native.initializeAppCheck>;
+  try {
+    nativeAppCheck = native.initializeAppCheck(nativeApp, {
+      provider,
+      isTokenAutoRefreshEnabled: true,
+    });
+  } catch (err) {
+    logger.error('[app-check] native init failed', err, 'app_check_init');
+    return;
+  }
 
   initializeAppCheck(app, {
     provider: new CustomProvider({
       getToken: async () => {
-        const { token } = await native.getToken(await nativeAppCheck);
+        const { token } = await native.getToken(nativeAppCheck);
         return { token, expireTimeMillis: tokenExpiryMillis(token) };
       },
     }),

@@ -88,29 +88,29 @@ describe('BirthChartScreen', () => {
 
   describe('tabs', () => {
     // Selection was only an underline or a tint.
-    it('expose role and selected state on both bars', () => {
-      render(<BirthChartScreen />);
+    it('expose role and selected state on both bars', async () => {
+      await render(<BirthChartScreen />);
 
       expect(tab('Natal Wheel').props.accessibilityState).toEqual(expect.objectContaining({ selected: true }));
       expect(tab('Insights').props.accessibilityState).toEqual(expect.objectContaining({ selected: true }));
 
-      fireEvent.press(tab('Natal Table'));
+      await fireEvent.press(tab('Natal Table'));
       expect(tab('Natal Table').props.accessibilityState).toEqual(expect.objectContaining({ selected: true }));
       expect(tab('Natal Wheel').props.accessibilityState).toEqual(expect.objectContaining({ selected: false }));
     });
 
     // The lock is an icon, so a free user tapped Planets not knowing it was locked.
-    it('say which tabs are premium for a free user', () => {
-      render(<BirthChartScreen />);
+    it('say which tabs are premium for a free user', async () => {
+      await render(<BirthChartScreen />);
 
       expect(tab('Planets, premium')).toBeTruthy();
       expect(tab('Aspects, premium')).toBeTruthy();
       expect(tab('Houses')).toBeTruthy();
     });
 
-    it('carry no premium marker for a subscriber', () => {
+    it('carry no premium marker for a subscriber', async () => {
       setAccess({ hasFullAccess: true, loading: false });
-      render(<BirthChartScreen />);
+      await render(<BirthChartScreen />);
 
       expect(tab('Planets')).toBeTruthy();
       expect(screen.queryByRole('tab', { name: /premium/ })).toBeNull();
@@ -119,12 +119,12 @@ describe('BirthChartScreen', () => {
 
   // PremiumUnlock only draws its button when given onUnlock, and it wasn't —
   // so the locked tabs were a dead end for every free user.
-  it('lets a free user unlock the Planets tab', () => {
-    render(<BirthChartScreen />);
-    fireEvent.press(tab('Planets, premium'));
+  it('lets a free user unlock the Planets tab', async () => {
+    await render(<BirthChartScreen />);
+    await fireEvent.press(tab('Planets, premium'));
 
     expect(screen.getByRole('header', { name: 'Unlock Planets' })).toBeTruthy();
-    fireEvent.press(screen.getByRole('button', { name: 'Unlock Now' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Unlock Now' }));
     // Opened in place, not via the spinner route, so closing it lands straight back here.
     expect(presentPaywall).toHaveBeenCalledTimes(1);
     expect(router.push).not.toHaveBeenCalled();
@@ -134,12 +134,12 @@ describe('BirthChartScreen', () => {
     const events = (name: string) =>
       (logEvent as jest.Mock).mock.calls.filter(([, n]) => n === name).map(([, , p]) => p);
 
-    it('reports tab changes, and says when the tab was locked', () => {
-      render(<BirthChartScreen />);
-      fireEvent.press(tab('Natal Table'));
-      fireEvent.press(tab('Houses'));
-      fireEvent.press(tab('Planets, premium'));
-      fireEvent.press(screen.getByRole('button', { name: 'Unlock Now' }));
+    it('reports tab changes, and says when the tab was locked', async () => {
+      await render(<BirthChartScreen />);
+      await fireEvent.press(tab('Natal Table'));
+      await fireEvent.press(tab('Houses'));
+      await fireEvent.press(tab('Planets, premium'));
+      await fireEvent.press(screen.getByRole('button', { name: 'Unlock Now' }));
 
       expect(events('ui_interaction')).toEqual([
         { screen: 'birth_chart', feature: 'chart_tab', action: 'select', item: 'natal_table' },
@@ -150,22 +150,22 @@ describe('BirthChartScreen', () => {
     });
 
     // Tapping the tab already showing is not a choice the user made.
-    it('does not report re-tapping the current tab', () => {
-      render(<BirthChartScreen />);
-      fireEvent.press(tab('Natal Wheel'));
-      fireEvent.press(tab('Insights'));
+    it('does not report re-tapping the current tab', async () => {
+      await render(<BirthChartScreen />);
+      await fireEvent.press(tab('Natal Wheel'));
+      await fireEvent.press(tab('Insights'));
 
       expect(events('ui_interaction')).toEqual([]);
     });
 
-    it('counts the breakdown as viewed once it is on screen', () => {
+    it('counts the breakdown as viewed once it is on screen', async () => {
       setAccess({ hasFullAccess: false, loading: true });
-      const { rerender } = render(<BirthChartScreen />);
+      const { rerender } = await render(<BirthChartScreen />);
       expect(events('natal_breakdown_viewed')).toEqual([]);
 
       setAccess({ hasFullAccess: true, loading: false });
-      rerender(<BirthChartScreen />);
-      rerender(<BirthChartScreen />);
+      await rerender(<BirthChartScreen />);
+      await rerender(<BirthChartScreen />);
       expect(events('natal_breakdown_viewed')).toEqual([{ premium: true }]);
     });
   });
@@ -174,10 +174,10 @@ describe('BirthChartScreen', () => {
    * Free and premium breakdowns are one Firestore doc, so treating everyone as
    * premium while RevenueCat loaded showed a free user the full Planets tab.
    */
-  it('shows loading, not premium content, while RevenueCat resolves', () => {
+  it('shows loading, not premium content, while RevenueCat resolves', async () => {
     setAccess({ hasFullAccess: false, loading: true });
-    render(<BirthChartScreen />);
-    fireEvent.press(tab('Planets'));
+    await render(<BirthChartScreen />);
+    await fireEvent.press(tab('Planets'));
 
     expect(screen.queryByText('PREMIUM_VENUS_READING')).toBeNull();
     expect(screen.getAllByLabelText('Loading').length).toBeGreaterThan(0);
@@ -186,9 +186,9 @@ describe('BirthChartScreen', () => {
   });
 
   describe('houses', () => {
-    it('reads each house as a heading, and says when one is locked', () => {
-      render(<BirthChartScreen />);
-      fireEvent.press(tab('Houses'));
+    it('reads each house as a heading, and says when one is locked', async () => {
+      await render(<BirthChartScreen />);
+      await fireEvent.press(tab('Houses'));
 
       expect(screen.getByRole('header', { name: 'House 1, Aries 12°' })).toBeTruthy();
       expect(screen.getByRole('header', { name: 'House 5, Leo 3°. Premium' })).toBeTruthy();
@@ -197,16 +197,16 @@ describe('BirthChartScreen', () => {
     });
   });
 
-  it('makes insight cards headings', () => {
-    render(<BirthChartScreen />);
+  it('makes insight cards headings', async () => {
+    await render(<BirthChartScreen />);
 
     expect(screen.getByRole('header', { name: 'Overview' })).toBeTruthy();
     expect(screen.getByRole('header', { name: 'Big Picture' })).toBeTruthy();
   });
 
   // The wheel is SVG — nothing for a screen reader without this.
-  it('describes the wheel and points to the table', () => {
-    render(<BirthChartScreen />);
+  it('describes the wheel and points to the table', async () => {
+    await render(<BirthChartScreen />);
 
     expect(
       screen.getByRole('image', {
@@ -217,9 +217,9 @@ describe('BirthChartScreen', () => {
 
   describe('natal table', () => {
     // Cell by cell it read "Aries, ☉, SUN, 1" with the house last.
-    it('reads each placement as one sentence, including retrograde', () => {
-      render(<BirthChartScreen />);
-      fireEvent.press(tab('Natal Table'));
+    it('reads each placement as one sentence, including retrograde', async () => {
+      await render(<BirthChartScreen />);
+      await fireEvent.press(tab('Natal Table'));
 
       expect(screen.getByLabelText('Sun in Aries, house 1')).toBeTruthy();
       expect(screen.getByLabelText('Ascendant in Virgo, house 1')).toBeTruthy();
@@ -229,9 +229,9 @@ describe('BirthChartScreen', () => {
     });
 
     // The chart frame is a fixed height that hides overflow.
-    it('scrolls inside the fixed chart frame', () => {
-      render(<BirthChartScreen />);
-      fireEvent.press(tab('Natal Table'));
+    it('scrolls inside the fixed chart frame', async () => {
+      await render(<BirthChartScreen />);
+      await fireEvent.press(tab('Natal Table'));
 
       const row = screen.getByLabelText('Sun in Aries, house 1');
       let node = row.parent;

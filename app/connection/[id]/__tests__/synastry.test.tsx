@@ -1,5 +1,5 @@
 import React from 'react';
-import { AccessibilityInfo, ScrollView } from 'react-native';
+import { AccessibilityInfo } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { logEvent } from '@react-native-firebase/analytics';
 
@@ -55,6 +55,9 @@ describe('aspectLabel', () => {
   });
 });
 
+// Test Renderer renders host elements only: ScrollView is a host `RCTScrollView`.
+const hostScrollView = () => screen.container.queryAll((n) => n.type === 'RCTScrollView')[0];
+
 describe('SynastryAnalysisScreen', () => {
   let announce: jest.SpyInstance;
 
@@ -69,7 +72,7 @@ describe('SynastryAnalysisScreen', () => {
 
   it('describes the wheel and reads aspects as sentences', async () => {
     (fetchSynastryReading as jest.Mock).mockResolvedValue({ result: { loveLanguage: 'Words.' } });
-    render(<SynastryAnalysisScreen />);
+    await render(<SynastryAnalysisScreen />);
     await act(async () => {});
 
     expect(
@@ -84,7 +87,7 @@ describe('SynastryAnalysisScreen', () => {
 
   it('announces a reading that arrives while waiting, not one already there', async () => {
     (fetchSynastryReading as jest.Mock).mockResolvedValue({ result: null, pending: true });
-    render(<SynastryAnalysisScreen />);
+    await render(<SynastryAnalysisScreen />);
     await act(async () => {});
     expect(screen.getAllByLabelText('Loading').length).toBeGreaterThan(0);
 
@@ -97,7 +100,7 @@ describe('SynastryAnalysisScreen', () => {
 
   it('stays quiet for a reading that was already saved', async () => {
     (fetchSynastryReading as jest.Mock).mockResolvedValue({ result: { loveLanguage: 'Words.' } });
-    render(<SynastryAnalysisScreen />);
+    await render(<SynastryAnalysisScreen />);
     await act(async () => {});
 
     expect(announce).not.toHaveBeenCalledWith('Synastry reading ready.');
@@ -119,22 +122,20 @@ describe('SynastryAnalysisScreen', () => {
       (fetchSynastryReading as jest.Mock).mockResolvedValue({
         result: { loveLanguage: 'Words.', conflictStyle: 'Calm.', longevity: 'Long.' },
       });
-      render(<SynastryAnalysisScreen />);
+      await render(<SynastryAnalysisScreen />);
       await act(async () => {});
 
-      const scroller = screen.UNSAFE_getByType(ScrollView);
-      act(() => {
-        fireEvent(scroller, 'layout', layoutEvent(0, 700));
-        fireEvent(sectionOf('KEY ASPECT'), 'layout', layoutEvent(400, 200));
-        fireEvent(sectionOf('LOVE LANGUAGE'), 'layout', layoutEvent(800, 200));
-        fireEvent(sectionOf('CONFLICT STYLE'), 'layout', layoutEvent(1100, 200));
-        fireEvent(sectionOf('LONGEVITY'), 'layout', layoutEvent(1400, 200));
-      });
-      act(() => {
-        fireEvent.scroll(scroller, { nativeEvent: { contentOffset: { x: 0, y: 500 } } });
-        fireEvent.scroll(scroller, { nativeEvent: { contentOffset: { x: 0, y: 0 } } });
-        fireEvent.scroll(scroller, { nativeEvent: { contentOffset: { x: 0, y: 500 } } });
-      });
+      const scroller = hostScrollView();
+      await fireEvent(scroller, 'layout', layoutEvent(0, 700));
+      await fireEvent(sectionOf('KEY ASPECT'), 'layout', layoutEvent(400, 200));
+      await fireEvent(sectionOf('LOVE LANGUAGE'), 'layout', layoutEvent(800, 200));
+      await fireEvent(sectionOf('CONFLICT STYLE'), 'layout', layoutEvent(1100, 200));
+      await fireEvent(sectionOf('LONGEVITY'), 'layout', layoutEvent(1400, 200));
+      await act(async () => {});
+      await fireEvent.scroll(scroller, { nativeEvent: { contentOffset: { x: 0, y: 500 } } });
+      await fireEvent.scroll(scroller, { nativeEvent: { contentOffset: { x: 0, y: 0 } } });
+      await fireEvent.scroll(scroller, { nativeEvent: { contentOffset: { x: 0, y: 500 } } });
+      await act(async () => {});
 
       expect(events('ui_interaction')).toEqual([
         { screen: 'synastry', feature: 'reading_section', action: 'view', item: 'key_aspect' },
@@ -145,13 +146,12 @@ describe('SynastryAnalysisScreen', () => {
 
     it('does not count sections that are still loading', async () => {
       (fetchSynastryReading as jest.Mock).mockResolvedValue({ result: null, pending: true });
-      render(<SynastryAnalysisScreen />);
+      await render(<SynastryAnalysisScreen />);
       await act(async () => {});
 
-      act(() => {
-        fireEvent(screen.UNSAFE_getByType(ScrollView), 'layout', layoutEvent(0, 2000));
-        fireEvent(sectionOf('LOVE LANGUAGE'), 'layout', layoutEvent(800, 200));
-      });
+      await fireEvent(hostScrollView(), 'layout', layoutEvent(0, 2000));
+      await fireEvent(sectionOf('LOVE LANGUAGE'), 'layout', layoutEvent(800, 200));
+      await act(async () => {});
 
       expect(events('ui_interaction')).toEqual([]);
     });

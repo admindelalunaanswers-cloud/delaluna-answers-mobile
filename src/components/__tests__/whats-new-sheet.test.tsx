@@ -1,5 +1,4 @@
 import React from 'react';
-import { Modal } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import WhatsNewSheet from '@/src/components/whats-new-sheet';
@@ -43,10 +42,13 @@ const RELEASE: WhatsNewRelease = {
   items: ITEMS,
 };
 
-const renderSheet = () => {
+// Test Renderer renders host elements only; RN's Modal keeps its props on a host `Modal`.
+const hostModal = () => screen.container.queryAll((n) => n.type === 'Modal')[0];
+
+const renderSheet = async () => {
   const onClose = jest.fn();
   const onItemPress = jest.fn();
-  render(
+  await render(
     <WhatsNewSheet visible release={RELEASE} items={ITEMS} onClose={onClose} onItemPress={onItemPress} />,
   );
   return { onClose, onItemPress };
@@ -57,40 +59,40 @@ describe('WhatsNewSheet', () => {
     mockReduceMotion = false;
   });
 
-  it('marks the title as a heading', () => {
-    renderSheet();
+  it('marks the title as a heading', async () => {
+    await renderSheet();
     expect(screen.getByRole('header', { name: "What's new in Delaluna" })).toBeTruthy();
   });
 
-  it('reads each item as one element, title then body', () => {
-    renderSheet();
+  it('reads each item as one element, title then body', async () => {
+    await renderSheet();
     expect(
       screen.getByLabelText('Switch readers mid-chat. Ask the tarot reader a follow-up.'),
     ).toBeTruthy();
   });
 
-  it('names each link after its item, and only items with one get a link', () => {
-    const { onItemPress } = renderSheet();
+  it('names each link after its item, and only items with one get a link', async () => {
+    const { onItemPress } = await renderSheet();
     const links = screen.getAllByRole('link');
     expect(links).toHaveLength(1);
 
-    fireEvent.press(screen.getByRole('link', { name: 'Open chat: Switch readers mid-chat' }));
+    await fireEvent.press(screen.getByRole('link', { name: 'Open chat: Switch readers mid-chat' }));
     expect(onItemPress).toHaveBeenCalledWith(ITEMS[0]);
   });
 
-  it('closes from Got it, and from the Android back button', () => {
-    const { onClose } = renderSheet();
+  it('closes from Got it, and from the Android back button', async () => {
+    const { onClose } = await renderSheet();
 
-    fireEvent.press(screen.getByRole('button', { name: 'Got it' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Got it' }));
     expect(onClose).toHaveBeenLastCalledWith('button');
 
-    screen.UNSAFE_getByType(Modal).props.onRequestClose();
+    hostModal().props.onRequestClose();
     expect(onClose).toHaveBeenLastCalledWith('back');
   });
 
-  it('keeps the backdrop out of the screen-reader order', () => {
-    renderSheet();
-    const unnamed = screen.UNSAFE_root.findAll(
+  it('keeps the backdrop out of the screen-reader order', async () => {
+    await renderSheet();
+    const unnamed = screen.container.queryAll(
       (n) =>
         typeof n.type === 'string' &&
         n.props.accessible === true &&
@@ -100,20 +102,20 @@ describe('WhatsNewSheet', () => {
     expect(unnamed).toHaveLength(0);
   });
 
-  it('is announced as a modal on iOS', () => {
-    renderSheet();
-    const modalViews = screen.UNSAFE_root.findAll(
+  it('is announced as a modal on iOS', async () => {
+    await renderSheet();
+    const modalViews = screen.container.queryAll(
       (n) => typeof n.type === 'string' && n.props.accessibilityViewIsModal === true,
     );
     expect(modalViews.length).toBeGreaterThan(0);
   });
 
-  it('fades instead of sliding under Reduce Motion', () => {
-    renderSheet();
-    expect(screen.UNSAFE_getByType(Modal).props.animationType).toBe('slide');
+  it('fades instead of sliding under Reduce Motion', async () => {
+    await renderSheet();
+    expect(hostModal().props.animationType).toBe('slide');
 
     mockReduceMotion = true;
-    renderSheet();
-    expect(screen.UNSAFE_getByType(Modal).props.animationType).toBe('fade');
+    await renderSheet();
+    expect(hostModal().props.animationType).toBe('fade');
   });
 });

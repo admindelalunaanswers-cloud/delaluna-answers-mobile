@@ -175,11 +175,14 @@ export function logScreenView(
 ): Promise<void | void> {
   if (suppressed) return Promise.resolve();
   return safe(
-    () =>
-      fbLogEvent(getAnalytics(), "screen_view", {
+    // logEvent is typed `void` since RNFB 27 (firebase-js-sdk parity) but
+    // still reaches native; awaiting keeps a rejection inside safe().
+    async () => {
+      await fbLogEvent(getAnalytics(), "screen_view", {
         screen_name: screenName,
         screen_class: screenClass ?? screenName,
-      }),
+      });
+    },
     `screen_view:${screenName}`,
   );
 }
@@ -189,7 +192,9 @@ export function logScreenView(
 export function logEvent(name: string, params?: Params): Promise<void | void> {
   if (suppressed) return Promise.resolve();
   return safe(
-    () => fbLogEvent(getAnalytics(), name, params as any),
+    async () => {
+      await fbLogEvent(getAnalytics(), name, params as any);
+    },
     `event:${name}`,
   );
 }

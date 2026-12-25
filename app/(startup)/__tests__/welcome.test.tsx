@@ -22,15 +22,15 @@ jest.mock('expo-linear-gradient', () => {
 describe('Welcome', () => {
   beforeEach(() => jest.clearAllMocks());
 
-  it('exposes Get Started as a button', () => {
-    render(<Welcome />);
+  it('exposes Get Started as a button', async () => {
+    await render(<Welcome />);
     expect(screen.getByRole('button', { name: 'GET STARTED' })).toBeTruthy();
   });
 
   // It used to sit inside a <Text>, which made it an inline attachment that
   // VoiceOver could not reach.
-  it('exposes Log In as a button outside any text', () => {
-    render(<Welcome />);
+  it('exposes Log In as a button outside any text', async () => {
+    await render(<Welcome />);
     const logIn = screen.getByRole('button', { name: /Already a member\?\s+Log In/ });
 
     let parent = logIn.parent;
@@ -39,7 +39,7 @@ describe('Welcome', () => {
       parent = parent.parent;
     }
 
-    fireEvent.press(logIn);
+    await fireEvent.press(logIn);
     expect(router.replace).toHaveBeenCalledWith('/login');
   });
 });

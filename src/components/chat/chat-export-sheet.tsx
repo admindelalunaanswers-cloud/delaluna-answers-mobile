@@ -21,6 +21,7 @@ import {
   Switch,
   TouchableOpacity,
   View,
+  type ViewInstance,
 } from 'react-native';
 import { Text } from '@/src/components/app-text';
 import { Ionicons } from '@expo/vector-icons';
@@ -116,7 +117,7 @@ export default function ChatExportSheet({
   const [busy, setBusy] = useState<'primary' | 'share' | null>(null);
   /** "Copied" or "Saved" once that's done; the sheet then closes itself. */
   const [done, setDone] = useState<string | null>(null);
-  const cardRef = useRef<View>(null);
+  const cardRef = useRef<ViewInstance>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // A fresh sheet every time it opens — in particular, birth details never

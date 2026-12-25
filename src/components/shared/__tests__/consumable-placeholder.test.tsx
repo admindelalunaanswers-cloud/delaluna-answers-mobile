@@ -1,5 +1,6 @@
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { pressWithoutAwaitingHandler } from '@/test-utils/press-pending';
 import Purchases from 'react-native-purchases';
 
 import ConsumablePlaceholder from '@/src/components/shared/consumable-placeholder.component';
@@ -33,7 +34,7 @@ const ALL = [
 const renderSheet = async (props: Partial<React.ComponentProps<typeof ConsumablePlaceholder>> = {}) => {
   const onClose = jest.fn();
   const onPurchased = jest.fn();
-  render(<ConsumablePlaceholder visible onClose={onClose} onPurchased={onPurchased} {...props} />);
+  await render(<ConsumablePlaceholder visible onClose={onClose} onPurchased={onPurchased} {...props} />);
   await act(async () => {}); // product fetch
   return { onClose, onPurchased };
 };
@@ -54,7 +55,7 @@ describe('ConsumablePlaceholder', () => {
 
     expect(screen.getByLabelText('Question packs')).toBeTruthy();
     expect(screen.getByRole('radio', { name: '3 Questions, $3.49' }).props.accessibilityState?.checked).toBe(true);
-    fireEvent.press(screen.getByRole('radio', { name: '10 Questions, $9.99' }));
+    await fireEvent.press(screen.getByRole('radio', { name: '10 Questions, $9.99' }));
     expect(screen.getByRole('radio', { name: '10 Questions, $9.99' }).props.accessibilityState?.checked).toBe(true);
     expect(screen.getByRole('button', { name: 'Close' })).toBeTruthy();
     expect(screen.getByRole('header', { name: 'Ask More Questions' })).toBeTruthy();
@@ -75,9 +76,7 @@ describe('ConsumablePlaceholder', () => {
     (purchaseProduct as jest.Mock).mockReturnValue(new Promise<void>((r) => { finish = r; }));
     const { onClose, onPurchased } = await renderSheet();
 
-    await act(async () => {
-      fireEvent.press(screen.getByRole('button', { name: 'Buy now' }));
-    });
+    await pressWithoutAwaitingHandler(screen.getByRole('button', { name: 'Buy now' }));
     expect(screen.getByRole('button', { name: 'Buy now' }).props.accessibilityState?.busy).toBe(true);
 
     await act(async () => { finish(); });
@@ -103,7 +102,7 @@ describe('ConsumablePlaceholder', () => {
       const buy = screen.getByRole('button', { name: 'Buy now' });
       expect(buy).toBeDisabled();
       // RNTL passes a disabled press up to the card's onPress, which stops propagation.
-      fireEvent.press(buy, { stopPropagation: () => {} });
+      await fireEvent.press(buy, { stopPropagation: () => {} });
       expect(onPurchased).not.toHaveBeenCalled();
       expect(onClose).not.toHaveBeenCalled();
     });
@@ -112,9 +111,8 @@ describe('ConsumablePlaceholder', () => {
       const { onClose, onPurchased } = await renderSheet({ allowMock: true });
 
       expect(screen.getByRole('radio', { name: '3 Questions, $2.99' })).toBeTruthy();
-      await act(async () => {
-        fireEvent.press(screen.getByRole('button', { name: 'Buy now' }));
-      });
+      await fireEvent.press(screen.getByRole('button', { name: 'Buy now' }));
+      await act(async () => {});
       expect(onPurchased).toHaveBeenCalledWith(3);
       expect(onClose).toHaveBeenCalled();
     });

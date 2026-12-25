@@ -1,6 +1,7 @@
 import React from 'react';
 import { AccessibilityInfo, Alert } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { pressWithoutAwaitingHandler } from '@/test-utils/press-pending';
 import * as Clipboard from 'expo-clipboard';
 import * as MediaLibrary from 'expo-media-library';
 import * as Print from 'expo-print';
@@ -35,9 +36,9 @@ const CHAT: ExportableChat = {
 
 const BIRTH = 'Born Mar 4, 1994 · 2:05 PM · Chicago, IL';
 
-const renderSheet = (props: Partial<React.ComponentProps<typeof ChatExportSheet>> = {}) => {
+const renderSheet = async (props: Partial<React.ComponentProps<typeof ChatExportSheet>> = {}) => {
   const onClose = jest.fn();
-  render(
+  await render(
     <ChatExportSheet
       visible
       chat={CHAT}
@@ -51,9 +52,7 @@ const renderSheet = (props: Partial<React.ComponentProps<typeof ChatExportSheet>
 };
 
 const press = async (name: string | RegExp) => {
-  await act(async () => {
-    fireEvent.press(screen.getByRole('button', { name }));
-  });
+  await pressWithoutAwaitingHandler(screen.getByRole('button', { name }));
 };
 
 describe('ChatExportSheet', () => {
@@ -74,57 +73,57 @@ describe('ChatExportSheet', () => {
     alertSpy.mockRestore();
   });
 
-  it('shows the chat it is exporting', () => {
-    renderSheet();
+  it('shows the chat it is exporting', async () => {
+    await renderSheet();
 
     expect(screen.getByRole('header', { name: 'Export chat' })).toBeTruthy();
     expect(screen.getByText(CHAT.title)).toBeTruthy();
     expect(screen.getByText('Astrology · Oct 21, 2026 · 2 messages')).toBeTruthy();
   });
 
-  it('presents the formats as a radio group, PDF first selected', () => {
-    renderSheet();
+  it('presents the formats as a radio group, PDF first selected', async () => {
+    await renderSheet();
 
     expect(screen.getByRole('radio', { name: /^PDF/ })).toBeChecked();
     expect(screen.getByRole('radio', { name: /^Copy as text/ })).not.toBeChecked();
     expect(screen.getByRole('radio', { name: /^Image/ })).not.toBeChecked();
   });
 
-  it('names the main button after the chosen format', () => {
-    renderSheet();
+  it('names the main button after the chosen format', async () => {
+    await renderSheet();
     expect(screen.getByRole('button', { name: 'Export PDF' })).toBeTruthy();
 
-    fireEvent.press(screen.getByRole('radio', { name: /^Copy as text/ }));
+    await fireEvent.press(screen.getByRole('radio', { name: /^Copy as text/ }));
     expect(screen.getByRole('button', { name: 'Copy text' })).toBeTruthy();
     expect(screen.getByRole('radio', { name: /^Copy as text/ })).toBeChecked();
 
-    fireEvent.press(screen.getByRole('radio', { name: /^Image/ }));
+    await fireEvent.press(screen.getByRole('radio', { name: /^Image/ }));
     expect(screen.getByRole('button', { name: 'Save to Photos' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Share image' })).toBeTruthy();
   });
 
-  it('offers Share image only for the image', () => {
-    renderSheet();
+  it('offers Share image only for the image', async () => {
+    await renderSheet();
     expect(screen.queryByRole('button', { name: 'Share image' })).toBeNull();
   });
 
-  it('includes questions by default and birth details only when switched on', () => {
-    renderSheet();
+  it('includes questions by default and birth details only when switched on', async () => {
+    await renderSheet();
 
     expect(screen.getByRole('switch', { name: 'Your questions' }).props.value).toBe(true);
     expect(screen.getByRole('switch', { name: 'Birth details' }).props.value).toBe(false);
   });
 
-  it('hides the birth details switch when the profile has none', () => {
-    renderSheet({ birthDetails: null });
+  it('hides the birth details switch when the profile has none', async () => {
+    await renderSheet({ birthDetails: null });
 
     expect(screen.queryByRole('switch', { name: 'Birth details' })).toBeNull();
   });
 
   it('copies the chat, says so, and closes', async () => {
     jest.useFakeTimers();
-    const { onClose } = renderSheet();
-    fireEvent.press(screen.getByRole('radio', { name: /^Copy as text/ }));
+    const { onClose } = await renderSheet();
+    await fireEvent.press(screen.getByRole('radio', { name: /^Copy as text/ }));
 
     await press('Copy text');
 
@@ -134,7 +133,7 @@ describe('ChatExportSheet', () => {
     expect(announce).toHaveBeenCalledWith('Chat copied to clipboard');
     expect(screen.getByRole('button', { name: 'Copied' })).toBeDisabled();
 
-    act(() => {
+    await act(() => {
       jest.advanceTimersByTime(1500);
     });
     expect(onClose).toHaveBeenCalled();
@@ -144,18 +143,18 @@ describe('ChatExportSheet', () => {
   // so it closed whatever sheet was open 1.2s after a copy.
   it("does not let a copy's auto-close shut a sheet reopened in time", async () => {
     jest.useFakeTimers();
-    const { onClose } = renderSheet();
-    fireEvent.press(screen.getByRole('radio', { name: /^Copy as text/ }));
+    const { onClose } = await renderSheet();
+    await fireEvent.press(screen.getByRole('radio', { name: /^Copy as text/ }));
     await press('Copy text');
 
     // Closed by hand straight away, then reopened (here on a saved chat).
-    screen.rerender(
+    await screen.rerender(
       <ChatExportSheet visible={false} chat={CHAT} birthDetails={BIRTH} source="chat" onClose={onClose} />,
     );
-    screen.rerender(
+    await screen.rerender(
       <ChatExportSheet visible chat={CHAT} birthDetails={BIRTH} source="history" onClose={onClose} />,
     );
-    act(() => {
+    await act(() => {
       jest.advanceTimersByTime(1500);
     });
 
@@ -164,8 +163,8 @@ describe('ChatExportSheet', () => {
   });
 
   // The visible caption and the Switch's own label were both read.
-  it('reads each switch once', () => {
-    renderSheet();
+  it('reads each switch once', async () => {
+    await renderSheet();
 
     expect(screen.queryByText('Your questions')).toBeNull();
     expect(screen.queryByText('Birth details')).toBeNull();
@@ -173,7 +172,7 @@ describe('ChatExportSheet', () => {
   });
 
   it('prints a letter-size PDF and opens the share sheet', async () => {
-    const { onClose } = renderSheet();
+    const { onClose } = await renderSheet();
 
     await press('Export PDF');
 
@@ -194,8 +193,8 @@ describe('ChatExportSheet', () => {
   });
 
   it('leaves the questions out of the PDF when switched off', async () => {
-    renderSheet();
-    fireEvent(screen.getByRole('switch', { name: 'Your questions' }), 'valueChange', false);
+    await renderSheet();
+    await fireEvent(screen.getByRole('switch', { name: 'Your questions' }), 'valueChange', false);
 
     await press('Export PDF');
 
@@ -204,8 +203,8 @@ describe('ChatExportSheet', () => {
   });
 
   it('adds birth details to the PDF only once switched on', async () => {
-    renderSheet();
-    fireEvent(screen.getByRole('switch', { name: 'Birth details' }), 'valueChange', true);
+    await renderSheet();
+    await fireEvent(screen.getByRole('switch', { name: 'Birth details' }), 'valueChange', true);
 
     await press('Export PDF');
 
@@ -215,8 +214,8 @@ describe('ChatExportSheet', () => {
 
   it('saves the story card to Photos as a 1080×1920 JPEG, then closes', async () => {
     jest.useFakeTimers();
-    const { onClose } = renderSheet();
-    fireEvent.press(screen.getByRole('radio', { name: /^Image/ }));
+    const { onClose } = await renderSheet();
+    await fireEvent.press(screen.getByRole('radio', { name: /^Image/ }));
 
     await press('Save to Photos');
 
@@ -234,7 +233,7 @@ describe('ChatExportSheet', () => {
       expect.objectContaining({ format: 'image', destination: 'photos' }),
     );
 
-    act(() => {
+    await act(() => {
       jest.advanceTimersByTime(1500);
     });
     expect(onClose).toHaveBeenCalled();
@@ -242,8 +241,8 @@ describe('ChatExportSheet', () => {
 
   it('points to Settings when Photos access is denied, and stays open', async () => {
     (MediaLibrary.requestPermissionsAsync as jest.Mock).mockResolvedValueOnce({ granted: false });
-    const { onClose } = renderSheet();
-    fireEvent.press(screen.getByRole('radio', { name: /^Image/ }));
+    const { onClose } = await renderSheet();
+    await fireEvent.press(screen.getByRole('radio', { name: /^Image/ }));
 
     await press('Save to Photos');
 
@@ -257,8 +256,8 @@ describe('ChatExportSheet', () => {
   });
 
   it('shares the story card as a JPEG from Share image', async () => {
-    const { onClose } = renderSheet();
-    fireEvent.press(screen.getByRole('radio', { name: /^Image/ }));
+    const { onClose } = await renderSheet();
+    await fireEvent.press(screen.getByRole('radio', { name: /^Image/ }));
 
     await press('Share image');
 
@@ -275,7 +274,7 @@ describe('ChatExportSheet', () => {
 
   it('says so when the device cannot share, and stays open', async () => {
     (Sharing.isAvailableAsync as jest.Mock).mockResolvedValueOnce(false);
-    const { onClose } = renderSheet();
+    const { onClose } = await renderSheet();
 
     await press('Export PDF');
 
@@ -283,14 +282,14 @@ describe('ChatExportSheet', () => {
     expect(onClose).not.toHaveBeenCalled();
   });
 
-  it('starts over with birth details off every time it opens', () => {
-    const { onClose } = renderSheet();
-    fireEvent(screen.getByRole('switch', { name: 'Birth details' }), 'valueChange', true);
+  it('starts over with birth details off every time it opens', async () => {
+    const { onClose } = await renderSheet();
+    await fireEvent(screen.getByRole('switch', { name: 'Birth details' }), 'valueChange', true);
 
-    screen.rerender(
+    await screen.rerender(
       <ChatExportSheet visible={false} chat={CHAT} birthDetails={BIRTH} source="chat" onClose={onClose} />,
     );
-    screen.rerender(
+    await screen.rerender(
       <ChatExportSheet visible chat={CHAT} birthDetails={BIRTH} source="chat" onClose={onClose} />,
     );
 
