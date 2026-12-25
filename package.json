@@ -34,11 +34,11 @@
     "@expo/vector-icons": "^15.0.3",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-native-community/datetimepicker": "9.2.1",
-    "@react-native-firebase/analytics": "^24.0.0",
-    "@react-native-firebase/app": "^24.0.0",
-    "@react-native-firebase/app-check": "^24.1.1",
-    "@react-native-firebase/crashlytics": "^24.0.0",
-    "@react-native-firebase/perf": "^24.0.0",
+    "@react-native-firebase/analytics": "^27.2.0",
+    "@react-native-firebase/app": "^27.2.0",
+    "@react-native-firebase/app-check": "^27.2.0",
+    "@react-native-firebase/crashlytics": "^27.2.0",
+    "@react-native-firebase/perf": "^27.2.0",
     "@react-native-google-signin/google-signin": "^16.1.4",
     "@react-navigation/bottom-tabs": "^7.4.0",
     "@react-navigation/elements": "^2.6.3",
@@ -75,7 +75,7 @@
     "expo-system-ui": "~58.0.7",
     "expo-updates": "~58.0.25",
     "expo-web-browser": "~58.1.0",
-    "firebase": "^12.10.0",
+    "firebase": "^13.5.1",
     "lottie-react-native": "~7.5.0",
     "punycode": "^2.3.1",
     "react": "19.3.0",
@@ -128,6 +128,9 @@
   "overrides": {
     "react-native-markdown-display": {
       "markdown-it": "^14.3.3"
+    },
+    "@react-native-firebase/app": {
+      "firebase": "$firebase"
     }
   },
   "volta": {

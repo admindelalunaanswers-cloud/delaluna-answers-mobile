@@ -169,9 +169,10 @@ module.exports = {
         {
           android: {
             // Google Play has required API 36 for new uploads since 2026-08-31;
-            // API 35 no longer accepts an update at all. 36 is also what Expo
-            // SDK 57 / React Native 0.86 default to, so this block only pins
-            // what it needs to and does not hold the project a level behind.
+            // API 35 no longer accepts an update at all. Target 36 / compile 37
+            // is also what Expo SDK 58 / React Native 0.88 default to, so this
+            // block only pins what it needs to and does not hold the project a
+            // level behind.
             //
             // The Android 16 behaviour changes that apply at this target are
             // already handled: edge-to-edge is enforced with no opt-out (the
@@ -187,20 +188,14 @@ module.exports = {
             // AGP matches the version React Native itself builds with
             // (`agp` in node_modules/react-native/gradle/libs.versions.toml).
             // Re-check it on every React Native upgrade.
-            compileSdkVersion: 36,
+            compileSdkVersion: 37,
             targetSdkVersion: 36,
-            AGPVersion: "8.12.0",
+            AGPVersion: "9.2.1",
           },
           ios: {
             deploymentTarget: "16.4",
             useFrameworks: "static",
             buildReactNativeFromSource: true,
-            // The iOS 27 SDK (Xcode 27) refuses to launch an app that hasn't
-            // adopted the UIScene life cycle. This moves React Native startup
-            // into Expo's `ExpoAppSceneDelegate` and adds the scene manifest.
-            // Needs expo >= 57.0.23; SDK 58's template does it natively, so
-            // delete this line on that upgrade.
-            enableSceneSupport: true,
           },
         },
       ],
