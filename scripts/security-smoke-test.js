@@ -47,7 +47,14 @@ if (!process.env.FIRESTORE_EMULATOR_HOST || !process.env.FIREBASE_AUTH_EMULATOR_
 }
 
 // firebase-admin is a functions dependency, not an app one.
-const admin = require(path.join(__dirname, '..', 'functions', 'node_modules', 'firebase-admin'));
+// Resolved from functions/, so in --production mode this is the same module
+// instance the loaded functions initialise. firebase-admin 14 has no
+// namespaced API; the client SDK below already owns the plain names.
+const fromFunctions = (id) =>
+  require(require.resolve(id, { paths: [path.join(__dirname, '..', 'functions')] }));
+const adminApp = fromFunctions('firebase-admin/app');
+const { getAuth: getAdminAuth } = fromFunctions('firebase-admin/auth');
+const { getFirestore: getAdminFirestore, Timestamp: AdminTimestamp } = fromFunctions('firebase-admin/firestore');
 const { initializeApp } = require('firebase/app');
 const { getAuth, connectAuthEmulator, signInWithEmailAndPassword } = require('firebase/auth');
 const {
@@ -74,8 +81,8 @@ if (PRODUCTION_MODE) {
   delete process.env.GOOGLE_APPLICATION_CREDENTIALS;
   functionsLib = require(path.join(__dirname, '..', 'functions', 'lib', 'index.js'));
 }
-if (!admin.apps.length) admin.initializeApp({ projectId: PROJECT });
-const adb = admin.firestore();
+if (!adminApp.getApps().length) adminApp.initializeApp({ projectId: PROJECT });
+const adb = getAdminFirestore();
 
 const UTC_DAY = new Date().toISOString().slice(0, 10);
 const PASSWORD = 'smoke-test-password';
@@ -89,8 +96,8 @@ function check(name, ok, detail) {
 /** A signed-in client for a fresh emulator user, plus that user's uid. */
 async function client(label, { verified = true, claims } = {}) {
   const email = `${label}-${Date.now()}@example.com`;
-  const user = await admin.auth().createUser({ email, password: PASSWORD, emailVerified: verified });
-  if (claims) await admin.auth().setCustomUserClaims(user.uid, claims);
+  const user = await getAdminAuth().createUser({ email, password: PASSWORD, emailVerified: verified });
+  if (claims) await getAdminAuth().setCustomUserClaims(user.uid, claims);
   await adb.doc(`users/${user.uid}`).set({ timezoneOffsetMinutes: 0 });
 
   const app = initializeApp({ apiKey: 'demo-key', projectId: PROJECT }, label);
@@ -237,7 +244,7 @@ const PAID = { store: 'app_store', is_sandbox: false };
  * given RevenueCat mirror. Returns the uid.
  */
 async function meteredUser(label, count, subscriber) {
-  const user = await admin.auth().createUser({ email: `${label}-${Date.now()}@example.com` });
+  const user = await getAdminAuth().createUser({ email: `${label}-${Date.now()}@example.com` });
   await adb.doc(`users/${user.uid}`).set({ timezoneOffsetMinutes: 0 });
   await adb.doc(`users/${user.uid}/chatUsage/${UTC_DAY}`).set({ count });
   await adb.doc(`subscriptions/purchaser-info/customers/${user.uid}`).set({ subscriber });
@@ -347,10 +354,10 @@ async function timezoneOffsets() {
 async function otpAttempts() {
   console.log('\n— Fix 7: verification-code attempts');
   const { uid, fns } = await client('otp', { verified: false });
-  const email = (await admin.auth().getUser(uid)).email.toLowerCase();
+  const email = (await getAdminAuth().getUser(uid)).email.toLowerCase();
   const seed = () => adb.doc(`emailVerification/${uid}`).set({
     code: 'ABC234', email, attempts: 0,
-    expiresAt: admin.firestore.Timestamp.fromMillis(Date.now() + 15 * 60 * 1000),
+    expiresAt: AdminTimestamp.fromMillis(Date.now() + 15 * 60 * 1000),
   });
   const verify = httpsCallable(fns, 'verifyCode');
 
@@ -365,7 +372,7 @@ async function otpAttempts() {
 
   await seed();
   check('the right code works on a fresh code', (await outcome(verify({ code: 'abc234' }))) === 'ok');
-  check('and verifies the account', (await admin.auth().getUser(uid)).emailVerified === true);
+  check('and verifies the account', (await getAdminAuth().getUser(uid)).emailVerified === true);
   check('and is spent', !(await adb.doc(`emailVerification/${uid}`).get()).exists);
 }
 

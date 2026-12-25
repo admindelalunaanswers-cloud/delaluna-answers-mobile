@@ -109,7 +109,7 @@
     "eslint": "^9.39.4",
     "eslint-config-expo": "~58.0.4",
     "eslint-plugin-react": "^7.37.5",
-    "firebase-admin": "^13.8.0",
+    "firebase-admin": "^14.7.0",
     "globals": "^17.6.0",
     "jest": "~30.5.2",
     "jiti": "^2.7.0",
@@ -121,9 +121,9 @@
   },
   "private": true,
   "allowScripts": {
-    "@firebase/util@1.15.1": true,
-    "protobufjs@7.6.5": true,
-    "unrs-resolver@1.12.2": true
+    "@firebase/util@1.15.4": true,
+    "protobufjs@7.6.6": true,
+    "unrs-resolver@1.13.0": true
   },
   "overrides": {
     "react-native-markdown-display": {

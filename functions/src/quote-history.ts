@@ -27,7 +27,7 @@
  * then catches the model landing on a near-identical line anyway.
  */
 
-import * as admin from "firebase-admin";
+import { getFirestore } from "firebase-admin/firestore";
 
 /** How far either side of the target date to look for existing quotes. */
 const WINDOW_DAYS = 3;
@@ -72,8 +72,7 @@ export async function recentHoroscopeQuotes(
   uid: string,
   dateId: string,
 ): Promise<string[]> {
-  const collection = admin
-    .firestore()
+  const collection = getFirestore()
     .collection("users")
     .doc(uid)
     .collection("horoscope");
@@ -86,7 +85,7 @@ export async function recentHoroscopeQuotes(
   }
   if (refs.length === 0) return [];
 
-  const snaps = await admin.firestore().getAll(...refs);
+  const snaps = await getFirestore().getAll(...refs);
   const quotes = snaps
     .map((snap) => (snap.exists ? extractQuote(snap.data()?.response) : null))
     .filter((q): q is string => q !== null);

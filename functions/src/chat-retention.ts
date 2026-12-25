@@ -32,8 +32,7 @@
  * the two in step.
  */
 
-import * as admin from "firebase-admin";
-import { FieldValue, Timestamp } from "firebase-admin/firestore";
+import { FieldValue, getFirestore, Timestamp } from "firebase-admin/firestore";
 
 export const CHAT_ACCESS_DAYS = 60;
 export const CHAT_ARCHIVE_DAYS = 1461;
@@ -87,8 +86,7 @@ export async function archiveChatTurn(
   if (typeof data.connectionName === "string") record.connectionName = data.connectionName;
   if (typeof data.model === "string") record.model = data.model;
 
-  await admin
-    .firestore()
+  await getFirestore()
     .collection(CHAT_ARCHIVE_COLLECTION)
     .doc(archiveDocId(uid, messageId))
     .set(record, { merge: true });

@@ -45,8 +45,7 @@
  */
 
 import { createHash } from "crypto";
-import * as admin from "firebase-admin";
-import { FieldValue, Timestamp } from "firebase-admin/firestore";
+import { FieldValue, getFirestore, Timestamp } from "firebase-admin/firestore";
 
 import { generateWithAnchor } from "./anchor";
 import { CHAT_CONTEXT, describeGenerationError } from "./interactions";
@@ -110,7 +109,7 @@ export async function runChatGeneration(
   uid: string,
   ref: FirebaseFirestore.DocumentReference,
 ): Promise<void> {
-  const db = admin.firestore();
+  const db = getFirestore();
 
   // Claim, keyed on createTime + prompt. A retry deletes the message it
   // supersedes and writes a new one, so the new document has a new createTime

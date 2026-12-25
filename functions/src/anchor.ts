@@ -27,8 +27,7 @@
  * is refused because its parent went away rebuilds and retries once.
  */
 
-import * as admin from "firebase-admin";
-import { FieldValue, Timestamp } from "firebase-admin/firestore";
+import { FieldValue, getFirestore, Timestamp } from "firebase-admin/firestore";
 
 import {
   DELALUNA_CONTEXT,
@@ -48,9 +47,9 @@ const ANCHOR_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 /** How many saved connections go into the profile, newest first. */
 const MAX_PROFILE_CONNECTIONS = 8;
 
-/** `admin.firestore()` is resolved per call — index.ts owns initializeApp(). */
+/** `getFirestore()` is resolved per call — index.ts owns initializeApp(). */
 function db() {
-  return admin.firestore();
+  return getFirestore();
 }
 
 /**
