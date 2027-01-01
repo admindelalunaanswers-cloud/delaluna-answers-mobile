@@ -4,8 +4,8 @@
  * Values are persisted to AsyncStorage so changes survive a reload.
  *
  * Defaults match the production rules in the subscription spec:
- *   - dailyChatLimit (free):         2   (free users get 2 questions/day)
- *   - premiumDailyChatLimit:         2   (subscribers get 2 free questions/day)
+ *   - dailyChatLimit (free):         1   (free users get 1 question/day)
+ *   - premiumDailyChatLimit:         5   (subscribers get 5 questions/day)
  *   - freeConnectionLimit:           1   (free users get 1 connection)
  *   - trialConnectionLimit:          3   (trial users get 3 connections)
  *   - premiumConnectionLimit:       10
@@ -31,7 +31,7 @@ try {
 
 // ─── Defaults ─────────────────────────────────────────────────────────────────
 
-export const DEFAULT_DAILY_CHAT_LIMIT = 2;
+export const DEFAULT_DAILY_CHAT_LIMIT = 1;
 export const DEFAULT_PREMIUM_DAILY_CHAT_LIMIT = 5;
 export const DEFAULT_FREE_CONNECTION_LIMIT = 1;
 export const DEFAULT_TRIAL_CONNECTION_LIMIT = 3;

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Linking } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import SupportScreen from '@/app/(util)/support';
@@ -54,5 +55,31 @@ describe('SupportScreen', () => {
     expect(screen.getByRole('header', { name: 'FREQUENTLY ASKED' })).toBeTruthy();
     expect(screen.queryByText('☽')).toBeNull();
     expect(screen.getByRole('link', { name: 'Terms & Privacy' })).toBeTruthy();
+  });
+
+  // Both went to an address on delaluna.app, a domain that doesn't resolve.
+  it('sends support and bug emails to the live inbox', () => {
+    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    render(<SupportScreen />);
+
+    fireEvent.press(screen.getByRole('button', { name: /Email/ }));
+    fireEvent.press(screen.getByRole('button', { name: /Bug/i }));
+    expect(openURL).toHaveBeenCalledTimes(2);
+    openURL.mock.calls.forEach(([url]) =>
+      expect(url).toMatch(/^mailto:admin@delalunaanswers\.com\?/),
+    );
+    openURL.mockRestore();
+  });
+
+  // It pointed at delaluna.app, a domain that doesn't resolve.
+  it('opens the live legal page', () => {
+    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    render(<SupportScreen />);
+
+    fireEvent.press(screen.getByRole('link', { name: 'Terms & Privacy' }));
+    expect(openURL).toHaveBeenCalledWith(
+      'https://admindelalunaanswers-cloud.github.io/delaluna-legal/',
+    );
+    openURL.mockRestore();
   });
 });

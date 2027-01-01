@@ -1,8 +1,9 @@
 import React from 'react';
-import { ImageBackground, Modal } from 'react-native';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { Alert, ImageBackground, Linking, Modal, ScrollView } from 'react-native';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
 import PolicyModal from '@/src/components/sign-up/policy-modals';
+import { privacyPolicy, termsAndConditions } from '@/src/assets/legal/legal-texts';
 
 const THEME_IMAGE = { uri: 'theme-background' };
 
@@ -89,5 +90,59 @@ describe('PolicyModal', () => {
 
     fireEvent.press(screen.getByRole('link', { name: 'Terms of Service' }));
     expect(onLinkPress).toHaveBeenCalledWith('#terms-of-service');
+  });
+
+  describe('with the shipped documents', () => {
+    const show = (textContent: string, title: string, onLinkPress = jest.fn()) => (
+      <PolicyModal
+        visible
+        onClose={jest.fn()}
+        title={title}
+        textContent={textContent}
+        onLinkPress={onLinkPress}
+      />
+    );
+
+    afterEach(() => jest.restoreAllMocks());
+
+    it('links each document to the other', () => {
+      const onLinkPress = jest.fn();
+      const view = render(show(privacyPolicy, 'Privacy Policy', onLinkPress));
+      fireEvent.press(screen.getAllByRole('link', { name: 'Terms of Service' })[0]);
+      expect(onLinkPress).toHaveBeenLastCalledWith('#terms-of-service');
+
+      view.rerender(show(termsAndConditions, 'Terms & Conditions', onLinkPress));
+      fireEvent.press(screen.getAllByRole('link', { name: 'Privacy Policy' })[0]);
+      expect(onLinkPress).toHaveBeenLastCalledWith('#privacy-policy');
+    });
+
+    it('starts the other document at the top', () => {
+      const view = render(show(privacyPolicy, 'Privacy Policy'));
+      const before = screen.UNSAFE_getByType(ScrollView).instance;
+      view.rerender(show(termsAndConditions, 'Terms & Conditions'));
+      expect(screen.UNSAFE_getByType(ScrollView).instance).not.toBe(before);
+    });
+
+    it('opens the contact email in the mail app, every time it appears', () => {
+      const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+      render(show(privacyPolicy, 'Privacy Policy'));
+
+      const emails = screen.getAllByRole('link', { name: 'admin@delalunaanswers.com' });
+      expect(emails).toHaveLength(privacyPolicy.split('mailto:').length - 1);
+      emails.forEach((email) => fireEvent.press(email));
+      expect(openURL).toHaveBeenCalledTimes(emails.length);
+      expect(openURL).toHaveBeenCalledWith('mailto:admin@delalunaanswers.com');
+    });
+
+    it('shows the address when there is no mail app', async () => {
+      jest.spyOn(Linking, 'openURL').mockRejectedValue(new Error('no handler'));
+      const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+      render(show(privacyPolicy, 'Privacy Policy'));
+
+      fireEvent.press(screen.getAllByRole('link', { name: 'admin@delalunaanswers.com' })[0]);
+      await waitFor(() =>
+        expect(alert).toHaveBeenCalledWith('Email unavailable', 'Reach us at admin@delalunaanswers.com'),
+      );
+    });
   });
 });

@@ -1691,7 +1691,7 @@ export default function ChatScreen() {
                     ? questionLimit === 0
                       ? "Buy additional questions to continue chatting"
                       : `${questionsRemaining} of ${questionLimit} purchased question${questionLimit === 1 ? "" : "s"} remaining`
-                    : `${questionsRemaining} of ${questionLimit} questions remaining today`}
+                    : `${questionsRemaining} of ${questionLimit} question${questionLimit === 1 ? "" : "s"} remaining today`}
               </Text>
             </View>
           </View>
